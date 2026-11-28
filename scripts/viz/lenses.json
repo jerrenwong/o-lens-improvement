@@ -1,0 +1,22 @@
+{
+  "dumps": "runs/qual/9b_v2",
+  "probes": "probes/probes_v2.json",
+  "k": 10,
+  "default_a": "jpp",
+  "lenses": [
+    {"slug": "j_lens", "name": "J-lens"},
+    {"slug": "jpp", "name": "J++"},
+    {"slug": "a_lens_u_ce_98k", "name": "A-lens (unstated word)", "strongest": true},
+    {"slug": "jpp_a_lens_u_ce_98k", "name": "J++ + A-lens (unstated word)"},
+    {"slug": "9b_elicited_thatis_s2t3_n256", "name": "Elicited J-lens"},
+    {"slug": "9b_elicited_jpp_rules_thatis_s1t3_n256", "name": "Elicited J-lens (J++ rules)"},
+    {"slug": "9b_jpp_elicited_jpp_rules_thatis_s1t3_n256", "name": "J++ + elicited"}
+  ],
+  "skip": [
+    "9b_c1_s2t3_n256",
+    "9b_elicited_jpp_rules_thatis_s2t3_n256",
+    "9b_elicited_pool_thatis_ie_s2t3_n256",
+    "9b_elicited_thatis_s1t3_n256",
+    "9b_jpp_elicited_jpp_rules_thatis_s2t3_n256"
+  ]
+}
