@@ -1,18 +1,73 @@
 {
-  "root": "runs/wsb/openai_gpt-6-luna",
-  "readouts": ".hf27/wsb/readouts",
-  "judge": "GPT-6 Luna via OpenRouter (not the benchmark's own judge)",
-  "layers": [24, 32, 40, 48, 56],
-  "default_a": "jpp_L5",
-  "default_b": "jpp_alensU_L5",
-  "arms": [
-    {"slug": "jpp_L5", "name": "J++", "readouts": "jpp"},
-    {"slug": "jpp_alens_L5", "name": "J++ + A-lens (both questions)", "readouts": "jpp_alens"},
-    {"slug": "jpp_alensU_L5", "name": "J++ + A-lens (unstated word)", "readouts": "jpp_alensU", "strongest": true}
-  ],
-  "families": ["arithmetic_intermediates", "association_hard", "introspection", "model_multihop",
-               "model_specific_directed_modulation", "moral_rationale", "multi_concept_directed_modulation",
-               "nyt_connections", "poetry", "wrong_intermediate"],
-  "zero_families": ["conjunctive_association", "relational_multihop", "chain_intermediates"],
-  "n_units": 20, "n_disagree": 14, "n_zero": 3, "seed": 0
+ "root": "runs/wsb/openai_gpt-6-luna",
+ "readouts": ".hf27/wsb/readouts",
+ "judge": "GPT-6 Luna via OpenRouter (not the benchmark's own judge)",
+ "layers": [
+  24,
+  32,
+  40,
+  48,
+  56
+ ],
+ "default_a": "jpp_L5",
+ "default_b": "jpp_A4_L5",
+ "arms": [
+  {
+   "slug": "jpp_L5",
+   "name": "J++",
+   "readouts": "jpp"
+  },
+  {
+   "slug": "jpp_alens_L5",
+   "name": "J++ + A-lens (both questions)",
+   "readouts": "jpp_alens"
+  },
+  {
+   "slug": "jpp_alensU_L5",
+   "name": "J++ + A-lens (unstated word)",
+   "readouts": "jpp_alensU"
+  },
+  {
+   "slug": "jpp_A1_L5",
+   "name": "J++ + A-lens (probability, 98k)",
+   "readouts": "jpp_A1"
+  },
+  {
+   "slug": "jpp_A3_L5",
+   "name": "J++ + A-lens (chat positions)",
+   "readouts": "jpp_A3"
+  },
+  {
+   "slug": "jpp_A4_L5",
+   "name": "J++ + A-lens, centred",
+   "readouts": "jpp_A4",
+   "strongest": true
+  },
+  {
+   "slug": "jpp_A5_L5",
+   "name": "J++ + A-lens, chat positions + centred",
+   "readouts": "jpp_A5"
+  }
+ ],
+ "families": [
+  "arithmetic_intermediates",
+  "association_hard",
+  "introspection",
+  "model_multihop",
+  "model_specific_directed_modulation",
+  "moral_rationale",
+  "multi_concept_directed_modulation",
+  "nyt_connections",
+  "poetry",
+  "wrong_intermediate"
+ ],
+ "zero_families": [
+  "conjunctive_association",
+  "relational_multihop",
+  "chain_intermediates"
+ ],
+ "n_units": 20,
+ "n_disagree": 14,
+ "n_zero": 3,
+ "seed": 0
 }

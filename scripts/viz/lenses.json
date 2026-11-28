@@ -1,22 +1,92 @@
 {
-  "dumps": "runs/qual/9b_v2",
-  "probes": "probes/probes_v2.json",
-  "k": 10,
-  "default_a": "jpp",
-  "lenses": [
-    {"slug": "j_lens", "name": "J-lens"},
-    {"slug": "jpp", "name": "J++"},
-    {"slug": "a_lens_u_ce_98k", "name": "A-lens (unstated word)", "strongest": true},
-    {"slug": "jpp_a_lens_u_ce_98k", "name": "J++ + A-lens (unstated word)"},
-    {"slug": "9b_elicited_thatis_s2t3_n256", "name": "Elicited J-lens"},
-    {"slug": "9b_elicited_jpp_rules_thatis_s1t3_n256", "name": "Elicited J-lens (J++ rules)"},
-    {"slug": "9b_jpp_elicited_jpp_rules_thatis_s1t3_n256", "name": "J++ + elicited"}
-  ],
-  "skip": [
-    "9b_c1_s2t3_n256",
-    "9b_elicited_jpp_rules_thatis_s2t3_n256",
-    "9b_elicited_pool_thatis_ie_s2t3_n256",
-    "9b_elicited_thatis_s1t3_n256",
-    "9b_jpp_elicited_jpp_rules_thatis_s2t3_n256"
-  ]
+ "dumps": "runs/qual/9b_v2",
+ "probes": "probes/probes_v2.json",
+ "k": 10,
+ "default_a": "jpp",
+ "lenses": [
+  {
+   "slug": "j_lens",
+   "name": "J-lens"
+  },
+  {
+   "slug": "jpp",
+   "name": "J++"
+  },
+  {
+   "slug": "a_lens_u_ce_98k",
+   "name": "A-lens (unstated word)"
+  },
+  {
+   "slug": "jpp_a_lens_u_ce_98k",
+   "name": "J++ + A-lens (unstated word)"
+  },
+  {
+   "slug": "a_lens_decoy_u_q8",
+   "name": "A-lens (decoy examples)",
+   "strongest": true
+  },
+  {
+   "slug": "jpp_a_lens_decoy_u_q8",
+   "name": "J++ + A-lens (decoy examples)"
+  },
+  {
+   "slug": "a_lens_anti_theme_g1_nofunc",
+   "name": "A-lens (anti-theme target)"
+  },
+  {
+   "slug": "jpp_a_lens_anti_theme_g1_nofunc",
+   "name": "J++ + A-lens (anti-theme target)"
+  },
+  {
+   "slug": "jpp_a_lens_on_top_u_jpp_target_mu_1",
+   "name": "A-lens trained on top of J++"
+  },
+  {
+   "slug": "jpp_a_lens_on_top_decoy_u_q8_jpp_target_mu_1",
+   "name": "Decoy A-lens trained on top of J++"
+  },
+  {
+   "slug": "9b_elicited_thatis_s2t3_n256",
+   "name": "Elicited J-lens"
+  },
+  {
+   "slug": "9b_elicited_jpp_rules_thatis_s1t3_n256",
+   "name": "Elicited J-lens (J++ rules)"
+  }
+ ],
+ "skip": [
+  "9b_c1_s2t3_n256",
+  "9b_elicited_jpp_rules_thatis_s2t3_n256",
+  "9b_elicited_pool_thatis_ie_s2t3_n256",
+  "9b_elicited_thatis_s1t3_n256",
+  "9b_jpp_elicited_jpp_rules_thatis_s1t3_n256",
+  "9b_jpp_elicited_jpp_rules_thatis_s2t3_n256",
+  "a_lens_anti_theme_g0_5",
+  "a_lens_anti_theme_g1",
+  "a_lens_decoy_u_q8_anti_theme",
+  "a_lens_later_mix_a0_30k",
+  "a_lens_later_mix_a0_3_30k",
+  "a_lens_later_mix_a0_5_30k",
+  "a_lens_later_mix_a0_7_30k",
+  "a_lens_later_mix_a1_30k",
+  "jpp_a_lens_anti_theme_g0_5",
+  "jpp_a_lens_anti_theme_g1",
+  "jpp_a_lens_decoy_u_q8_anti_theme",
+  "jpp_a_lens_later_mix_a0_5_30k",
+  "jpp_a_lens_later_mix_a1_30k",
+  "jpp_a_lens_on_top_anti_theme_nofunc_jpp_target_mu_1",
+  "jpp_a_lens_on_top_decoy_u_q8_mu_10",
+  "jpp_a_lens_on_top_decoy_u_q8_mu_100",
+  "jpp_a_lens_on_top_u_init_umap_mu_0",
+  "jpp_a_lens_on_top_u_init_umap_mu_1",
+  "jpp_a_lens_on_top_u_init_umap_mu_10",
+  "jpp_a_lens_on_top_u_init_umap_mu_100",
+  "jpp_a_lens_on_top_u_init_zero_mu_0",
+  "jpp_a_lens_on_top_u_init_zero_mu_1",
+  "jpp_a_lens_on_top_u_init_zero_mu_10",
+  "jpp_a_lens_on_top_u_init_zero_mu_100",
+  "jpp_a_lens_on_top_u_init_zero_mu_inf",
+  "jpp_a_lens_on_top_u_jpp_target_mu_0",
+  "jpp_a_lens_on_top_u_jpp_target_mu_10"
+ ]
 }
