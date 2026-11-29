@@ -47,6 +47,16 @@
    "slug": "jpp_A5_L5",
    "name": "J++ + A-lens, chat positions + centred",
    "readouts": "jpp_A5"
+  },
+  {
+   "slug": "jpp_rep_L5",
+   "name": "J++ (same readouts, judged again)",
+   "readouts": "jpp_rep"
+  },
+  {
+   "slug": "jpp_A7c_L5",
+   "name": "J++ + decoy A-lens, chat positions + centred",
+   "readouts": "jpp_A7c"
   }
  ],
  "families": [
