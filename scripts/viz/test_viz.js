@@ -86,7 +86,7 @@ eq(pyProbes.v2.a_lens_u_ce_98k.all, [134, 150], "v2: A-lens (unstated) found 134
 eq(pyProbes.v2.jpp.all, [88, 150], "v2: J++ found 88 of 150 (card)");
 eq(P1.units.id.length, 121, "v1: 121 not-next-word probes");
 // head-to-head from the raw dumps (independent of the builders)
-const probePairs = [["v2", "jpp", "a_lens_u_ce_98k"], ["v2", "j_lens", "jpp"], ["v2", "jpp", "jpp_a_lens_decoy_u_q8"], ["v1", "jpp", "a_lens_decoy_u_q8"], ["v1", "j_lens", "jpp_a_lens_u_ce_98k"]];
+const probePairs = [["v2", "jpp", "a_lens_u_ce_98k"], ["v2", "j_lens", "jpp"], ["v2", "jpp", "jpp_a_lens_u_ce_98k"], ["v1", "jpp", "a_lens_u_ce_98k"], ["v1", "j_lens", "jpp_a_lens_u_ce_98k"]];
 const pyH = JSON.parse(py(["-"], `
 import json, sys
 sys.path.insert(0, "${R}/scripts/qual")
@@ -123,7 +123,7 @@ let pyTest = {};  // VIZ_TEST_MANIFEST: a reduced manifest while dumps are still
 try { pyTest = lastJSON(py([path.join(R, "scripts/viz/build_test.py"), "--check", "--dry"].concat(process.env.VIZ_TEST_MANIFEST ? ["--manifest", process.env.VIZ_TEST_MANIFEST] : []))); }
 catch (e) { ok(false, "build_test.py --check (consistency check) failed"); }
 const REG = { j_lens: "w1_9b_J0_f4_test", jpp: "w1_9b_JPP0_f4_test" };
-eq(T.lenses.map(l => l.slug), ["j_lens", "jpp", "a_lens_u_ce_98k", "jpp_a_lens_u_ce_98k", "a_lens_decoy_u_q8", "jpp_a_lens_decoy_u_q8"], "test: the six lenses");
+eq(T.lenses.map(l => l.slug), ["j_lens", "jpp", "a_lens_u_ce_98k", "jpp_a_lens_u_ce_98k"], "test: the four lenses (decoy removed)");
 eq(new Set(T.units.item).size, 153, "test: 153 items");
 T.lenses.forEach(l => {
   const js = ctx.catValues(T, l.slug);
@@ -147,14 +147,14 @@ D = "${R}/runs/qual/9b_test/"
 def f(s):
     return {i["id"]: (i["best_rank"] is not None and i["best_rank"] <= 10) for i in json.load(open(D + s + ".json"))["items"] if i["set"] == "bench-test"}
 out = []
-for a, b in [("jpp", "jpp_a_lens_u_ce_98k"), ("j_lens", "a_lens_decoy_u_q8")]:
+for a, b in [("jpp", "jpp_a_lens_u_ce_98k"), ("j_lens", "a_lens_u_ce_98k")]:
     A, B = f(a), f(b); c = dict(a=0, b=0, both=0, neither=0)
     for k in A:
         c["both" if A[k] and B[k] else "a" if A[k] else "b" if B[k] else "neither"] += 1
     out.append(c)
 print(json.dumps(out))
 `)); } catch (e) { ok(false, "raw test dumps readable"); }
-[["jpp", "jpp_a_lens_u_ce_98k"], ["j_lens", "a_lens_decoy_u_q8"]].forEach((p, i) => { if (!T.out[p[0]] || !T.out[p[1]]) { ok(false, "test: lens missing " + p); return; } const h = ctx.h2h(T, p[0], p[1]).all; eq({ a: h.a, b: h.b, both: h.both, neither: h.neither }, pyTH[i], `test head-to-head ${p[0]} vs ${p[1]} (page vs raw dumps)`); });
+[["jpp", "jpp_a_lens_u_ce_98k"], ["j_lens", "a_lens_u_ce_98k"]].forEach((p, i) => { if (!T.out[p[0]] || !T.out[p[1]]) { ok(false, "test: lens missing " + p); return; } const h = ctx.h2h(T, p[0], p[1]).all; eq({ a: h.a, b: h.b, both: h.both, neither: h.neither }, pyTH[i], `test head-to-head ${p[0]} vs ${p[1]} (page vs raw dumps)`); });
 ok(T.items.every(it => it.text && it.gold.length), "test: every item has text and an intermediate");
 
 // WSB: unit outcomes vs wsbench.fast.units (build_wsb.py --check), macros vs noise.py, diff file
@@ -322,14 +322,14 @@ const curId = E => (E.card.innerHTML.match(/<div class="card" data-id="([^"]*)"/
   eq(E.pane.attrs["aria-labelledby"], "tab-wsb", "WSB tab by default");
   eq([E.lensA.value, E.lensB.value], ["jpp_L5", "jpp_A4_L5"], "WSB defaults: J++ vs centred A-lens (strongest)");
   ok(/task families/.test(E.note.textContent) && /Qwen3\.6-27B/.test(E.note.textContent) && /judge/.test(E.note.textContent), "WSB: one-line description (what, model, how scored)");
-  eq(E.lensA._opts.length, 15, "WSB: 15 judged runs selectable");
+  eq(E.lensA._opts.length, 14, "WSB: 14 judged runs selectable (decoy arm removed)");
   eq((E.scores.innerHTML.match(/class="srow/g) || []).length, W.lenses.length + 1, "WSB: one score row per lens + axis");
   eq((E.scores.innerHTML.match(/class="dot on"/g) || []).length, 2, "WSB: A and B judgings filled");
   let h = ctx.h2h(W, "jpp_L5", "jpp_A4_L5").all;
   eq(big(E), { a: h.a, b: h.b, both: h.both, neither: h.neither }, "WSB head-to-head: four big counts");
   eq((E.h2hTable.innerHTML.match(/<tr class="click/g) || []).length, W.cats.length, "WSB: head-to-head row per family");
   eq((E.catTable.innerHTML.match(/<tbody>[\s\S]*/)[0].match(/<tr/g) || []).length, W.cats.length + 1, "WSB: category table row per family + all");
-  eq((E.catTable.innerHTML.match(/<th class="ln/g) || []).length, 15, "WSB: category table column per judged run");
+  eq((E.catTable.innerHTML.match(/<th class="ln/g) || []).length, 14, "WSB: category table column per judged run");
   eq(counter(E), "1 / " + W.items.length, "WSB: deck = every sampled unit, one at a time");
   eq((E.card.innerHTML.match(/<div class="card"/g) || []).length, 1, "WSB: exactly one example shown");
   ok(E.exPrev.disabled && !E.exNext.disabled, "WSB: ← disabled on the first example");
@@ -411,7 +411,7 @@ const curId = E => (E.card.innerHTML.match(/<div class="card" data-id="([^"]*)"/
   eq(E.pane.attrs["aria-labelledby"], "tab-test", "test tab selected");
   eq([E.lensA.value, E.lensB.value], [T.default_a, T.default_b], "test defaults (J++ vs strongest A-lens arm)");
   ok(/153 prompts/.test(E.note.textContent) && /Qwen3\.5-9B/.test(E.note.textContent) && /pass@10/.test(E.note.textContent), "test: one-line description");
-  eq((E.scores.innerHTML.match(/class="ci"/g) || []).length, 6, "test: CI whisker per lens");
+  eq((E.scores.innerHTML.match(/class="ci"/g) || []).length, 4, "test: CI whisker per lens");
   eq((E.scores.innerHTML.match(/reg \d/g) || []).length, 2, "test: registered value shown for J-lens and J++");
   h = ctx.h2h(T, T.default_a, T.default_b).all;
   eq(big(E), { a: h.a, b: h.b, both: h.both, neither: h.neither }, "test head-to-head counts");

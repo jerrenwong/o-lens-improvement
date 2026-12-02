@@ -14,20 +14,12 @@
   },
   {
    "slug": "a_lens_u_ce_98k",
-   "name": "A-lens (unstated word)"
+   "name": "A-lens (unstated word)",
+   "strongest": true
   },
   {
    "slug": "jpp_a_lens_u_ce_98k",
    "name": "J++ + A-lens (unstated word)"
-  },
-  {
-   "slug": "a_lens_decoy_u_q8",
-   "name": "A-lens (decoy examples)",
-   "strongest": true
-  },
-  {
-   "slug": "jpp_a_lens_decoy_u_q8",
-   "name": "J++ + A-lens (decoy examples)"
   },
   {
    "slug": "a_lens_anti_theme_g1_nofunc",
@@ -40,10 +32,6 @@
   {
    "slug": "jpp_a_lens_on_top_u_jpp_target_mu_1",
    "name": "A-lens trained on top of J++"
-  },
-  {
-   "slug": "jpp_a_lens_on_top_decoy_u_q8_jpp_target_mu_1",
-   "name": "Decoy A-lens trained on top of J++"
   },
   {
    "slug": "9b_elicited_thatis_s2t3_n256",
@@ -63,6 +51,7 @@
   "9b_jpp_elicited_jpp_rules_thatis_s2t3_n256",
   "a_lens_anti_theme_g0_5",
   "a_lens_anti_theme_g1",
+  "a_lens_decoy_u_q8",
   "a_lens_decoy_u_q8_anti_theme",
   "a_lens_later_mix_a0_30k",
   "a_lens_later_mix_a0_3_30k",
@@ -71,10 +60,12 @@
   "a_lens_later_mix_a1_30k",
   "jpp_a_lens_anti_theme_g0_5",
   "jpp_a_lens_anti_theme_g1",
+  "jpp_a_lens_decoy_u_q8",
   "jpp_a_lens_decoy_u_q8_anti_theme",
   "jpp_a_lens_later_mix_a0_5_30k",
   "jpp_a_lens_later_mix_a1_30k",
   "jpp_a_lens_on_top_anti_theme_nofunc_jpp_target_mu_1",
+  "jpp_a_lens_on_top_decoy_u_q8_jpp_target_mu_1",
   "jpp_a_lens_on_top_decoy_u_q8_mu_10",
   "jpp_a_lens_on_top_decoy_u_q8_mu_100",
   "jpp_a_lens_on_top_u_init_umap_mu_0",
