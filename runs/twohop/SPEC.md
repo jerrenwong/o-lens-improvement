@@ -1,6 +1,9 @@
 # Two-hop bridge test (experiment 4): pre-specified analysis
 
 Written 2026-12-02, before any real readout. Only tiny random-model smoke tests had been run.
+
+**Amendment 1 (2026-12-02, before any data): decoy lenses removed at the user's request.** The decoy A-lens (q8) and J++ + q8 are dropped from the lens list. Nothing else changes. The original list is kept below, struck through.
+
 Code: `scripts/th1/hop_{data,readout,analyze}.py`. Launch: `scripts/th1/hop_launch.sh`.
 
 ## Question
@@ -41,8 +44,8 @@ Example: "The author of the novel Animal Farm was born in the city of". The brid
 
 ## Lenses
 
-- J-lens, J++, A-lens U (CE 98k), decoy A-lens (q8).
-- J++ + U and J++ + q8. λ comes from the frozen `alens.py` search on the fit split under f4.
+- J-lens, J++, A-lens U (CE 98k), ~~decoy A-lens (q8)~~ (removed, amendment 1).
+- J++ + U ~~and J++ + q8~~ (removed, amendment 1). λ comes from the frozen `alens.py` search on the fit split under f4.
 - Exploratory, if the map exists: ph1c and J++ + ph1c.
 
 ## Statistic
