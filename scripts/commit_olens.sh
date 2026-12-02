@@ -10,7 +10,7 @@ msg=$1; shift
 git add -A "$@"
 tree=$(git write-tree)
 parent=$(cat .git/$ref)
-sha=$(printf '%s\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\n' "$msg" | git -c user.name="Jer Ren Wong" -c user.email="jjmsaps@gmail.com" commit-tree "$tree" -p "$parent")
+sha=$(printf '%s\n\nCo-Authored-By: ${OLENS_COAUTHOR:-Claude Opus 5.5} <noreply@anthropic.com>\n' "$msg" | git -c user.name="Jer Ren Wong" -c user.email="jjmsaps@gmail.com" commit-tree "$tree" -p "$parent")
 printf '%s\n' "$sha" > .git/$ref
 sync
 git log --oneline -1
