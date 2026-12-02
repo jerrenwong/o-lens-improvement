@@ -6,10 +6,12 @@ Usage (hub, python3 stdlib; run pod_units.py on the pod first, it writes the uni
       [--pod scripts/viz/cache/wsb_pod.json] [--out /workspace/fleet/projects/o-lens/viz/data/wsb.json] [--check] [--dry]
 Sampling per family (seeded, arms.json "seed"): every unit where the arms disagree, up to n_disagree, alternating
 between "reference arm (default_a) better" and "other arms better"; then units every arm passes; then units every arm
-fails; up to n_units. zero_families: n_zero units, all failing. Raw cells: the 3 (layer, position) cells whose
-tokens overlap most with the judge's quote of a passing arm (the gold when no arm passed); the same cells for every
-arm. NYT Connections text is never republished (benchmark rule): prompt, gold, summaries, quotes and cells are
-left out for that family. --check prints unit outcome counts per family and arm (for test_viz.js).
+fails; up to n_units. zero_families: n_zero units, all failing. Readout grid per unit: the top 10 tokens of every
+read position x layer for every arm (judgings of one lens share readouts, so identical grids are stored once):
+unit["grid"] = {pos: [...], tok: [token at each position], voc: [token strings], g: [one string per distinct grid:
+cell (pos * n_layers + layer) * 10 + rank is the 2 characters at 2 * cell, base-64 (B64) of 1 + index into voc,
+"AA" = none], arm: {arm slug: index into g}}. NYT Connections text is
+never republished (benchmark rule): prompt, gold, summaries, quotes and readouts are left out for that family. --check prints unit outcome counts per family and arm (for test_viz.js).
 """
 import argparse
 import json
@@ -416,35 +418,16 @@ def load_cells(arm_cfg, fam, ids):
     return out
 
 
-def choose_cells(ref_words, cells_by_arm, n=3):
-    """The n (layer, pos) cells present for every arm that have readouts, scored by overlap with ref_words
-    (summed over the arms in cells_by_arm[0] when given a list); ties -> later position, then lower layer."""
-    common = None
-    for cb in cells_by_arm.values():
-        common = set(cb) if common is None else common & set(cb)
-    if not common:
-        return [], "none"
-    score = {}
-    for c in common:
-        s = 0
-        for cb in cells_by_arm.values():
-            tw = set()
-            for t in cb[c][1]:
-                tw |= words(t)
-            s += len(tw & ref_words)
-        score[c] = s
-    best = sorted(common, key=lambda c: (-score[c], -c[1], c[0]))
-    if score[best[0]] == 0:
-        last = max(c[1] for c in common)
-        best = sorted([c for c in common if c[1] == last], key=lambda c: c[0])
-        mid = [best[len(best) // 2]] if best else []
-        best = ([best[0]] if best else []) + mid + ([best[-1]] if best else [])
-        best = list(dict.fromkeys(best))
-        return best[:n], "last position"
-    return best[:n], "overlap"
-
-
 # ---------- build ----------
+
+B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+
+
+def enc(flat):
+    assert max(flat) < 64 * 64 - 1
+    return "".join(B64[(v + 1) >> 6] + B64[(v + 1) & 63] for v in flat)
+
+
 
 fams_out, counts = [], {}
 for fam in CFG["families"] + CFG["zero_families"]:
@@ -483,37 +466,40 @@ for fam in CFG["families"] + CFG["zero_families"]:
             per[arm] = {"o": oc[arm], "pick": p[:300], "quote": "" if fam in REDACT else str(q)[:300], "sum": sl, "nsum": ns}
         any_rows = next((v for v in rows_by.values() if v), [])
         gold, extra = gold_of(fam, uid, any_rows)
-        cell_list, why = [], "none"
+        grid = None
         if fam not in REDACT:
             cb = {arm: cells[arm].get(uid, {}) for arm in cells if cells[arm].get(uid)}
-            passed = [arm for arm in SLUGS if oc.get(arm) == "pass" and per.get(arm, {}).get("quote")]
-            if passed:
-                ref = set()
-                for arm in passed:
-                    ref |= words(per[arm]["quote"])
-                why0 = "quote"
-            else:
-                ref = set()
-                for gg in gold:
-                    ref |= words(gg)
-                why0 = "gold"
-            sel, how = choose_cells(ref, cb)
-            why = why0 if how == "overlap" else how
-            for (L, pos) in sel:
-                cell_list.append({"L": L, "pos": pos, "tok": next(iter(cb.values()))[(L, pos)][0],
-                                  "by": {arm: cb[arm][(L, pos)][1] for arm in cb}})
             span = {}
             for cbx in cb.values():
                 for (L, pos), v in cbx.items():
-                    span[pos] = v[0]
-                break
+                    span.setdefault(pos, v[0])
             ps = sorted(span)
-            read = {"rule": read_rule(fam, uid), "n": len(ps),
-                    "toks": [span[p] for p in ps] if len(ps) <= 40 else [], "from": ps[0] if ps else None, "to": ps[-1] if ps else None}
+            if cb:
+                voc, vi, gs, gi, arm_g = [], {}, [], {}, {}
+                for arm in SLUGS:
+                    if arm not in cb:
+                        continue
+                    flat = []
+                    for pos in ps:
+                        for L in LAYERS:
+                            toks = (cb[arm].get((L, pos)) or ("", []))[1][:10]
+                            for t in toks:
+                                if t not in vi:
+                                    vi[t] = len(voc)
+                                    voc.append(t)
+                                flat.append(vi[t])
+                            flat.extend([-1] * (10 - len(toks)))
+                    key = tuple(flat)
+                    if key not in gi:
+                        gi[key] = len(gs)
+                        gs.append(enc(flat))
+                    arm_g[arm] = gi[key]
+                grid = {"pos": ps, "tok": [span[p] for p in ps], "voc": voc, "g": gs, "arm": arm_g}
+            read = {"rule": read_rule(fam, uid), "n": len(ps)}
         else:
-            read = {"rule": read_rule(fam, uid) or "last 12 tokens", "n": 0, "toks": []}
+            read = {"rule": read_rule(fam, uid) or "last 12 tokens", "n": 0}
         units.append({"id": uid, "group": g, "prompt": prompt_of(fam, uid, any_rows), "gold": gold, "extra": extra,
-                      "read": read, "arms": per, "cells": cell_list, "cells_by": why})
+                      "read": read, "arms": per, "grid": grid})
     fams_out.append({"family": fam, "desc": DESC.get(fam, ""), "zero": zero,
                      "scores": {arm: ({"value": res[arm]["value"], "n": res[arm]["n"]} if res[arm] else None) for arm in SLUGS},
                      "counts": c, "n_units": len(all_units(fam)),

@@ -4,8 +4,10 @@
 // 2. pure functions vs Python: per-category scores (build_*.py --check --dry), head-to-head counts recomputed in Python
 //    from the raw qual dumps / results, WSB macros vs scripts/wsb/noise.py, unit outcomes vs the benchmark's
 //    wsbench.fast.units (via build_wsb.py --check) and report.py's diff file, test-split numbers vs the registered runs.
-// 3. stub-DOM smoke test: all three tabs, the probe set switch, A/B, filters, item expand, hash.
-// Not tested: real browser layout / CSS rendering, focus styles, dark mode, 400px reflow.
+// 3. WSB readout grids vs the raw readout files (independent decode in Python).
+// 4. stub-DOM smoke test: all three tabs, the probe set switch, A/B pickers, head-to-head counts as filters, the
+//    one-at-a-time Examples deck (arrows, keys, outcome/category filters), grid cells vs the data, WSB position picker.
+// Not tested: real browser layout / CSS rendering, focus styles, sticky lens bar, 400px reflow.
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm"), cp = require("child_process");
 const R = "/workspace/o-lens-improvement", VIZ = "/workspace/fleet/projects/o-lens/viz";
@@ -42,7 +44,10 @@ const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
 eq(ids.length, new Set(ids).size, "static ids unique");
 ok([...html.matchAll(/<(select|input|textarea)\b([^>]*)>/g)].every(m => /\sid="/.test(m[2])), "static form controls have ids");
 // --root color tokens redefined for dark mode in both places
-ok((html.match(/--barm:/g) || []).length === 1 && !/prefers-color-scheme: dark/.test(html), "light theme only (user: white background, black serif text)");
+ok((html.match(/--barm:/g) || []).length === 1 && !/prefers-color-scheme|data-theme/.test(html), "light theme only (user: white background, black serif text)");
+ok(/--bg:#ffffff/.test(html) && /--fg:#000000/.test(html) && /body\{[^}]*background:var\(--bg\);color:var\(--fg\);font-family:var\(--f-body\)/.test(html) && /--f-body:Georgia[^;]*serif/.test(html), "white background, black text, serif body");
+ok([...html.matchAll(/font-family:var\(--f-mono\)/g)].length > 0 && !/body\{[^}]*f-mono/.test(html), "monospace only for tokens / prompt text");
+ok(!/\.item\{|id="list"|class="layers"/.test(html), "old long item list removed");
 
 // ---------- 2. pure functions vs Python ----------
 const pure = html.match(/\/\/ BEGIN PURE[\s\S]*?\/\/ END PURE/)[0];
@@ -187,38 +192,101 @@ Object.keys(diff).forEach(k => {
 ok(dBad.length === 0 && dOk > 0, `WSB outcomes agree with compare_5L_U_diff_units.jsonl (${dOk} checks)` + (dBad.length ? ": " + dBad.slice(0, 5).join(", ") : ""));
 const ui = ctx.unitIndex(W);
 ok(W.items.every(u => Object.keys(u.arms).every(a => ({ pass: "1", fail: "0", undecided: "u" })[u.arms[a].o] === W.out[a][ui[u.id]])), "WSB: browser outcomes = unit outcomes");
+const NL = W.layers.length;
 W.cats.forEach(c => {
   const us = W.items.filter(u => u.cat === c.key);
   ok(us.length <= (c.zero ? 3 : 20), `${c.key}: sample size ${us.length}`);
-  ok(us.every(u => u.cells.length <= 3 && u.cells.every(x => Object.keys(x.by).length === Object.keys(u.arms).length)), `${c.key}: <= 3 cells, same cells for every arm`);
+  if (c.key !== "nyt_connections") ok(us.every(u => u.grid && Object.keys(u.arms).every(a => (W.out[a][ui[u.id]] === "-") || u.grid.arm[a] != null) &&
+    u.grid.g.every(g => g.length === 2 * u.grid.pos.length * NL * 10) && u.grid.tok.length === u.grid.pos.length), `${c.key}: a readout grid for every arm that ran, full size`);
   ok(us.every(u => u.prompt.length <= 600 && Object.values(u.arms).every(a => a.sum.length <= 8)), `${c.key}: prompt / summary limits`);
 });
 const nyt = W.items.filter(u => u.cat === "nyt_connections");
-ok(nyt.length > 0 && nyt.every(u => u.cells.length === 0 && Object.values(u.arms).every(a => !a.quote && !a.sum.length) && /not republished/.test(u.prompt)), "NYT text not republished");
+ok(nyt.length > 0 && nyt.every(u => !u.grid && !u.cells && Object.values(u.arms).every(a => !a.quote && !a.sum.length) && /not republished/.test(u.prompt)), "NYT text not republished (no prompt, readouts, quotes, summaries)");
+ok(W.items.every(u => !("cells" in u)), "WSB: old 3-cell excerpts dropped (grid replaces them)");
+// judgings of one lens share readouts: stored once
+ok(W.items.filter(u => u.grid).every(u => u.grid.g.length <= W.lenses.length), "WSB: identical grids stored once (<= one per lens)");
+
+// ---------- 3. WSB grids vs raw readout files ----------
+const ARMSCFG = JSON.parse(fs.readFileSync(path.join(R, "scripts/viz/arms.json"), "utf8"));
+const RD = {}; ARMSCFG.arms.forEach(x => { RD[x.slug] = x.readouts; });
+const gridPicks = [];
+W.cats.forEach(c => { const u = W.items.find(x => x.cat === c.key && x.grid); if (u) [W.default_a, W.default_b].forEach(a => { if (u.grid.arm[a] != null) gridPicks.push([c.key, u.uid, a, RD[a]]); }); });
+let rawGrid = {};
+try { rawGrid = JSON.parse(py(["-"], `
+import ast, json
+src = open("${R}/scripts/viz/build_wsb.py").read()
+ns = {}
+for n in ast.parse(src).body:
+    if isinstance(n, ast.FunctionDef) and n.name in ("_byte_map", "dec"):
+        exec(compile(ast.Module([n], []), "b", "exec"), ns)
+ns["INV"] = ns["_byte_map"]()
+L = set(${JSON.stringify(W.layers)})
+out = {}
+for fam, uid, arm, rd in ${JSON.stringify(gridPicks)}:
+    g = {}
+    with open("${R}/.hf27/wsb/readouts/" + rd + "/" + fam + ".jsonl", encoding="utf-8") as f:
+        for line in f:
+            if uid not in line[:300]:
+                continue
+            r = json.loads(line)
+            if r["id"] == uid and r["layer"] in L:
+                g["%d|%d" % (r["layer"], r["pos"])] = [ns["dec"](t) for t in r["tokens"][:10]]
+    out[fam + "|" + uid + "|" + arm] = g
+print(json.dumps(out, ensure_ascii=False))
+`)); } catch (e) { ok(false, "raw WSB readouts readable: " + e.message); }
+let gChecked = 0;
+gridPicks.forEach(([fam, uid, arm]) => {
+  const u = W.items.find(x => x.id === fam + "|" + uid), raw = rawGrid[fam + "|" + uid + "|" + arm] || {}, G = ctx.gridOf(u, arm, NL);
+  const rawPos = [...new Set(Object.keys(raw).map(k => +k.split("|")[1]))].sort((x, y) => x - y);
+  eq(u.grid.pos, rawPos, `WSB grid ${fam} / ${arm}: read positions = raw readouts`);
+  let bad = 0;
+  u.grid.pos.forEach((p, pi) => W.layers.forEach((L, li) => {
+    const want = raw[L + "|" + p] || [];
+    for (let r = 0; r < 10; r++) { const got = ctx.gridTok(G, pi, li, r); gChecked++; if (got !== (r < want.length ? want[r] : null)) bad++; }
+  }));
+  eq(bad, 0, `WSB grid ${fam} / ${arm}: every cell = raw readout top 10`);
+});
+ok(gChecked > 10000, `WSB grid cells checked against raw files: ${gChecked}`);
+// gold marks / default position (brute force over the grid)
+let dpOk = 0, dpN = 0;
+W.items.filter(u => u.grid).forEach(u => {
+  const gs = ctx.wordSet(u.gold, true), Ga = ctx.gridOf(u, W.default_a, NL), Gb = ctx.gridOf(u, W.default_b, NL), np = u.grid.pos.length;
+  let best = null;
+  [Ga, Gb].forEach(G => { if (!G) return; for (let p = 0; p < np; p++) for (let l = 0; l < NL; l++) for (let r = 0; r < 10; r++) { const t = ctx.gridTok(G, p, l, r); if (t != null && ctx.overlaps(t, gs) && (!best || r + 1 < best.r || (r + 1 === best.r && p > best.p))) best = { r: r + 1, p }; } });
+  dpN++; if (ctx.defaultPos(Ga, Gb, gs, np) === (best ? best.p : np - 1)) dpOk++;
+});
+eq(dpOk, dpN, `WSB default position = best-ranked gold (else last), ${dpN} units`);
+ok(!ctx.overlaps(" the", ctx.wordSet(["the reason of the law"], true)) && ctx.overlaps(" law", ctx.wordSet(["the reason of the law"], true)) && ctx.overlaps("7", ctx.wordSet(["7"], true)), "gold marks skip stop words, keep single digits");
+
 // sizes
 const sizes = ["index.html", "data/wsb.json", "data/test.json", "data/probes.json"].map(f => fs.statSync(path.join(VIZ, f)).size);
 ok(sizes.reduce((s, x) => s + x, 0) < 16e6, `page + data < 16 MB (${(sizes.reduce((s, x) => s + x, 0) / 1e6).toFixed(2)} MB)`);
 
-// ---------- 3. stub-DOM smoke test ----------
+// ---------- 4. stub-DOM smoke test ----------
 const SELECTS = /^(lensA|lensB|fCat)$/;
 function makeDom() {
   const els = {};
   class El {
-    constructor(id) { this.id = id; this._html = ""; this.hidden = false; this.attrs = {}; this.listeners = {}; this.value = ""; this.textContent = ""; this.dataset = {}; this.parentNode = null; this.classList = { contains: () => false }; }
+    constructor(id) { this.id = id; this._html = ""; this.hidden = false; this.disabled = false; this.title = ""; this.attrs = {}; this.listeners = {}; this.value = ""; this.textContent = ""; this.dataset = {}; this.parentNode = null; this.classList = { contains: () => false }; this.scrolled = 0; }
     set innerHTML(h) { this._html = h; if (SELECTS.test(this.id)) { this._opts = [...h.matchAll(/<option value="([^"]*)"/g)].map(x => x[1]); this.value = this._opts[0] || ""; } }
     get innerHTML() { return this._html; }
     setAttribute(k, v) { this.attrs[k] = String(v); }
     getAttribute(k) { return this.attrs[k]; }
     addEventListener(t, f) { (this.listeners[t] = this.listeners[t] || []).push(f); }
-    fire(t, ev) { (this.listeners[t] || []).forEach(f => f(ev || { target: this, preventDefault() {} })); }
+    fire(t, ev) { (this.listeners[t] || []).forEach(f => f(ev || { target: this, preventDefault() {}, stopPropagation() {} })); }
     focus() {}
+    scrollIntoView() { this.scrolled++; }
     closest() { return null; }
   }
   ids.forEach(id => { els[id] = new El(id); });
+  els.topK.value = "5";
   const tabs = new El("tabs");
   ["tab-wsb", "tab-test", "tab-probes"].forEach(t => { els[t].parentNode = tabs; });
   els.setRow.hidden = true;
-  return { els, doc: { getElementById: id => els[id] || null, querySelector: () => null } };
+  const docL = {};
+  const doc = { getElementById: id => els[id] || null, querySelector: () => null, addEventListener(t, f) { (docL[t] = docL[t] || []).push(f); } };
+  doc.key = (key, shift, target) => (docL.keydown || []).forEach(f => f({ key, shiftKey: !!shift, target: target || { tagName: "BODY", getAttribute: () => null }, preventDefault() {} }));
+  return { els, doc };
 }
 function smoke(startHash) {
   const { els, doc } = makeDom();
@@ -232,70 +300,173 @@ function smoke(startHash) {
   };
   vm.createContext(sb);
   scripts.forEach(s => vm.runInContext(s, sb));
-  return { els, loc };
+  return { els, loc, doc };
 }
-const nItems = E => (E.list.innerHTML.match(/<div class="item[ "]/g) || []).length;
-const click = (el, data) => el.fire("click", { target: { closest: () => ({ dataset: data }) } });
-const status = E => { const o = {}; [...E.h2hStatus.innerHTML.matchAll(/<b>(\d+)<\/b><span>([^<]+)<\/span>/g)].forEach(m => { o[m[2]] = +m[1]; }); return o; };
+// a click whose target.closest(sel) answers per selector: {button: data, "tr[data-cat]": {dataset: {cat}}, "td[data-c]": ...}
+const click = (el, m) => el.fire("click", { target: { closest: sel => { const k = Object.keys(m).find(x => sel.indexOf(x) === 0); return k ? m[k] : null; } } });
+const btn = data => ({ button: Object.assign({ dataset: data }, data.id ? { id: data.id } : {}) });
+const counter = E => E.exCount.textContent;
+const big = E => { const o = {}; [...E.h2hBig.innerHTML.matchAll(/data-c="(\w+)"[^>]*><b>(\d+)<\/b>/g)].forEach(m => { o[m[1]] = +m[2]; }); return o; };
+const unesc = x => x.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+// grid rows of one lens in the card: [[{t, c}] per rank]
+function gridRows(E, who) {
+  return [...E.card.innerHTML.matchAll(new RegExp('<tr data-who="' + who + '"><td class="rk">\\d+</td>([\\s\\S]*?)</tr>', "g"))]
+    .map(m => [...m[1].matchAll(/<td(?: title="[^"]*")?>(?:<span class="([^"]*)">([\s\S]*?)<\/span>)?<\/td>/g)].map(c => c[2] == null ? null : { c: c[1], t: unesc(c[2]) }));
+}
+const curId = E => (E.card.innerHTML.match(/<div class="card" data-id="([^"]*)"/) || [])[1];
 (async () => {
   const flush = () => new Promise(r => setTimeout(r, 30));
   let s = smoke(""); await flush(); await flush();
   let E = s.els;
+  // ---- WSB ----
   eq(E.pane.attrs["aria-labelledby"], "tab-wsb", "WSB tab by default");
-  eq([E.lensA.value, E.lensB.value], ["jpp_L5", "jpp_A4_L5"], "WSB defaults: J++ vs centred A-lens");
+  eq([E.lensA.value, E.lensB.value], ["jpp_L5", "jpp_A4_L5"], "WSB defaults: J++ vs centred A-lens (strongest)");
+  ok(/task families/.test(E.note.textContent) && /Qwen3\.6-27B/.test(E.note.textContent) && /judge/.test(E.note.textContent), "WSB: one-line description (what, model, how scored)");
   eq(E.lensA._opts.length, 15, "WSB: 15 judged runs selectable");
   eq((E.scores.innerHTML.match(/class="srow/g) || []).length, W.lenses.length + 1, "WSB: one score row per lens + axis");
-  eq((E.scores.innerHTML.match(/class="dot/g) || []).length, 9, "WSB: 9 judging dots");
   eq((E.scores.innerHTML.match(/class="dot on"/g) || []).length, 2, "WSB: A and B judgings filled");
   let h = ctx.h2h(W, "jpp_L5", "jpp_A4_L5").all;
-  eq(status(E), Object.assign({ "A only": h.a, "B only": h.b, both: h.both, neither: h.neither }, h.other ? { other: h.other } : {}, { units: h.n }), "WSB head-to-head tiles");
+  eq(big(E), { a: h.a, b: h.b, both: h.both, neither: h.neither }, "WSB head-to-head: four big counts");
   eq((E.h2hTable.innerHTML.match(/<tr class="click/g) || []).length, W.cats.length, "WSB: head-to-head row per family");
-  eq((E.catTable.innerHTML.match(/<tbody>[\s\S]*/)[0].match(/<tr/g) || []).length, 15, "WSB: category table row per judged run");
-  eq(nItems(E), W.items.length, "WSB: every sampled unit listed");
-  click(E.fChips, { c: "b" });
-  eq(nItems(E), ctx.filterItems(W, "jpp_L5", "jpp_A4_L5", { cls: "b", cat: "all" }).length, "WSB: B only filter");
-  E.fCat.value = "conjunctive_association"; E.fCat.fire("change");
-  click(E.fChips, { c: "all" });
-  eq(nItems(E), 3, "WSB: zero family has 3 units");
-  ok(/not run/.test(E.list.innerHTML), "WSB: arm not run on a zero family is labelled");
-  E.fCat.value = "nyt_connections"; E.fCat.fire("change");
-  ok(/not republished/.test(E.list.innerHTML), "WSB: NYT units render redacted");
+  eq((E.catTable.innerHTML.match(/<tbody>[\s\S]*/)[0].match(/<tr/g) || []).length, W.cats.length + 1, "WSB: category table row per family + all");
+  eq((E.catTable.innerHTML.match(/<th class="ln/g) || []).length, 15, "WSB: category table column per judged run");
+  eq(counter(E), "1 / " + W.items.length, "WSB: deck = every sampled unit, one at a time");
+  eq((E.card.innerHTML.match(/<div class="card"/g) || []).length, 1, "WSB: exactly one example shown");
+  ok(E.exPrev.disabled && !E.exNext.disabled, "WSB: ← disabled on the first example");
+  eq(curId(E), W.items[0].id, "WSB: first example first");
+  E.exNext.fire("click");
+  eq([counter(E), curId(E)], ["2 / " + W.items.length, W.items[1].id], "→ button: next example");
+  s.doc.key("ArrowRight");
+  eq([counter(E), curId(E)], ["3 / " + W.items.length, W.items[2].id], "ArrowRight key: next example");
+  s.doc.key("ArrowLeft");
+  eq(curId(E), W.items[1].id, "ArrowLeft key: previous example");
+  s.doc.key("ArrowRight", false, { tagName: "SELECT", getAttribute: () => null });
+  eq(curId(E), W.items[1].id, "arrow keys ignored inside a select");
+  E.exPrev.fire("click");
+  eq(curId(E), W.items[0].id, "← button: previous example");
+  // grid of the current example vs the data, default position
+  const checkWsbCard = (label) => {
+    const u = W.items.find(x => x.id === curId(E)), a = E.lensA.value, b = E.lensB.value, k = +E.topK.value;
+    const Ga = ctx.gridOf(u, a, NL), Gb = ctx.gridOf(u, b, NL), gs = ctx.wordSet(u.gold, true);
+    const pi = ctx.defaultPos(Ga, Gb, gs, u.grid.pos.length);
+    const posTxt = (E.card.innerHTML.match(/<b class="mono" id="posCur">([^<]*)<\/b>/) || [])[1];
+    eq(posTxt && unesc(posTxt), u.grid.pos[pi] + " · " + ctx.showTok(u.grid.tok[pi]), `${label}: default position = best-ranked gold (else last)`);
+    [["A", Ga], ["B", Gb]].forEach(([w, G]) => {
+      const rows = gridRows(E, w);
+      eq(rows.length, G ? k : 0, `${label}: ${w} grid has ${k} rank rows`);
+      const want = []; for (let r = 0; r < k; r++) want.push(W.layers.map((L, l) => { const t = ctx.gridTok(G, pi, l, r); return t == null ? null : ctx.showTok(t); }));
+      eq(rows.map(r => r.map(c => c && c.t)), want, `${label}: ${w} grid cells = data (columns = layers, rows = ranks)`);
+      ok(rows.every((r, ri) => r.every((c, l) => !c || (/hit/.test(c.c) === ctx.overlaps(ctx.gridTok(G, pi, l, ri), gs)))), `${label}: ${w} gold tokens highlighted`);
+    });
+    return u;
+  };
+  checkWsbCard("WSB first example");
+  // find a unit where the gold appears, go there with the arrows
+  const ji = W.items.findIndex(u => u.grid && ctx.gridBest(ctx.gridOf(u, "jpp_L5", NL), ctx.wordSet(u.gold, true)));
+  for (let q = 0; q < ji; q++) E.exNext.fire("click");
+  eq(counter(E), (ji + 1) + " / " + W.items.length, "→ reaches example " + (ji + 1));
+  let u0 = checkWsbCard("WSB gold example");
+  ok(/class="t hit"/.test(E.card.innerHTML), "WSB: a gold token is highlighted");
+  ok(/judge: <span class="badge/.test(E.card.innerHTML) && /what the judge read/.test(E.card.innerHTML), "WSB: judge verdict + what the judge read");
+  E.topK.value = "10"; E.topK.fire("change");
+  checkWsbCard("WSB top 10");
+  // position picker
+  const before = (E.card.innerHTML.match(/id="posCur">([^<]*)</) || [])[1];
+  const pi0 = u0.grid.pos.map(String).indexOf(unesc(before).split(" · ")[0]);
+  click(E.card, btn({ id: pi0 > 0 ? "posPrev" : "posNext" }));
+  const after = (E.card.innerHTML.match(/id="posCur">([^<]*)</) || [])[1];
+  eq(unesc(after).split(" · ")[0], String(u0.grid.pos[pi0 > 0 ? pi0 - 1 : pi0 + 1]), "WSB: position ← / → moves one position");
+  const rowsAt = gridRows(E, "A"), pNew = pi0 > 0 ? pi0 - 1 : pi0 + 1;
+  eq(rowsAt.map(r => r.map(c => c && c.t)), [...Array(10).keys()].map(r => W.layers.map((L, l) => { const t = ctx.gridTok(ctx.gridOf(u0, "jpp_L5", NL), pNew, l, r); return t == null ? null : ctx.showTok(t); })), "WSB: grid follows the picked position");
+  click(E.card, btn({ p: "0" }));
+  ok(new RegExp('id="posCur">' + u0.grid.pos[0] + " ").test(E.card.innerHTML), "WSB: clicking a token picks that position");
+  s.doc.key("ArrowRight", true);
+  ok(new RegExp('id="posCur">' + u0.grid.pos[1] + " ").test(E.card.innerHTML), "WSB: shift+ArrowRight moves the position");
+  eq(curId(E), u0.id, "shift+arrow keeps the example");
+  E.topK.value = "5"; E.topK.fire("change");
+  // big counts filter the deck
+  click(E.h2hBig, btn({ c: "b" }));
+  const deckB = ctx.filterItems(W, "jpp_L5", "jpp_A4_L5", { cls: "b", cat: "all" });
+  eq(counter(E), "1 / " + deckB.length, "WSB: clicking 'B only' count sets the deck");
+  ok(/id="f-b" data-c="b" aria-pressed="true"/.test(E.fChips.innerHTML) && /id="big-b" data-c="b" aria-pressed="true"/.test(E.h2hBig.innerHTML), "WSB: B only shown as selected");
+  ok(E.ex.scrolled > 0, "WSB: clicking a count scrolls to the examples");
+  eq(curId(E), deckB[0].id, "filter change goes to the first example");
+  ok(/class="tag strong">B only/.test(E.card.innerHTML), "WSB: card tagged B only");
+  click(E.fChips, btn({ c: "all" }));
+  // category row click filters the deck
+  click(E.h2hTable, { "tr[data-cat]": { dataset: { cat: "conjunctive_association" } } });
+  eq([E.fCat.value, counter(E)], ["conjunctive_association", "1 / 3"], "WSB: head-to-head row click filters by family (zero family: 3 units)");
+  ok(/not run/.test(E.card.innerHTML), "WSB: arm not run on a zero family is labelled");
+  click(E.h2hTable, { "tr[data-cat]": { dataset: { cat: "poetry" } }, "td[data-c]": { dataset: { c: "neither" } } });
+  eq([E.fCat.value, counter(E)], ["poetry", "1 / " + ctx.filterItems(W, "jpp_L5", "jpp_A4_L5", { cls: "neither", cat: "poetry" }).length], "WSB: clicking a count cell filters family and outcome");
+  click(E.catTable, { "tr[data-cat]": { dataset: { cat: "nyt_connections" } } });
+  ok(/not republished/.test(E.card.innerHTML) && !/<table class="grid"/.test(E.card.innerHTML), "WSB: NYT units render redacted, no readouts");
+  eq(E.fCat.value, "nyt_connections", "category table row click filters");
+  E.fCat.value = "all"; E.fCat.fire("change");
   E.lensB.value = "jpp_rep2_L5"; E.lensB.fire("change");
   ok((E.scores.innerHTML.match(/class="dot on"/g) || []).length === 2 && /<b>AB<\/b>/.test(E.scores.innerHTML), "WSB: two judgings of J++ as A and B");
-  // test tab
+  // ---- test tab ----
   E["tab-test"].fire("click"); await flush(); await flush();
   eq(s.loc.hash, "#test", "hash #test");
   eq(E.pane.attrs["aria-labelledby"], "tab-test", "test tab selected");
-  eq([E.lensA.value, E.lensB.value], [T.default_a, T.default_b], "test defaults");
+  eq([E.lensA.value, E.lensB.value], [T.default_a, T.default_b], "test defaults (J++ vs strongest A-lens arm)");
+  ok(/153 prompts/.test(E.note.textContent) && /Qwen3\.5-9B/.test(E.note.textContent) && /pass@10/.test(E.note.textContent), "test: one-line description");
   eq((E.scores.innerHTML.match(/class="ci"/g) || []).length, 6, "test: CI whisker per lens");
   eq((E.scores.innerHTML.match(/reg \d/g) || []).length, 2, "test: registered value shown for J-lens and J++");
   h = ctx.h2h(T, T.default_a, T.default_b).all;
-  eq(status(E)["A only"], h.a, "test head-to-head tile");
-  eq(nItems(E), T.items.length, "test: every unit listed");
-  click(E.h2hTable, { c: "poetry" });
-  eq(nItems(E), T.items.filter(i => i.cat === "poetry").length, "test: head-to-head row click filters the category");
-  click(E.list, { id: T.items.find(i => i.cat === "poetry").id });
-  ok(/class="layers"/.test(E.list.innerHTML) && (E.list.innerHTML.match(/class="lrow/g) || []).length === T.layers.length, "test: click shows every layer for A and B");
-  ok(/class="t hit/.test(E.list.innerHTML), "test: accepted forms highlighted");
-  // probes tab, set switch
+  eq(big(E), { a: h.a, b: h.b, both: h.both, neither: h.neither }, "test head-to-head counts");
+  eq(counter(E), "1 / " + T.items.length, "test: deck = every unit");
+  const checkDump = (S, label) => {
+    const it = S.items.find(x => x.id === curId(E)), k = +E.topK.value;
+    [["A", E.lensA.value], ["B", E.lensB.value]].forEach(([w, slug]) => {
+      const e = S.views[slug][it.id], rows = gridRows(E, w);
+      const want = []; for (let r = 0; r < k; r++) want.push(S.layers.map((_, l) => { const x = ctx.dumpCell(e, l, r); return x && { c: x.c, t: ctx.showTok(x.t) }; }));
+      eq(rows, want, `${label}: ${w} grid = views (columns = layers, rows = ranks, marks)`);
+      const foot = (E.card.innerHTML.split('data-who="' + w + '"').slice(-1)[0].match(/<tr class="gr">([\s\S]*?)<\/tr>/) || [])[1] || "";
+      eq([...foot.matchAll(/<td>([^<]*)<\/td>/g)].map(m => m[1]), e.L.map(x => x[1] == null ? "–" : String(x[1])), `${label}: ${w} gold rank per layer`);
+      ok(new RegExp("<b>" + w + "</b> · " + ctx.esc(ctx.selName(S, slug)).replace(/[+()]/g, "\\$&")).test(E.card.innerHTML), `${label}: ${w} labelled with the lens`);
+    });
+    ok(E.card.innerHTML.indexOf(ctx.esc(it.text)) >= 0, `${label}: prompt shown`);
+    return it;
+  };
+  checkDump(T, "test first example");
+  click(E.h2hTable, { "tr[data-cat]": { dataset: { cat: "poetry" } } });
+  eq(counter(E), "1 / " + T.items.filter(i => i.cat === "poetry").length, "test: head-to-head row click filters the category");
+  const jt = ctx.filterItems(T, T.default_a, T.default_b, { cls: "all", cat: "poetry" }).findIndex(it => T.views[T.default_a][it.id].L.some(x => x[2].some(r => r < 5)));
+  for (let q = 0; q < jt; q++) s.doc.key("ArrowRight");
+  checkDump(T, "test poetry example");
+  ok(/class="t hit"/.test(E.card.innerHTML), "test: accepted forms highlighted");
+  ok(/found|missed/.test(E.card.innerHTML) && /at L\d+/.test(E.card.innerHTML), "test: verdict with best rank and layer");
+  E.topK.value = "10"; E.topK.fire("change");
+  checkDump(T, "test top 10");
+  E.topK.value = "5"; E.topK.fire("change");
+  // ---- probes tab, set switch ----
   E["tab-probes"].fire("click"); await flush(); await flush();
   ok(!E.setRow.hidden && /set-v1/.test(E.setSw.innerHTML), "probes: set switch shown");
   eq(E.lensA._opts.length, P2.sel.length, "probes v2: every curated lens selectable");
-  eq(nItems(E), 165, "probes v2: 165 probes listed");
-  ok(/class="t theme"/.test(E.list.innerHTML) && /class="t near"/.test(E.list.innerHTML), "probes: near and theme marks rendered");
-  click(E.setSw, { s: "v1" });
-  eq(nItems(E), 121, "probes v1: 121 probes listed");
+  eq([E.lensA.value, E.lensB.value], [P2.default_a, P2.default_b], "probes defaults");
+  eq(counter(E), "1 / 165", "probes v2: 165 probes in the deck");
+  ok(/150 scored, 15 controls/.test(E.note.textContent), "probes v2: description");
+  checkDump(P2, "probes v2 first");
+  E.topK.value = "10"; E.topK.fire("change");
+  const jp = P2.items.findIndex(it => { const e = P2.views[P2.default_a][it.id]; return e.L.some(x => x[5].length) && e.L.some(x => x[4].length && !x[2].length); });
+  for (let q = 0; q < jp; q++) E.exNext.fire("click");
+  checkDump(P2, "probes v2 marks example");
+  ok(/class="t theme"/.test(E.card.innerHTML) && /class="t near"/.test(E.card.innerHTML), "probes: near and theme marks rendered");
+  click(E.setSw, btn({ s: "v1" }));
+  eq(counter(E), "1 / 121", "probes v1: 121 probes");
   ok(/not in the model's own next-token top 10/.test(E.note.textContent), "probes v1: subset stated");
-  click(E.fChips, { c: "neither" });
-  eq(nItems(E), ctx.h2h(P1, E.lensA.value, E.lensB.value).all.neither, "probes v1: neither filter");
+  click(E.h2hBig, btn({ c: "neither" }));
+  eq(counter(E), "1 / " + ctx.h2h(P1, E.lensA.value, E.lensB.value).all.neither, "probes v1: neither count = deck size");
   E["tab-wsb"].fire("click"); await flush();
   ok(E.setRow.hidden, "set switch hidden outside probes");
-  // start on #probes
+  eq(counter(E), "1 / " + W.items.length, "tab switch resets the filters");
+  // start on #probes / #test
   s = smoke("#probes"); await flush(); await flush();
   eq(s.els.pane.attrs["aria-labelledby"], "tab-probes", "#probes opens the probes tab");
-  ok(nItems(s.els) > 0, "probes tab renders when opened first");
+  ok(/<table class="grid"/.test(s.els.card.innerHTML), "probes tab renders when opened first");
   s = smoke("#test"); await flush(); await flush();
-  ok(nItems(s.els) === T.items.length, "test tab renders when opened first");
+  eq(counter(s.els), "1 / " + T.items.length, "test tab renders when opened first");
   console.log(`${nPass} passed, ${nFail} failed`);
   process.exit(nFail ? 1 : 0);
 })().catch(e => { console.log("FAIL smoke: " + (e.stack || e)); process.exit(1); });
