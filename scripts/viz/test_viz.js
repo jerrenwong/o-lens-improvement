@@ -42,7 +42,7 @@ const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
 eq(ids.length, new Set(ids).size, "static ids unique");
 ok([...html.matchAll(/<(select|input|textarea)\b([^>]*)>/g)].every(m => /\sid="/.test(m[2])), "static form controls have ids");
 // --root color tokens redefined for dark mode in both places
-ok((html.match(/--barm:/g) || []).length === 3, "chart token defined for light, dark (media) and dark (attribute)");
+ok((html.match(/--barm:/g) || []).length === 1 && !/prefers-color-scheme: dark/.test(html), "light theme only (user: white background, black serif text)");
 
 // ---------- 2. pure functions vs Python ----------
 const pure = html.match(/\/\/ BEGIN PURE[\s\S]*?\/\/ END PURE/)[0];
