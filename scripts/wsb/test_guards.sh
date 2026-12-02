@@ -1,5 +1,5 @@
 #!/bin/bash
-# Offline tests of the spend guards (no API key, no API call). Pod, after setup_pod.sh.
+# Offline tests of the spend guards (no API key, no API call). Pod, after setup_pod.sh (hub: WSB_HUB=1, after setup_hub.sh).
 #   bash /workspace/o-lens-improvement/scripts/wsb/test_guards.sh
 # 1. wsb_or_ledger hook: installed in a fresh interpreter of the wsbench env (as every `wsbench judge` child
 #    of `wsbench run` is), writes one ledger row from a fake OpenRouter response through llm._chat_result,
@@ -11,7 +11,7 @@ set -uo pipefail
 source /workspace/o-lens-improvement/scripts/wsb/env.sh
 T=$R/runs/wsb/test_guards; rm -rf "$T"; mkdir -p "$T"
 echo "== 1. ledger hook"
-env -u OPENROUTER_API_KEY WSB_OR_LEDGER=$T/hook_ledger.jsonl WSB_OR_STOP=$T/HOOK_STOP "$WPY" - <<'EOF'
+env -u OPENROUTER_API_KEY WSB_OR_LEDGER=$T/hook_ledger.jsonl WSB_OR_STOP=$T/HOOK_STOP "${WPY_CMD[@]}" - <<'EOF'
 import asyncio, json, os, subprocess, sys
 from types import SimpleNamespace as NS
 from wsbench import llm
@@ -56,7 +56,7 @@ done
 EOF
 chmod +x "$FAKE" 2>/dev/null || true
 J=$T/judge_test.sh
-sed -e "s#\"\$WSBENCH\"#bash $FAKE#g" -e 's#if \[ "\$DRY" != 1 \]; then#if false; then#' "$WSB/judge.sh" > "$J"
+sed -e "s#\"\${WSBENCH_CMD\[@\]}\"#bash $FAKE#g" -e 's#if \[ "\$DRY" != 1 \]; then#if false; then#' "$WSB/judge.sh" > "$J"
 mkdir -p "$RO_ROOT/_fake"
 for f in poetry introspection; do echo '{"layers": [24, 32], "sampling": "tokens10", "reads": "full"}' > "$RO_ROOT/_fake/$f.jsonl.meta.json"; done
 t0=$(date +%s)

@@ -1,6 +1,7 @@
 #!/bin/bash
 # Judge one lens's readouts with WorkspaceBench (summary mode, fast subset) through OpenRouter. Resumable.
-# Usage (pod, after setup_pod.sh and make_readouts.py; the key comes ONLY from the caller's environment):
+# Usage (pod, after setup_pod.sh and make_readouts.py; the key comes ONLY from the caller's environment;
+#   on the CPU hub prefix WSB_HUB=1, after setup_hub.sh):
 #   LENS=jpp bash judge.sh                                   # all 18 fast families, Luna recipe, MAX_USD=25
 #   LENS=jpp FAMILIES=poetry,model_multihop bash judge.sh    # some families
 #   LENS=jpp FAMILIES=poetry LIMIT=5 bash judge.sh           # first 5 items (bank order) of each family: trial
@@ -9,7 +10,8 @@
 # Env: LENS (dir under $RO_ROOT), JUDGE (default openai/gpt-6-luna), FAMILIES (default: the 18 fast families),
 #   LIMIT, LAYERS (default: the sidecar's layers), MAX_USD (default 25, cumulative per output dir),
 #   CONCURRENCY (calls in flight per family, default 64), SLOTS (cap over all processes, default 256),
-#   FAMILY_WORKERS (default 8), OUT (default $JUDGED_ROOT/<judge tag>/<LENS>[_L<n>][_lim<N>]), EXTRA_OPTS.
+#   FAMILY_WORKERS (default 8), OUT (default $JUDGED_ROOT/<judge tag>/<LENS>[_L<n>][_lim<N>]), EXTRA_OPTS,
+#   SUMM_STORE (default .hf27/wsb/summ_store/<judge tag>/<LENS>; DRY=1: $OUT/_summ_store_dry), WSB_HUB=1 (env.sh).
 # What it runs (docs/judges.md "The validated Luna instrument is a recipe"; OpenRouter route instead of their
 # OpenAI-direct route: ASSUMPTION that Luna on OpenRouter behaves like Luna on OpenAI):
 #   WSBENCH_OPENROUTER_MAX_OUT=32000 wsbench run --fast families=<A> judge_model=$JUDGE judge_effort=low
@@ -49,10 +51,13 @@ NL=$(echo "$LAYERS" | tr ',' '\n' | wc -l)
 TAG=$(echo "$JUDGE" | tr '/' '_')
 SUF=""; [ "$NL" != 11 ] && SUF="_L$NL"; [ "$LIMIT" != 0 ] && SUF="${SUF}_lim$LIMIT"
 OUT=${OUT:-$JUDGED_ROOT/$TAG/$LENS$SUF}
+case "$OUT" in /*) ;; *) OUT=$PWD/$OUT;; esac   # FIX: wsbench runs from $WSB_SRC, so a relative OUT landed there
 mkdir -p "$OUT"
 LOG=$OUT/judge_$(date +%Y%m%d_%H%M%S).log
 # per-layer digests are shared between layer configs of the same lens and judge (summ_store, docs/summarizer.md)
-SUMM_STORE=$R/.hf27/wsb/summ_store/$TAG/$LENS
+# (override with SUMM_STORE=<dir>; a DRY run defaults to $OUT/_summ_store_dry so it never touches a real store)
+SUMM_STORE_REAL=$R/.hf27/wsb/summ_store/$TAG/$LENS
+if [ "$DRY" = 1 ]; then SUMM_STORE=${SUMM_STORE:-$OUT/_summ_store_dry}; else SUMM_STORE=${SUMM_STORE:-$SUMM_STORE_REAL}; fi
 mkdir -p "$SUMM_STORE"
 
 IS_LUNA=0; [ "$JUDGE" = openai/gpt-6-luna ] && IS_LUNA=1
@@ -76,26 +81,27 @@ EFF_B=(judge_effort=default)
 export WSB_OR_LEDGER=$OUT/or_ledger.jsonl WSB_OR_STOP=$OUT/STOP
 export WSB_TOKEN_LEDGER=$OUT/anthropic_ledger.jsonl        # stays empty: proves no Claude call was made
 # FIX: honour a caller's WSB_SLOTS so several judge.sh (arms) in parallel share one cap
-export WSB_SLOTS=${WSB_SLOTS:-/tmp/wsb_slots_$$:$SLOTS}
+export WSB_SLOTS=${WSB_SLOTS:-$TMPDIR/wsb_slots_$$:$SLOTS}   # pod: TMPDIR=/tmp
 [ "$IS_LUNA" = 1 ] && export WSBENCH_OPENROUTER_MAX_OUT=32000
 unset WSBENCH_OPENAI_ROUTE
 [ -e "$OUT/STOP" ] && { echo "$OUT/STOP exists (spend cap hit earlier): remove it to continue"; exit 2; }
 {
   echo "== $(date -Is) lens=$LENS judge=$JUDGE layers=$LAYERS limit=$LIMIT max_usd=$MAX_USD"
   echo "   group A (run): $A_LIST"; echo "   group B (judge, effort default): $B_LIST"; echo "   out=$OUT"
+  echo "   summ_store=$SUMM_STORE ($(ls "$SUMM_STORE" | wc -l) entries at start) env=$([ "$WSB_HUB" = 1 ] && echo hub || echo pod) tmp=$TMPDIR"
 } | tee -a "$LOG"
 
 cd "$WSB_SRC" || exit 2
 NOCLAUDE=(env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN -u ANTHROPIC_PROFILE)
 PIDS=()
 if [ -n "$A_LIST" ]; then   # setsid: each job is its own process group, so the watchdog can kill its children
-  setsid "${NOCLAUDE[@]}" "$WSBENCH" run families="$A_LIST" readouts_root="$RO" out="$OUT" \
+  setsid "${NOCLAUDE[@]}" "${WSBENCH_CMD[@]}" run families="$A_LIST" readouts_root="$RO" out="$OUT" \
     family_workers="$FAMILY_WORKERS" "${COMMON[@]}" "${EFF_A[@]}" >> "$LOG" 2>&1 &
   PIDS+=($!)
 fi
 for f in $B_LIST; do
   mkdir -p "$OUT/$f"
-  setsid "${NOCLAUDE[@]}" "$WSBENCH" judge family="$f" readouts="$RO/$f.jsonl" out="$OUT/$f" \
+  setsid "${NOCLAUDE[@]}" "${WSBENCH_CMD[@]}" judge family="$f" readouts="$RO/$f.jsonl" out="$OUT/$f" \
     "${COMMON[@]}" "${EFF_B[@]}" > "$OUT/judge_$f.log" 2>&1 &
   PIDS+=($!)
 done
@@ -119,6 +125,6 @@ RC=0; for p in "${PIDS[@]}"; do wait "$p" || RC=$?; done
 kill "$WD_PID" 2>/dev/null
 echo "== $(date -Is) judge exit=$RC" | tee -a "$LOG"
 # the table over every family in OUT (rewrites summary.md; Luna rows are never pinned, so the tool's macro is empty)
-"$WSBENCH" report dir="$OUT" --fast >> "$LOG" 2>&1
+"${WSBENCH_CMD[@]}" report dir="$OUT" --fast >> "$LOG" 2>&1
 python3 "$WSB/cost.py" "$OUT" | tee "$OUT/cost.md"
 exit $RC
