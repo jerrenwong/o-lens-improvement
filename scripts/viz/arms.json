@@ -2,62 +2,35 @@
  "root": "runs/wsb/openai_gpt-6-luna",
  "readouts": ".hf27/wsb/readouts",
  "judge": "GPT-6 Luna via OpenRouter (not the benchmark's own judge)",
- "layers": [
-  24,
-  32,
-  40,
-  48,
-  56
- ],
+ "layers": [24, 32, 40, 48, 56],
  "default_a": "jpp_L5",
  "default_b": "jpp_A4_L5",
+ "lenses": [
+  {"slug": "jpp", "name": "J++"},
+  {"slug": "jpp_alens", "name": "J++ + A-lens (both questions)"},
+  {"slug": "jpp_alensU", "name": "J++ + A-lens (unstated word)"},
+  {"slug": "jpp_A1", "name": "J++ + A-lens (probability, 98k)"},
+  {"slug": "jpp_A3", "name": "J++ + A-lens (chat positions)"},
+  {"slug": "jpp_A4", "name": "J++ + A-lens, centred", "strongest": true},
+  {"slug": "jpp_A5", "name": "J++ + A-lens, chat positions + centred"},
+  {"slug": "jpp_A7c", "name": "J++ + decoy A-lens, chat positions + centred"}
+ ],
  "arms": [
-  {
-   "slug": "jpp_L5",
-   "name": "J++",
-   "readouts": "jpp"
-  },
-  {
-   "slug": "jpp_alens_L5",
-   "name": "J++ + A-lens (both questions)",
-   "readouts": "jpp_alens"
-  },
-  {
-   "slug": "jpp_alensU_L5",
-   "name": "J++ + A-lens (unstated word)",
-   "readouts": "jpp_alensU"
-  },
-  {
-   "slug": "jpp_A1_L5",
-   "name": "J++ + A-lens (probability, 98k)",
-   "readouts": "jpp_A1"
-  },
-  {
-   "slug": "jpp_A3_L5",
-   "name": "J++ + A-lens (chat positions)",
-   "readouts": "jpp_A3"
-  },
-  {
-   "slug": "jpp_A4_L5",
-   "name": "J++ + A-lens, centred",
-   "readouts": "jpp_A4",
-   "strongest": true
-  },
-  {
-   "slug": "jpp_A5_L5",
-   "name": "J++ + A-lens, chat positions + centred",
-   "readouts": "jpp_A5"
-  },
-  {
-   "slug": "jpp_rep_L5",
-   "name": "J++ (same readouts, judged again)",
-   "readouts": "jpp_rep"
-  },
-  {
-   "slug": "jpp_A7c_L5",
-   "name": "J++ + decoy A-lens, chat positions + centred",
-   "readouts": "jpp_A7c"
-  }
+  {"slug": "jpp_L5", "lens": "jpp", "judging": 1, "readouts": "jpp"},
+  {"slug": "jpp_rep_L5", "lens": "jpp", "judging": 2, "readouts": "jpp_rep"},
+  {"slug": "jpp_rep2_L5", "lens": "jpp", "judging": 3, "readouts": "jpp_rep2"},
+  {"slug": "jpp_rep3_L5", "lens": "jpp", "judging": 4, "readouts": "jpp_rep3"},
+  {"slug": "jpp_rep4_L5", "lens": "jpp", "judging": 5, "readouts": "jpp_rep4"},
+  {"slug": "jpp_alens_L5", "lens": "jpp_alens", "judging": 1, "readouts": "jpp_alens"},
+  {"slug": "jpp_alensU_L5", "lens": "jpp_alensU", "judging": 1, "readouts": "jpp_alensU"},
+  {"slug": "jpp_A1_L5", "lens": "jpp_A1", "judging": 1, "readouts": "jpp_A1"},
+  {"slug": "jpp_A3_L5", "lens": "jpp_A3", "judging": 1, "readouts": "jpp_A3"},
+  {"slug": "jpp_A4_L5", "lens": "jpp_A4", "judging": 1, "readouts": "jpp_A4"},
+  {"slug": "jpp_A4r2_L5", "lens": "jpp_A4", "judging": 2, "readouts": "jpp_A4r2"},
+  {"slug": "jpp_A4r3_L5", "lens": "jpp_A4", "judging": 3, "readouts": "jpp_A4r3"},
+  {"slug": "jpp_A4r4_L5", "lens": "jpp_A4", "judging": 4, "readouts": "jpp_A4r4"},
+  {"slug": "jpp_A5_L5", "lens": "jpp_A5", "judging": 1, "readouts": "jpp_A5"},
+  {"slug": "jpp_A7c_L5", "lens": "jpp_A7c", "judging": 1, "readouts": "jpp_A7c"}
  ],
  "families": [
   "arithmetic_intermediates",

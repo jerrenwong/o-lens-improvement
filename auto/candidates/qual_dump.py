@@ -8,7 +8,10 @@ Env: QUAL_LENS (candidate file, required) plus that candidate's own env vars; QU
 stem); QUAL_PROBES (probe json, optional; needs the full model, so NOT with --lite); QUAL_SETS (default
 "bench-fit,bench-dev,probes"); QUAL_TOPK (default 20); QUAL_NOTE (free text for meta.built).
 Sets: bench-fit = ctx.fit; bench-dev = the dev rows of auto/split_<tag>.json, read from the model's bench file (test and
-held-out-only rows are never read); probes = raw text, read at its LAST token (model.encode = harness tokenization).
+held-out-only rows are never read by default); probes = raw text, read at its LAST token (model.encode = harness tokenization).
+bench-test (display only, explicit opt-in: QUAL_SETS must name it AND QUAL_ALLOW_TEST=1, else the run stops) = the test rows
+of auto/split_<tag>.json from the bench file, for the lens visualizer. Nothing is fitted or selected on them: the lens is
+built exactly as without it (lam from its own FIT-split rule) and the test rows are only transported and ranked.
 Ranks and top lists: filter f4 (auto/filters.py, word groups), whatever --filter the lens was built under (recorded).
 Probe words with no single-token form are matched by their first token piece (>= 3 chars; forms[].kind = "piece");
 per probe: is_next (accepted form in the model's own f4 next-token top 10), scorable (some usable form).
@@ -238,7 +241,12 @@ def build(ctx):
     if "bench-fit" in sets:
         f = ctx.fit
         bench_rows("bench-fit", f.eval_slugs, f.item_names, f.candidates, f.resid)
-    if "bench-dev" in sets:
+    if "bench-test" in sets and os.environ.get("QUAL_ALLOW_TEST") != "1":
+        raise SystemExit("qual_dump: bench-test reads the held-out test split; set QUAL_ALLOW_TEST=1 to confirm "
+                         "(display only: nothing is fitted or selected on it)")
+    for set_name, key in (("bench-dev", "dev"), ("bench-test", "test")):
+        if set_name not in sets:
+            continue
         spec = importlib.util.spec_from_file_location("qual_eval_cfg", R / "auto" / "evaluate.py")
         ev = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(ev)  # module level only defines MODELS etc.; main() is not run
@@ -246,13 +254,14 @@ def build(ctx):
         bench = Bench.load(R / cfg["bench"])
         split = json.loads((R / f"auto/split_{tag}.json").read_text())
         pos = {k: i for i, k in enumerate(zip(bench.eval_slugs, bench.item_names))}
-        dev_idx = sorted(pos[tuple(k)] for k in split["dev"])
-        assert not set(dev_idx) & {pos[tuple(k)] for k in split["test"]}, "dev and test overlap"
-        assert not set(dev_idx) & set(bench.index("fit")), "dev and fit overlap"
-        di = torch.as_tensor(dev_idx, dtype=torch.long)
+        idx = sorted(pos[tuple(k)] for k in split[key])
+        other = "test" if key == "dev" else "dev"
+        assert not set(idx) & {pos[tuple(k)] for k in split[other]}, "dev and test overlap"
+        assert not set(idx) & set(bench.index("fit")), f"{key} and fit overlap"
+        di = torch.as_tensor(idx, dtype=torch.long)
         resid = {l: v[di].to(ctx.device).float() for l, v in bench.resid.items()}
-        bench_rows("bench-dev", [bench.eval_slugs[i] for i in dev_idx], [bench.item_names[i] for i in dev_idx],
-                   [bench.candidates[i] for i in dev_idx], resid)
+        bench_rows(set_name, [bench.eval_slugs[i] for i in idx], [bench.item_names[i] for i in idx],
+                   [bench.candidates[i] for i in idx], resid)
         del bench
     probe_ids = set()
     if "probes" in sets:
@@ -309,7 +318,7 @@ def build(ctx):
     if probe_ids:  # never mask a probe's accepted / near form
         ex = ex[~torch.isin(ex, torch.as_tensor(sorted(probe_ids), dtype=ex.dtype))]
     items, counts = [], {}
-    for set_name in ("bench-fit", "bench-dev", "probes"):
+    for set_name in ("bench-fit", "bench-dev", "bench-test", "probes"):
         if set_name not in groups:
             continue
         rows, resid = groups[set_name]

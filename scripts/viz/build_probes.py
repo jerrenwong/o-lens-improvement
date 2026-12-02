@@ -1,16 +1,14 @@
-"""Tab A data of the lens visualizer: every lens dump on probes v2, top-10 per layer, hit / near / theme marks.
-
+"""'Our probes' tab of the lens visualizer (9B, self-written prompts): two sets in the shared tab shape (qualtab.py).
+  v2 = probes/probes_v2.json (hard probes), dumps runs/qual/9b_v2, every curated lens in scripts/viz/lenses.json;
+  v1 = probes/probes_v1.json, only the probes whose concept is NOT among the model's own next-token top 10 (is_next False:
+       finding those is not next-word prediction), dumps runs/qual/9b, the curated lenses that have a v1 dump.
 Usage (hub, python3 stdlib):
-  python3 /workspace/o-lens-improvement/scripts/viz/build_probes.py [--manifest scripts/viz/lenses.json]
+  python3 scripts/viz/build_probes.py [--manifest scripts/viz/lenses.json]
       [--out /workspace/fleet/projects/o-lens/viz/data/probes.json] [--check] [--dry]
-Inputs: every *.json qual dump in the manifest's "dumps" folder (format: scripts/qual/qualfmt.py) and the probe file.
-Lenses listed in the manifest keep its order and names; a dump not listed and not in "skip" is added at the end
-under its meta.lens name (so a new dump appears after a plain re-run). --check prints found counts per lens and kind.
-Output (compact JSON):
-  {"k", "layers", "kinds", "default_a", "default_b", "items": [{id, kind, diff, text, acc, near, theme, note, model}],
-   "lenses": [{slug, name, strongest, lens, file, by_id: {id: {bl, br, L: [[t10, r, h, hp, nh, th], ...]}}}]}
-  t10 = top-10 tokens at that layer; r = best accepted rank (any depth, may exceed 10); h / hp / nh / th = indices in
-  t10 of accepted / accepted-by-first-piece / near / theme (near_wrong) tokens. "found" = best_rank <= k.
+A v2 dump not listed in the manifest and not in "skip" is added at the end under its meta.lens name.
+Score = found share over scorable probes (found = an accepted form in the top 10 at any layer, f4), 95% percentile
+bootstrap (5000 draws, probes resampled within kind, seed 0). Controls (no accepted word) are units with outcome "x".
+Output: {"sets": [v2, v1]}. --check prints {set: {slug: {kind: [found, n]}}} (for test_viz.js).
 """
 import argparse
 import json
@@ -18,8 +16,8 @@ import os
 import sys
 
 R = "/workspace/o-lens-improvement"
-sys.path.insert(0, os.path.join(R, "scripts", "qual"))
-import qualfmt  # noqa: E402
+sys.path.insert(0, os.path.join(R, "scripts", "viz"))
+import qualtab  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--manifest", default=os.path.join(R, "scripts/viz/lenses.json"))
@@ -30,96 +28,88 @@ a = ap.parse_args()
 
 man = json.load(open(a.manifest))
 K = int(man.get("k", 10))
-probes = json.load(open(os.path.join(R, man["probes"])))["probes"]
-P = {p["id"]: p for p in probes}
-ddir = os.path.join(R, man["dumps"])
-files = sorted(f for f in os.listdir(ddir) if f.endswith(".json"))
-slugs = [f[:-5] for f in files]
-listed = [l for l in man["lenses"] if l["slug"] in slugs]
-missing = [l["slug"] for l in man["lenses"] if l["slug"] not in slugs]
-if missing:
-    print("manifest lenses without a dump (left out):", ", ".join(missing), file=sys.stderr)
-extra = [s for s in slugs if s not in {l["slug"] for l in man["lenses"]} and s not in set(man.get("skip", []))]
+SETS = [dict(id="v2", label="v2: hard probes", dumps=man["dumps"], probes=man["probes"], subset=None, extra=True),
+        dict(id="v1", label="v1: not next word", dumps="runs/qual/9b", probes="probes/probes_v1.json", subset="not_next", extra=False)]
 
 
-def theme_idx(top, words):
-    keys = {qualfmt.normal_form(w) for w in words if w and " " not in w.strip()}
-    return [i for i, t in enumerate(top) if qualfmt.normal_form(t) in keys]
-
-
-def cut(idx):
-    return [i for i in (idx or []) if i < K]
-
-
-lenses, layers0, model_of = [], None, {}
-order = [(l["slug"], l) for l in listed] + [(s, None) for s in extra]
-for slug, entry in order:
-    d = qualfmt.load(os.path.join(ddir, slug + ".json"))
-    meta = d["meta"]
-    if layers0 is None:
-        layers0 = meta["layers"]
-    elif meta["layers"] != layers0:
-        print(f"{slug}: layers {meta['layers']} differ from {layers0}", file=sys.stderr)
-    by = {}
-    for it in d["items"]:
-        if it["id"] not in P:
+def build_set(cfg):
+    probes = json.load(open(os.path.join(R, cfg["probes"])))["probes"]
+    P = {p["id"]: p for p in probes}
+    ddir = os.path.join(R, cfg["dumps"])
+    have = {f[:-5] for f in os.listdir(ddir) if f.endswith(".json")}
+    order = [(l["slug"], l) for l in man["lenses"] if l["slug"] in have]
+    if cfg["extra"]:
+        known = {l["slug"] for l in man["lenses"]} | set(man.get("skip", []))
+        order += [(s, None) for s in sorted(have - known)]
+    lenses, views, layers, model_of, is_next = [], {}, None, {}, {}
+    for slug, entry in order:
+        d = qualtab.qualfmt.load(os.path.join(ddir, slug + ".json"))
+        meta = d["meta"]
+        if meta.get("probes_file") != cfg["probes"]:
+            print(f"[{cfg['id']}] {slug}: probes file {meta.get('probes_file')} (left out)", file=sys.stderr)
             continue
-        p = P[it["id"]]
-        L = []
-        for e in it["layers"]:
-            top = e["t"][:K]
-            L.append([top, e.get("r"), cut(e.get("h")), cut(e.get("hp")), cut(e.get("nh")),
-                      theme_idx(top, p.get("near_wrong") or [])])
-        by[it["id"]] = {"bl": it.get("best_layer"), "br": it.get("best_rank"), "L": L}
-        if it.get("model") and it["id"] not in model_of:
-            m = it["model"]
-            model_of[it["id"]] = {"next": (m.get("next") or [])[:10], "knows": (m.get("knows") or [])[:10],
-                                  "knows_rank": m.get("knows_rank")}
-    lenses.append({"slug": slug, "name": (entry or {}).get("name") or meta.get("lens") or slug,
-                   "strongest": bool((entry or {}).get("strongest")), "lens": meta.get("lens"),
-                   "file": os.path.join(man["dumps"], slug + ".json"), "layers": meta["layers"], "by_id": by})
-    print(f"lens {slug}: {len(by)} items" + ("" if entry else " (not in manifest: added at the end)"), file=sys.stderr)
-
-items = []
-for p in probes:
-    items.append({"id": p["id"], "kind": p["category"], "diff": p.get("difficulty"), "text": p["text"],
-                  "acc": p.get("accepted") or [], "near": p.get("near") or [], "theme": p.get("near_wrong") or [],
-                  "note": p.get("note") or "", "model": model_of.get(p["id"])})
-kinds = []
-for p in probes:
-    if p["category"] not in kinds:
-        kinds.append(p["category"])
-strong = next((l["slug"] for l in lenses if l["strongest"]), lenses[-1]["slug"] if lenses else None)
-out = {"k": K, "layers": layers0, "kinds": kinds, "default_a": man.get("default_a", "jpp"), "default_b": strong,
-       "model": "Qwen3.5-9B", "items": items, "lenses": lenses}
-s = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
-if not a.dry:
-    os.makedirs(os.path.dirname(a.out), exist_ok=True)
-    with open(a.out, "w", encoding="utf-8") as f:
-        f.write(s)
-print(f"{'built' if a.dry else 'wrote'} {a.out} ({len(s) / 1e6:.2f} MB, {len(lenses)} lenses, {len(items)} probes)", file=sys.stderr)
-
-
-def found(lens, pid):
-    e = lens["by_id"].get(pid)
-    return bool(e) and e["br"] is not None and e["br"] <= K
-
-
-def counts():
-    """{slug: {kind: [found, n]}} over scorable probes (accepted words, not controls); 'all' = total."""
-    res = {}
-    for l in lenses:
-        c = {}
-        for it in items:
-            if not it["acc"]:
+        if layers is None:
+            layers = meta["layers"]
+        elif meta["layers"] != layers:
+            print(f"[{cfg['id']}] {slug}: layers {meta['layers']} differ from {layers}", file=sys.stderr)
+        v = {}
+        for it in d["items"]:
+            if it.get("set", "probes") != "probes" or it["id"] not in P:
                 continue
-            for key in (it["kind"], "all"):
-                c.setdefault(key, [0, 0])
-                c[key][1] += 1
-                c[key][0] += found(l, it["id"])
-        res[l["slug"]] = c
-    return res
+            v[it["id"]] = qualtab.view(it, K, P[it["id"]].get("near_wrong") or [])
+            if it.get("model") and it["id"] not in model_of:
+                m = it["model"]
+                model_of[it["id"]] = {"next": (m.get("next") or [])[:10], "knows": (m.get("knows") or [])[:10],
+                                      "knows_rank": m.get("knows_rank")}
+            if it["id"] not in is_next and "is_next" in it:
+                is_next[it["id"]] = it["is_next"]
+        views[slug] = v
+        lenses.append({"slug": slug, "name": (entry or {}).get("name") or meta.get("lens") or slug,
+                       "strongest": bool((entry or {}).get("strongest")), "lam": None, "file": os.path.join(cfg["dumps"], slug + ".json")})
+        b = meta.get("built", "")
+        if "lam = " in b:
+            lenses[-1]["lam"] = float(b.split("lam = ")[1].split(";")[0])
+    keep = [p for p in probes if cfg["subset"] != "not_next" or is_next.get(p["id"]) is False]
+    kinds = []
+    for p in keep:
+        if p["category"] not in kinds:
+            kinds.append(p["category"])
+    ci = {k: i for i, k in enumerate(kinds)}
+    units = {"id": [p["id"] for p in keep], "item": [p["id"] for p in keep], "cat": [ci[p["category"]] for p in keep]}
+    out, cs = {}, {}
+    for l in lenses:
+        s = l["slug"]
+        rows = [(p["category"], p["id"], int(qualtab.found((views[s].get(p["id"]) or {}).get("br"), K))) for p in keep if p.get("accepted")]
+        l["v"] = qualtab.metric(rows, "micro")
+        l["lo"], l["hi"] = qualtab.boot(rows, "micro", 5000, 0)
+        l["n"], l["reg"], l["reg_run"], l["dots"] = len(rows), None, None, []
+        cs[s] = {k: [x[0], x[1]] for k, x in qualtab.cat_scores(rows, "micro").items()}
+        out[s] = "".join("x" if not p.get("accepted") else ("-" if p["id"] not in views[s] else
+                         "1" if qualtab.found(views[s][p["id"]]["br"], K) else "0") for p in keep)
+    items = [{"id": p["id"], "item": p["id"], "cat": p["category"], "diff": p.get("difficulty"), "text": p["text"],
+              "gold": p.get("accepted") or [], "near": p.get("near") or [], "theme": p.get("near_wrong") or [],
+              "note": p.get("note") or "", "model": model_of.get(p["id"])} for p in keep]
+    keepids = set(units["id"])
+    views = {s: {i: v for i, v in vv.items() if i in keepids} for s, vv in views.items()}
+    strong = next((l["slug"] for l in lenses if l["strongest"]), lenses[-1]["slug"])
+    n_sc = sum(1 for p in keep if p.get("accepted"))
+    note = (f"Qwen3.5-9B · {len(keep)} probes ({n_sc} scored" + (f", {len(keep) - n_sc} controls" if len(keep) > n_sc else "")
+            + ") · found = accepted word in the top 10 at any layer (f4)"
+            + (" · only probes whose word is not in the model's own next-token top 10" if cfg["subset"] else ""))
+    print(f"[{cfg['id']}] {len(lenses)} lenses, {len(keep)} probes", file=sys.stderr)
+    return {"id": cfg["id"], "label": cfg["label"], "model": "Qwen3.5-9B", "metric": "found", "k": K, "layers": layers,
+            "note": note, "cats": [{"key": k, "name": k, "desc": ""} for k in kinds], "lenses": lenses,
+            "sel": [{"slug": l["slug"], "name": l["name"], "lens": l["slug"]} for l in lenses],
+            "default_a": man.get("default_a", "jpp"), "default_b": strong, "cat_scores": cs, "units": units, "out": out,
+            "items": items, "views": views}
 
 
+sets = [build_set(c) for c in SETS]
+s = json.dumps({"sets": sets}, ensure_ascii=False, separators=(",", ":"))
+if not a.dry:
+    with open(a.out, "w", encoding="utf-8") as f:  # in place
+        f.write(s)
+print(f"{'built' if a.dry else 'wrote'} {a.out} ({len(s) / 1e6:.2f} MB)", file=sys.stderr)
 if a.check:
-    print(json.dumps(counts()))
+    print(json.dumps({st["id"]: {l["slug"]: {k: [round(v[0] * v[1]), v[1]] for k, v in st["cat_scores"][l["slug"]].items()}
+                                 for l in st["lenses"]} for st in sets}))

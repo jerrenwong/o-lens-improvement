@@ -32,6 +32,10 @@ CFG = json.load(open(a.arms))
 POD = json.load(open(a.pod))
 ARMS = CFG["arms"]
 SLUGS = [x["slug"] for x in ARMS]
+LENS = {x["slug"]: x for x in CFG["lenses"]}
+NJ = {l: sum(1 for x in ARMS if x["lens"] == l) for l in LENS}
+for x in ARMS:  # display name of a judged run: the lens name, plus the judging number when the lens was judged repeatedly
+    x["name"] = LENS[x["lens"]]["name"] + (f" · judging {x['judging']}" if NJ[x["lens"]] > 1 else "")
 LAYERS = CFG["layers"]
 REF = CFG["default_a"]
 PROMPT_CHARS = 600
@@ -305,7 +309,8 @@ def load_rows(arm, fam):
     d = json.load(open(p))
     num = d.get("numbers") or {}
     RES[(arm, fam)] = dict(rows=d.get("rows") or [])
-    return dict(value=num.get("value"), ci=num.get("ci95"), n=d.get("n_items"), rows=d.get("rows") or [])
+    value = (num.get("extras") or {}).get("fast_family_value", num.get("value"))  # = scripts/wsb/noise.py
+    return dict(value=value, ci=num.get("ci95"), n=d.get("n_items"), rows=d.get("rows") or [])
 
 
 def rows_of(fam, rows, uid):
@@ -515,9 +520,45 @@ for fam in CFG["families"] + CFG["zero_families"]:
                      "pool": pool, "units": units})
     print(f"{fam}: {len(units)} units sampled; pool {fams_out[-1]['pool']}", file=sys.stderr)
 
-out = {"judge": CFG.get("judge", ""), "layers": LAYERS, "default_a": CFG["default_a"], "default_b": CFG["default_b"],
-       "arms": [{"slug": x["slug"], "name": x["name"], "strongest": bool(x.get("strongest"))} for x in ARMS],
-       "families": fams_out}
+# ---------- shared tab shape (scripts/viz/qualtab.py) ----------
+ALLF = CFG["families"] + CFG["zero_families"]
+macro = {}
+for arm in SLUGS:  # judge score = unweighted mean of the 10 family values (scripts/wsb/noise.py; zero families left out)
+    vals = [next(f for f in fams_out if f["family"] == fam)["scores"][arm] for fam in CFG["families"]]
+    macro[arm] = sum(v["value"] for v in vals) / len(vals) if all(v and v["value"] is not None for v in vals) else None
+lenses = []
+for l in CFG["lenses"]:
+    runs = [x["slug"] for x in ARMS if x["lens"] == l["slug"]]
+    dots = [macro[r] for r in runs if macro[r] is not None]
+    lenses.append({"slug": l["slug"], "name": l["name"], "strongest": bool(l.get("strongest")),
+                   "v": sum(dots) / len(dots) if dots else None, "lo": None, "hi": None, "n": len(dots),
+                   "reg": None, "reg_run": None, "lam": None, "dots": dots, "runs": runs})
+uid, ucat = [], []
+for ci, fam in enumerate(ALLF):
+    for u in all_units(fam):
+        uid.append(f"{fam}|{u}")
+        ucat.append(ci)
+CH = {"pass": "1", "fail": "0", "undecided": "u", None: "-"}
+outs = {arm: "".join(CH[outcome(i.split("|", 1)[0], arm, i.split("|", 1)[1])] for i in uid) for arm in SLUGS}
+cat_scores = {arm: {f["family"]: [f["scores"][arm]["value"], f["scores"][arm]["n"]] for f in fams_out if f["scores"].get(arm)}
+              for arm in SLUGS}
+for arm in SLUGS:
+    cat_scores[arm]["all"] = [macro[arm], None]
+items = []
+for f in fams_out:
+    for u in f["units"]:
+        items.append(dict(u, id=f"{f['family']}|{u['id']}", uid=u["id"], item=f"{f['family']}|{u['id']}", cat=f["family"]))
+nsamp = len(items)
+out = {"id": "wsb", "label": "WorkspaceBench", "model": "Qwen3.6-27B", "metric": "judge score", "k": None, "layers": LAYERS,
+       "judge": CFG.get("judge", ""),
+       "note": f"Qwen3.6-27B · judge: {CFG.get('judge', '')} · {len(LAYERS)} layers read ({', '.join(map(str, LAYERS))}) · "
+               f"score = mean family value over the {len(CFG['families'])} scored families · item browser: {nsamp} sampled units",
+       "cats": [{"key": f["family"], "name": f["family"], "desc": f["desc"], "zero": f["zero"], "n_units": f["n_units"],
+                 "pool": f["pool"]} for f in fams_out],
+       "lenses": lenses,
+       "sel": [{"slug": x["slug"], "name": x["name"], "lens": x["lens"], "judging": x["judging"]} for x in ARMS],
+       "default_a": CFG["default_a"], "default_b": CFG["default_b"], "cat_scores": cat_scores,
+       "units": {"id": uid, "item": uid, "cat": ucat}, "out": outs, "items": items, "views": {}}
 s = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
 if not a.dry:
     with open(a.out, "w", encoding="utf-8") as f:

@@ -1,0 +1,35 @@
+{
+ "dumps": "runs/qual/9b_test",
+ "model": "Qwen3.5-9B",
+ "filter": "f4",
+ "k": 10,
+ "default_a": "jpp",
+ "default_b": "jpp_a_lens_u_ce_98k",
+ "boot": {"draws": 5000, "seed": 0},
+ "lenses": [
+  {"slug": "j_lens", "name": "J-lens", "cand": "auto/candidates/alens.py", "env": {"ALENS_BASE": "J0"},
+   "registered": "w1_9b_J0_f4_test"},
+  {"slug": "jpp", "name": "J++", "cand": "auto/candidates/alens.py", "env": {"ALENS_BASE": "JPP0"},
+   "registered": "w1_9b_JPP0_f4_test"},
+  {"slug": "a_lens_u_ce_98k", "name": "A-lens (unstated word)", "cand": "auto/candidates/w9_alens.py",
+   "env": {"ALENS_BASE": "none", "ALENS_E": ".hf27/w9/maps/E_9b_spec_lin_ce_98k.pt", "ALENS_E2": ".hf27/w9/maps/E_9b_spec_lin_ce_98k.pt"},
+   "registered": null},
+  {"slug": "jpp_a_lens_u_ce_98k", "name": "J++ + A-lens (unstated word)", "cand": "auto/candidates/w9_alens.py",
+   "env": {"ALENS_BASE": "JPP", "ALENS_E": ".hf27/w9/maps/E_9b_spec_lin_ce_98k.pt", "ALENS_E2": ".hf27/w9/maps/E_9b_spec_lin_ce_98k.pt"},
+   "registered": null, "lam": 0.5},
+  {"slug": "a_lens_decoy_u_q8", "name": "A-lens (decoy examples)", "cand": "auto/candidates/q2_alens.py",
+   "env": {"ALENS_BASE": "none", "Q2_MAPS": "/workspace/o-lens-improvement/.hf27/d2/maps/9b_lin_q8.pt"},
+   "registered": null, "strongest": true},
+  {"slug": "jpp_a_lens_decoy_u_q8", "name": "J++ + A-lens (decoy examples)", "cand": "auto/candidates/q2_alens.py",
+   "env": {"ALENS_BASE": "JPP", "Q2_MAPS": "/workspace/o-lens-improvement/.hf27/d2/maps/9b_lin_q8.pt"},
+   "registered": null, "lam": 1.0}
+ ],
+ "checks": [
+  {"slug": "a_lens_ce_98k", "name": "A-lens (both questions, CE 98k)", "cand": "auto/candidates/w9_alens.py",
+   "env": {"ALENS_BASE": "none", "ALENS_E": ".hf27/w9/maps/E_9b_topic_lin_ce_98k.pt", "ALENS_E2": ".hf27/w9/maps/E_9b_spec_lin_ce_98k.pt"},
+   "registered": "w9ho_9b_lin_ce_98k_none_f4_test"},
+  {"slug": "jpp_a_lens_ce_98k", "name": "J++ + A-lens (both questions, CE 98k)", "cand": "auto/candidates/w9_alens.py",
+   "env": {"ALENS_BASE": "JPP", "ALENS_E": ".hf27/w9/maps/E_9b_topic_lin_ce_98k.pt", "ALENS_E2": ".hf27/w9/maps/E_9b_spec_lin_ce_98k.pt"},
+   "registered": "w9ho_9b_lin_ce_98k_JPP_f4_test"}
+ ]
+}
