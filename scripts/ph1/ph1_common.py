@@ -22,9 +22,16 @@ LAYERS = {"9b": [4, 8, 12, 16, 20, 24, 28], "2b": [3, 6, 9, 12, 15, 18, 21], "27
 JFILES = {"9b": ("runs/v6_9b/jlens9b.pt", "artifacts/baselines/jpp9b_prefit.pt"),
           "2b": ("artifacts/baselines/jlens_prefit.pt", "artifacts/baselines/jpp_prefit.pt"),
           "27b": ("artifacts/baselines/jlens27b_prefit.pt", "artifacts/baselines/jpp27b_released.pt")}
-# reference A-lens maps (w9 format) per model: U = "Unstated word" CE 98k; q8 = decoy-example question (d2 recipe)
-REF_MAPS = {"9b": {"U": ".hf27/w9/maps/E_9b_spec_lin_ce_98k.pt", "q8": ".hf27/d2/maps/9b_lin_q8.pt"},
-            "tiny": {"U": ".hf27/ph1/tiny_qwen35/map_U.pt", "q8": ".hf27/ph1/tiny_qwen35/map_q8.pt"}}
+# reference A-lens map (w9 format) per model: U = "Unstated word" CE 98k. The decoy-example question q8 (d2) is out of
+# consideration at the user's request (2026-12-02); it is not a reference anywhere in ph1 / th1.
+REF_MAPS = {"9b": {"U": ".hf27/w9/maps/E_9b_spec_lin_ce_98k.pt"},
+            "tiny": {"U": ".hf27/ph1/tiny_qwen35/map_U.pt"}}
+# stored FULL-passage U answer states (output of the last block at the U prompt's last token, prompt text =
+# o["text"].strip("\n"), rows of runs/w9/prefixes_100k.json), per wording k: list of (file pattern, first row). The
+# parts are concatenated in order (= scripts/d2/d2_targets.load_states("u"), the A-lens U CE 98k training data):
+#   rows 0..30499 = .hf27/ask5/Y_<tag>_w{k}.pt (scripts/ask5/ask5_collect.py on runs/e1/prefixes.json, which are the
+#   first 30,500 rows of prefixes_100k verbatim); rows 30500..99999 = .hf27/w9/<tag>_new/Ys_w{k}.pt (scripts/w9/w9_collect.py)
+U_FULL = {"9b": ".hf27/ask5/Y_9b_w{k}.pt,.hf27/w9/9b_new/Ys_w{k}.pt"}
 
 
 def P_(p):
@@ -100,11 +107,37 @@ def setup_C(model):
     return C
 
 
-def q8_prompt(tok, k, text):
-    """The decoy-example 'unstated word' question q8, wording k (scripts/d2/d2_qs.py + scripts/q2/q2_qs.prompt)."""
-    import d2_qs
+def u_specs():
+    """The plain 'unstated word' question U (the A-lens U / CE 98k question): the 3 wordings scripts/ask5/ask5_collect.W,
+    read from that file's source (importing it would parse sys.argv and load a model wrapper)."""
+    import ast
+    src = open(f"{R}/scripts/ask5/ask5_collect.py").read()
+    for node in ast.parse(src).body:
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == "W" for t in node.targets):
+            return ast.literal_eval(node.value)
+    raise RuntimeError("ask5_collect.W not found")
+
+
+def u_prompt(tok, k, text):
+    """U prompt, wording k: chat template, thinking off, few-shot, assistant prefilled with the bare label. q2_qs.prompt
+    builds exactly ask5_collect.build(FAM="chat") (checked in ph1_selftest)."""
     import q2_qs
-    return q2_qs.prompt(tok, d2_qs.specs()["q8"][k], text)
+    return q2_qs.prompt(tok, u_specs()[k], text)
+
+
+def load_full_u(spec, k, r0, r1):
+    """rows r0..r1-1 of the stored full-passage U answer states (spec = comma-separated part patterns with {k}, rows
+    concatenated in order) -> [r1-r0, d] fp16."""
+    out, off = [], 0
+    for pat in spec.split(","):
+        Y = torch.load(P_(pat.format(k=k)), map_location="cpu", mmap=True)
+        a, b = max(r0, off), min(r1, off + len(Y))
+        if a < b:
+            out.append(Y[a - off:b - off].to(torch.float16).clone())
+        off += len(Y)
+    y = torch.cat(out) if out else torch.zeros(0)
+    assert len(y) == r1 - r0, f"full-passage U states cover rows < {off}, need {r0}..{r1}"
+    return y
 
 
 def passages():

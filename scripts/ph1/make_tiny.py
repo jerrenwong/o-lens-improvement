@@ -2,7 +2,7 @@
 27B blobs into .hf27/tok27), plus random J / J++ lens dicts and random w9-format A-lens maps of matching width.
 Used by the --tiny smoke tests of scripts/ph1 and scripts/th1 (CPU). Never used for results.
     PYTHONPATH=.hf27/cpuenv:/root/jpp_lens/src:src python3.12 -s scripts/ph1/make_tiny.py
--> .hf27/ph1/tiny_qwen35/ {config, safetensors, tokenizer files, J.pt, JPP.pt, map_U.pt, map_q8.pt}"""
+-> .hf27/ph1/tiny_qwen35/ {config, safetensors, tokenizer files, J.pt, JPP.pt, map_U.pt}"""
 import json
 import os
 import shutil
@@ -33,7 +33,7 @@ g = torch.Generator().manual_seed(1)
 J = {l: torch.eye(d) + 0.3 * torch.randn(d, d, generator=g) / d ** 0.5 for l in range(8)}
 JPP = {l: torch.eye(d) + 0.3 * torch.randn(d, d, generator=g) / d ** 0.5 for l in range(8)}
 torch.save(J, f"{OUT}/J.pt"); torch.save(JPP, f"{OUT}/JPP.pt")
-for name in ("U", "q8"):
+for name in ("U",):
     mp = {}
     for l in LAYERS:
         W = torch.randn(d, d, generator=g) / d ** 0.5

@@ -4,7 +4,7 @@ launch script runs with auto/candidates/ph1_alens.py.
 
 Arms (per readout layer; decoded as unembed(v), filtered top-10 = no non-word / function / junk tokens, st1 mask):
   jpp                     unit(J++ h)
-  <m>                     unit(map_m(h))                                    m in U, q8 (reference maps), ph1c, ph1u
+  <m>                     unit(map_m(h))                                    m in U (reference map), ph1c, ph1u
   jpp+<m>@lam             unit(J++ h) + lam * unit(map_m(h))                lam in --lams
   jpp+<m>@lam:rc          read-time centring (the existing fix, needs the whole passage; = w27_make_readouts --center):
                           unit(J++ h_p) + lam * (a_p - mean_{q != p} a_q), a = unit(map_m(h)), q over the passage's slots
@@ -16,7 +16,7 @@ Statistics (mean over val passages with >= 3 valid slots; NORM-grouped token mat
   spec     share of the centred target's top-5 found in the top-10 (position-specific content recalled)
   ans      share of the uncentred target's top-5 found in the top-10 (plain answer content recalled)
 Output runs/ph1/pos_stats_<tag>.json and a table (per arm: mean over layers and the layer with the best spec).
-Usage: python ph1_eval.py <hf model | tiny dir> [--maps U=..,q8=..,ph1c=..,ph1u=..] [--lams 0.5,1]
+Usage: python ph1_eval.py <hf model | tiny dir> [--maps U=..,ph1c=..,ph1u=..] [--lams 0.5,1]
 """
 import argparse
 import glob
@@ -119,7 +119,7 @@ for l in LAY:
     for name, V in arms.items():
         res.setdefault(name, {})[l] = stats(top10(V))
     log(f"   L{l}: " + "; ".join(f"{k} th {v[l]['theme']:.2f} sp {v[l]['spec']:.2f}" for k, v in res.items()
-                                if k in ("jpp", "q8", "ph1c", f"jpp+q8@{LAMS[-1]:g}", f"jpp+ph1c@{LAMS[-1]:g}")))
+                                if k in ("jpp", "U", "ph1c", f"jpp+U@{LAMS[-1]:g}", f"jpp+ph1c@{LAMS[-1]:g}")))
     del X, arms
 os.makedirs(f"{R}/runs/ph1", exist_ok=True)
 json.dump(dict(passages=len(pas), P=P, layers=LAY, maps=MAPS, stats={k: {str(l): s for l, s in v.items()} for k, v in res.items()}),

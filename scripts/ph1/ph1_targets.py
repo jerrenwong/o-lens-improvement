@@ -114,7 +114,7 @@ def main():
             f"{int((valid.cpu() & (split == 0)).sum())}, val {int((valid.cpu() & (split == 1)).sum())})")
         return out
 
-    tu = build(T, slot_ok, "u", "uncentred: top-10 softmax of W_U(gamma*T), T = mean kept unit q8 answer state")
+    tu = build(T, slot_ok, "u", "uncentred: top-10 softmax of W_U(gamma*T), T = mean kept unit U answer state")
     tc = build(Tc, valid_c, "c", "centred: top-10 softmax of W_U(gamma*(T - passage mean of T over valid slots))")
     # ---- report: theme repetition and examples
     data = passages()

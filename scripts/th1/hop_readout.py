@@ -10,8 +10,9 @@ Steps (GPU pod; --tiny = CPU smoke test with the random fixture):
  3 lens readouts (decode unembed(v); filter f4 = auto/filters.py with the model's bench, as auto/evaluate.py --filter f4;
    rank of a concept = 1 + number of f4 GROUPS whose best logit beats the concept's group, i.e. group_candidate_ranks):
      jlens   unit(J h)                  jpp   unit(J++ h)
-     U, q8   unit(map(h))  (A-lens U CE 98k, decoy A-lens q8; maps from scripts/ph1/ph1_common.REF_MAPS)
-     jpp+U, jpp+q8          unit(J++ h) + lam * unit(map(h)), lam = the frozen alens.py search on the fit split under
+     U       unit(map(h))  (A-lens U CE 98k; map from scripts/ph1/ph1_common.REF_MAPS; the decoy lens q8 was removed
+                            before any data, runs/twohop/SPEC.md amendment 1)
+     jpp+U                  unit(J++ h) + lam * unit(map(h)), lam = the frozen alens.py search on the fit split under
                             f4 (auto/candidates/ph1_alens.py -> q2_alens.py; --tiny: fixed lam 0.5)
      ph1c, jpp+ph1c         added automatically when .hf27/ph1/maps/<tag>_ph1c.pt exists (experiment 3's lens)
    Ranks stored for: the item's bridge B (all variants / positions), the shuffled bridge B' (control c: the bridge of

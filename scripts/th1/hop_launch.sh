@@ -4,7 +4,8 @@
 #   fleet run <pod> twohop --cd /workspace/o-lens-improvement -- "bash scripts/th1/hop_launch.sh"
 # Estimate (H100): setup + model download ~15 min (shared with ph1 if run on the same pod); items ~1 min; generation
 # checks 2 x ~9.8k prompts x 12 tokens ~5 min; 4 prompt variants x ~9.8k forwards ~3 min; readouts 5 read positions x
-# 6-8 lenses x 7 layers x ~9.8k full-vocabulary unembeds ~15-25 min; analysis (CPU) ~2 min.  Total ~45 min.
+# 4-6 lenses (J, J++, U, J++ + U; + ph1c, J++ + ph1c) x 7 layers x ~9.8k full-vocabulary unembeds ~10-17 min
+# (was 6-8 lenses, ~15-25 min, before the decoy lenses were removed); analysis (CPU) ~2 min.  Total ~40 min.
 # If experiment 3 has produced .hf27/ph1/maps/9b_ph1c.pt, the ph1c lenses are included automatically (run ph1 first).
 set -euo pipefail
 R=/workspace/o-lens-improvement; cd $R

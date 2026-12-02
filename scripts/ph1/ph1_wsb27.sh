@@ -3,7 +3,9 @@
 # position-specific A-lens is worth it. ON THE GPU POD with the 27B snapshot and the wsb env (scripts/wsb/env.sh,
 # GPU 1 as scripts/w27/ro.sh). Start from the hub:
 #   fleet run <pod> ph1_27b --cd /workspace/o-lens-improvement -- "bash scripts/ph1/ph1_wsb27.sh"
-# 1 fit (no new collection): existing w27 chat data -> ph1 layout (mid0, mid1, full; 20k passages), centred and
+# 1 fit (no new collection): existing w27 chat data -> ph1 layout (mid0, mid1, full; 20k passages; answers = the plain
+#   U question, 3 wordings: chat/YM_w{k} at the mids, ask5/Y_27b_w{k} + w27/ynew/Y_w{k} for the full passage; the
+#   decoy question q8 is not used, user 2026-12-02), centred and
 #   uncentred targets, ridge + CE maps at layers 24..56 step 8  (~20 min: 60k rows, 5 layers)
 # 2 WSB readouts with the existing runner (scripts/w27/w27_make_readouts.py --lens custom via scripts/w27/ro.sh,
 #   candidate auto/candidates/w27_alens.py, which reads any w9-format map): .hf27/wsb/readouts/<arm>/
