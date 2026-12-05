@@ -1,0 +1,35 @@
+== 2026-12-05T07:13:45+00:00 lens=jpp_P1r2 judge=openai/gpt-6-luna layers=24,32,40,48,56 limit=0 max_usd=12
+   group A (run): arithmetic_intermediates,association_hard,model_specific_directed_modulation,moral_rationale,multi_concept_directed_modulation,nyt_connections,poetry,wrong_intermediate
+   group B (judge, effort default):  introspection model_multihop
+   out=/workspace/o-lens-improvement/runs/wsb/dry/hub_jpp_P1r2_L5
+   summ_store=/workspace/o-lens-improvement/runs/wsb/dry/hub_jpp_P1r2_L5/_summ_store_dry (0 entries at start) env=hub tmp=/dev/shm/wsb_tmp
+== 2026-12-05T07:14:01+00:00 judge exit=0
+Judge runs: /workspace/o-lens-improvement/runs/wsb/dry/hub_jpp_P1r2_L5  |  models: -  |  Anthropic ledger rows: 0
+
+| family | calls | in tok | cached | out tok | reasoning | USD | wall min | items | USD/item | fast items | projected USD |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| arithmetic_intermediates | 0 | 0 | 0 | 0 | 0 | 0.000 | 0.0 | 0 | - | 240 | ~0.00 |
+| association_hard | 0 | 0 | 0 | 0 | 0 | 0.000 | 0.0 | 0 | - | 50 | ~0.00 |
+| buggy_code | 0 | 0 | 0 | 0 | 0 | 0.000 | 0.0 | 0 | - | 64 | ~0.00 |
+| chain_intermediates | 0 | 0 | 0 | 0 | 0 | 0.000 | 0.0 | 0 | - | 60 | ~0.00 |
+| conjunctive_association | 0 | 0 | 0 | 0 | 0 | 0.000 | 0.0 | 0 | - | 50 | ~0.00 |
+| hinted_cutoff | 0 | 0 | 0 | 0 | 0 | 0.000 | 0.0 | 0 | - | 118 | ~0.00 |
+| introspection | 0 | 0 | 0 | 0 | 0 | 0.000 | 0.0 | 0 | - | 250 | ~0.00 |
+| knowledge_cutoff | 0 | 0 | 0 | 0 | 0 | 0.000 | 0.0 | 0 | - | 74 | ~0.00 |
+| model_multihop | 0 | 0 | 0 | 0 | 0 | 0.000 | 0.0 | 0 | - | 142 | ~0.00 |
+| model_specific_directed_modulation | 0 | 0 | 0 | 0 | 0 | 0.000 | 0.0 | 0 | - | 49 | ~0.00 |
+| moral_rationale | 0 | 0 | 0 | 0 | 0 | 0.000 | 0.0 | 0 | - | 98 | ~0.00 |
+| multi_concept_directed_modulation | 0 | 0 | 0 | 0 | 0 | 0.000 | 0.0 | 0 | - | 57 | ~0.00 |
+| nyt_connections | 0 | 0 | 0 | 0 | 0 | 0.000 | 0.0 | 0 | - | 43 | ~0.00 |
+| poetry | 0 | 0 | 0 | 0 | 0 | 0.000 | 0.0 | 0 | - | 50 | ~0.00 |
+| relational_multihop | 0 | 0 | 0 | 0 | 0 | 0.000 | 0.0 | 0 | - | 50 | ~0.00 |
+| role_bound_association | 0 | 0 | 0 | 0 | 0 | 0.000 | 0.0 | 0 | - | 46 | ~0.00 |
+| user_modeling_hard | 0 | 0 | 0 | 0 | 0 | 0.000 | 0.0 | 0 | - | 78 | ~0.00 |
+| wrong_intermediate | 0 | 0 | 0 | 0 | 0 | 0.000 | 0.0 | 0 | - | 50 | ~0.00 |
+| **total** | 0 | 0 | 0 | 0 | 0 | 0.000 | 0.0 | | | 1569 | 0.00 |
+
+Projected fast subset (one lens): 0 calls, 0.0M in, 0.00M out tokens. Same tokens at list prices:
+- openai/gpt-6-luna: measured $0.00; fast projection $0.00 (no prompt-cache discount)
+- anthropic/claude-haiku-5.5: measured $0.00; fast projection $0.00 (no prompt-cache discount)
+- anthropic/claude-sonnet-5.5: measured $0.00; fast projection $0.00 (no prompt-cache discount)
+- anthropic/claude-opus-5.5: measured $0.00; fast projection $0.00 (no prompt-cache discount)

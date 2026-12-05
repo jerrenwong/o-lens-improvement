@@ -42,7 +42,8 @@ TAG = tag_of(args.model)
 D = P_(args.dir or f".hf27/ph1/{TAG}")
 LAY = [int(x) for x in args.layers.split(",")] if args.layers else LAYERS[TAG]
 MAPS = dict(REF_MAPS.get(TAG, {}))
-MAPS.update(ph1c=f".hf27/ph1/maps/{TAG}_ph1c.pt", ph1u=f".hf27/ph1/maps/{TAG}_ph1u.pt")
+MD, RD = os.environ.get("PH1_MAPS", ".hf27/ph1/maps"), P_(os.environ.get("PH1_RUNS", "runs/ph1"))  # env: w27p
+MAPS.update(ph1c=f"{MD}/{TAG}_ph1c.pt", ph1u=f"{MD}/{TAG}_ph1u.pt")
 if args.maps:
     MAPS.update(dict(x.split("=") for x in args.maps.split(",")))
 MAPS = {k: v for k, v in MAPS.items() if os.path.exists(P_(v)) or log(f"   map {k} missing ({v}), skipped")}
@@ -121,13 +122,13 @@ for l in LAY:
     log(f"   L{l}: " + "; ".join(f"{k} th {v[l]['theme']:.2f} sp {v[l]['spec']:.2f}" for k, v in res.items()
                                 if k in ("jpp", "U", "ph1c", f"jpp+U@{LAMS[-1]:g}", f"jpp+ph1c@{LAMS[-1]:g}")))
     del X, arms
-os.makedirs(f"{R}/runs/ph1", exist_ok=True)
+os.makedirs(RD, exist_ok=True)
 json.dump(dict(passages=len(pas), P=P, layers=LAY, maps=MAPS, stats={k: {str(l): s for l, s in v.items()} for k, v in res.items()}),
-          open(f"{R}/runs/ph1/pos_stats_{TAG}.json", "w"), indent=1)
+          open(f"{RD}/pos_stats_{TAG}.json", "w"), indent=1)
 print(f"\n| arm | theme (mean L) | crowd | spec | ans | best-spec layer: theme / spec / ans |\n|---|---|---|---|---|---|")
 for k, v in res.items():
     mean = {s: sum(x[s] for x in v.values()) / len(v) for s in ("theme", "crowd", "spec", "ans")}
     bl = max(v, key=lambda l: v[l]["spec"])
     print(f"| {k} | {mean['theme']:.3f} | {mean['crowd']:.3f} | {mean['spec']:.3f} | {mean['ans']:.3f} | "
           f"L{bl}: {v[bl]['theme']:.3f} / {v[bl]['spec']:.3f} / {v[bl]['ans']:.3f} |")
-log(f"[ph1 eval] saved runs/ph1/pos_stats_{TAG}.json")
+log(f"[ph1 eval] saved {RD}/pos_stats_{TAG}.json")

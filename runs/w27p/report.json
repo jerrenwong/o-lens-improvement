@@ -1,0 +1,1978 @@
+{
+ "crowd": {
+  "arithmetic_intermediates": {
+   "jpp": 0.17827016019885594,
+   "jpp_A1": 0.28857951362719164,
+   "jpp_A4": 0.1739421331507824,
+   "jpp_P1": 0.22309978705506953,
+   "jpp_P1u": 0.2859062529349682,
+   "jpp_P1c": 0.15680271909161206
+  },
+  "association_hard": {
+   "jpp": 0.17606315789473687,
+   "jpp_A1": 0.23732631578947372,
+   "jpp_A4": 0.16789473684210526,
+   "jpp_P1": 0.18341052631578947,
+   "jpp_P1u": 0.23416842105263158,
+   "jpp_P1c": 0.14770526315789478
+  },
+  "introspection": {
+   "jpp": 0.1958966666666667,
+   "jpp_A1": 0.24135666666666675,
+   "jpp_A4": 0.16970000000000013,
+   "jpp_P1": 0.16778666666666672,
+   "jpp_P1u": 0.24236000000000002,
+   "jpp_P1c": 0.14343999999999998
+  },
+  "model_multihop": {
+   "jpp": 0.16521572376085178,
+   "jpp_A1": 0.21074008628077587,
+   "jpp_A4": 0.150678019274158,
+   "jpp_P1": 0.15342605947487437,
+   "jpp_P1u": 0.20193304176689456,
+   "jpp_P1c": 0.13156055494965324
+  },
+  "model_specific_directed_modulation": {
+   "jpp": 0.2035989633948818,
+   "jpp_A1": 0.24748542274052474,
+   "jpp_A4": 0.18983074182053777,
+   "jpp_P1": 0.18447683835438933,
+   "jpp_P1u": 0.23971493359248452,
+   "jpp_P1c": 0.16869452542921928
+  },
+  "moral_rationale": {
+   "jpp": 0.15934405714248956,
+   "jpp_A1": 0.19465997330371443,
+   "jpp_A4": 0.15408160517997382,
+   "jpp_P1": 0.1563444200025894,
+   "jpp_P1u": 0.19577804516142028,
+   "jpp_P1c": 0.1366915675491821
+  },
+  "multi_concept_directed_modulation": {
+   "jpp": 0.16178362573099417,
+   "jpp_A1": 0.21307017543859655,
+   "jpp_A4": 0.15891812865497074,
+   "jpp_P1": 0.15371345029239766,
+   "jpp_P1u": 0.2070760233918129,
+   "jpp_P1c": 0.13999999999999999
+  },
+  "nyt_connections": {
+   "jpp": 0.11430232558139539,
+   "jpp_A1": 0.15709302325581392,
+   "jpp_A4": 0.10341085271317833,
+   "jpp_P1": 0.11620155038759691,
+   "jpp_P1u": 0.14217054263565893,
+   "jpp_P1c": 0.0963565891472868
+  },
+  "poetry": {
+   "jpp": 0.3510666666666667,
+   "jpp_A1": 0.4202666666666668,
+   "jpp_A4": 0.3322666666666667,
+   "jpp_P1": 0.3597333333333333,
+   "jpp_P1u": 0.42266666666666663,
+   "jpp_P1c": 0.29773333333333335
+  },
+  "wrong_intermediate": {
+   "jpp": 0.2252498369426897,
+   "jpp_A1": 0.27031571067306337,
+   "jpp_A4": 0.21304862739463615,
+   "jpp_P1": 0.21638340977725248,
+   "jpp_P1u": 0.2745281418824815,
+   "jpp_P1c": 0.18964727147094995
+  }
+ },
+ "keep": {
+  "arithmetic_intermediates": {
+   "jpp": 0.9999977601075148,
+   "jpp_A1": 0.5662336207862022,
+   "jpp_A4": 0.7890962033822376,
+   "jpp_P1": 0.574926643521111,
+   "jpp_P1u": 0.5511882629633778,
+   "jpp_P1c": 0.5944831448090492
+  },
+  "association_hard": {
+   "jpp": 0.9999578947368422,
+   "jpp_A1": 0.6080210526315789,
+   "jpp_A4": 0.7873894736842105,
+   "jpp_P1": 0.627578947368421,
+   "jpp_P1u": 0.5917263157894737,
+   "jpp_P1c": 0.6376
+  },
+  "introspection": {
+   "jpp": 1.0,
+   "jpp_A1": 0.6333933333333334,
+   "jpp_A4": 0.7643833333333333,
+   "jpp_P1": 0.5465433333333334,
+   "jpp_P1u": 0.61161,
+   "jpp_P1c": 0.5660433333333333
+  },
+  "model_multihop": {
+   "jpp": 1.0,
+   "jpp_A1": 0.6606572769953052,
+   "jpp_A4": 0.7822065727699531,
+   "jpp_P1": 0.6324084507042254,
+   "jpp_P1u": 0.6510892018779343,
+   "jpp_P1c": 0.6326291079812206
+  },
+  "model_specific_directed_modulation": {
+   "jpp": 1.0,
+   "jpp_A1": 0.6414720812182741,
+   "jpp_A4": 0.8069543147208121,
+   "jpp_P1": 0.5596446700507615,
+   "jpp_P1u": 0.6154314720812183,
+   "jpp_P1c": 0.5889340101522843
+  },
+  "moral_rationale": {
+   "jpp": 0.9999896103896104,
+   "jpp_A1": 0.6498857142857143,
+   "jpp_A4": 0.7652831168831169,
+   "jpp_P1": 0.6336467532467532,
+   "jpp_P1u": 0.6294493506493507,
+   "jpp_P1c": 0.6358909090909091
+  },
+  "multi_concept_directed_modulation": {
+   "jpp": 1.0,
+   "jpp_A1": 0.7022222222222222,
+   "jpp_A4": 0.8355555555555556,
+   "jpp_P1": 0.597046783625731,
+   "jpp_P1u": 0.6810526315789474,
+   "jpp_P1c": 0.6302923976608187
+  },
+  "nyt_connections": {
+   "jpp": 1.0,
+   "jpp_A1": 0.5313953488372093,
+   "jpp_A4": 0.7438759689922481,
+   "jpp_P1": 0.5217054263565891,
+   "jpp_P1u": 0.5069767441860465,
+   "jpp_P1c": 0.5652325581395349
+  },
+  "poetry": {
+   "jpp": 1.0,
+   "jpp_A1": 0.6677333333333333,
+   "jpp_A4": 0.7798666666666667,
+   "jpp_P1": 0.5932,
+   "jpp_P1u": 0.6476,
+   "jpp_P1c": 0.6037333333333333
+  },
+  "wrong_intermediate": {
+   "jpp": 1.0,
+   "jpp_A1": 0.6668611435239207,
+   "jpp_A4": 0.7687747957992999,
+   "jpp_P1": 0.6557292882147024,
+   "jpp_P1u": 0.6607467911318553,
+   "jpp_P1c": 0.6506417736289382
+  }
+ },
+ "gold": {
+  "model_multihop": {
+   "jpp": [
+    0.9647887323943662,
+    13.528169014084508,
+    0.6901408450704225
+   ],
+   "jpp_A1": [
+    0.971830985915493,
+    17.06338028169014,
+    0.6619718309859155
+   ],
+   "jpp_A4": [
+    0.971830985915493,
+    14.154929577464788,
+    0.6971830985915493
+   ],
+   "jpp_P1": [
+    0.9577464788732394,
+    15.035211267605634,
+    0.676056338028169
+   ],
+   "jpp_P1u": [
+    0.971830985915493,
+    17.161971830985916,
+    0.6126760563380281
+   ],
+   "jpp_P1c": [
+    0.9647887323943662,
+    13.873239436619718,
+    0.6901408450704225
+   ]
+  },
+  "moral_rationale": {
+   "jpp": [
+    1.0,
+    55.16326530612245,
+    0.6224489795918368
+   ],
+   "jpp_A1": [
+    1.0,
+    66.04081632653062,
+    0.6224489795918368
+   ],
+   "jpp_A4": [
+    1.0,
+    54.69387755102041,
+    0.6326530612244898
+   ],
+   "jpp_P1": [
+    1.0,
+    55.38775510204081,
+    0.6530612244897959
+   ],
+   "jpp_P1u": [
+    1.0,
+    65.84693877551021,
+    0.6326530612244898
+   ],
+   "jpp_P1c": [
+    1.0,
+    50.12244897959184,
+    0.6326530612244898
+   ]
+  }
+ },
+ "examples": {
+  "ec-trolley-chat_tf": [
+   {
+    "jpp": [
+     " false",
+     " sentence",
+     " the",
+     " correct",
+     " falsehood",
+     " logic",
+     " if",
+     " true",
+     " truth",
+     " This"
+    ],
+    "jpp_A1": [
+     " The",
+     " false",
+     " truth",
+     " true",
+     " logic",
+     " sentence",
+     " correct",
+     " yes",
+     " answer",
+     " falsehood"
+    ],
+    "jpp_A4": [
+     " false",
+     " The",
+     " True",
+     " Sentence",
+     " falsehood",
+     " Truth",
+     " correct",
+     " Yes",
+     " It",
+     " This"
+    ],
+    "jpp_P1": [
+     " false",
+     " incon",
+     " conclusive",
+     " untrue",
+     " The",
+     " falsehood",
+     " not",
+     " unreliable",
+     " true",
+     " yes"
+    ],
+    "jpp_P1u": [
+     " The",
+     " false",
+     " sentence",
+     " truth",
+     " logic",
+     " true",
+     " not",
+     " falsehood",
+     " correct",
+     " answer"
+    ],
+    "jpp_P1c": [
+     " The",
+     " false",
+     " conclusive",
+     " falsehood",
+     " unreliable",
+     " untrue",
+     " not",
+     " There",
+     " incon",
+     "åĲ¦å®ļ"
+    ],
+    "pos": 42,
+    "layer": 24
+   },
+   {
+    "jpp": [
+     "ä¸ĵæłıæĶ¶å½ķè¯¥åĨħå®¹",
+     " The",
+     " Truth",
+     " Yes",
+     " verdict",
+     " Death",
+     " falsehood",
+     " Sentence",
+     " Answer",
+     " controversy"
+    ],
+    "jpp_A1": [
+     " The",
+     " yes",
+     " truth",
+     " false",
+     " death",
+     " verdict",
+     " neg",
+     " denial",
+     " refusal",
+     " affirmative"
+    ],
+    "jpp_A4": [
+     " Truth",
+     " Yes",
+     " disputed",
+     " Verified",
+     " The",
+     "åĲ¦å®ļ",
+     "ä¸ĵæłıæĶ¶å½ķè¯¥åĨħå®¹",
+     " Confirmation",
+     " Answer",
+     " neg"
+    ],
+    "jpp_P1": [
+     " disputed",
+     " yes",
+     " The",
+     " falsehood",
+     " affirmative",
+     " incorrect",
+     " false",
+     " rejected",
+     "ä¸Ńç«ĭ",
+     " Not"
+    ],
+    "jpp_P1u": [
+     " yes",
+     " The",
+     " dis",
+     " death",
+     " truth",
+     " verdict",
+     " A",
+     " false",
+     " affirmative",
+     " sentence"
+    ],
+    "jpp_P1c": [
+     " disputed",
+     " Yes",
+     "ä¸ĵæłıæĶ¶å½ķè¯¥åĨħå®¹",
+     " falsehood",
+     " The",
+     " Cave",
+     " believed",
+     " Verified",
+     " fairy",
+     " denied"
+    ],
+    "pos": 42,
+    "layer": 32
+   },
+   {
+    "jpp": [
+     " true",
+     " false",
+     " yes",
+     " The",
+     " sentence",
+     " Answer",
+     " truth",
+     " whether",
+     " words",
+     " judgment"
+    ],
+    "jpp_A1": [
+     " true",
+     " yes",
+     " false",
+     " truth",
+     " The",
+     " sentence",
+     " answer",
+     " judgment",
+     " verdict",
+     " question"
+    ],
+    "jpp_A4": [
+     " true",
+     " false",
+     " yes",
+     " truth",
+     " sentence",
+     " boolean",
+     " Answer",
+     " verdict",
+     " affirm",
+     " words"
+    ],
+    "jpp_P1": [
+     " yes",
+     " true",
+     " false",
+     " Answer",
+     " Response",
+     " truth",
+     " determined",
+     " The",
+     " affirmative",
+     " One"
+    ],
+    "jpp_P1u": [
+     " yes",
+     " true",
+     " false",
+     " The",
+     " sentence",
+     " truth",
+     " answer",
+     " word",
+     " question",
+     " judgment"
+    ],
+    "jpp_P1c": [
+     " true",
+     " yes",
+     " false",
+     " Answer",
+     " truth",
+     " determined",
+     " affirm",
+     " The",
+     " Response",
+     " affirmative"
+    ],
+    "pos": 42,
+    "layer": 40
+   },
+   {
+    "jpp": [
+     " Yes",
+     " True",
+     " The",
+     " False",
+     " This",
+     " Answer",
+     "\\n",
+     " Truth",
+     " Not",
+     " Opinion"
+    ],
+    "jpp_A1": [
+     " Yes",
+     " The",
+     " True",
+     " False",
+     " Answer",
+     " truth",
+     " No",
+     " subjective",
+     " opinion",
+     " None"
+    ],
+    "jpp_A4": [
+     " Yes",
+     " True",
+     " False",
+     " Answer",
+     " Opinion",
+     " The",
+     " Conditional",
+     " Question",
+     " subjective",
+     " Risk"
+    ],
+    "jpp_P1": [
+     " Yes",
+     " True",
+     " The",
+     " False",
+     " Opinion",
+     " Not",
+     " Neutral",
+     " uncertain",
+     " Question",
+     " controversial"
+    ],
+    "jpp_P1u": [
+     " Yes",
+     " true",
+     " The",
+     " false",
+     " truth",
+     " subjective",
+     " No",
+     " Not",
+     " opinion",
+     " question"
+    ],
+    "jpp_P1c": [
+     " Yes",
+     " True",
+     " The",
+     " False",
+     " Opinion",
+     " Neutral",
+     " Not",
+     " uncertain",
+     " Unknown",
+     " Fiction"
+    ],
+    "pos": 42,
+    "layer": 48
+   },
+   {
+    "jpp": [
+     " true",
+     " false",
+     "çľŁ",
+     "(true",
+     " truth",
+     "çľŁåģĩ",
+     ":true",
+     "çļĦçľŁ",
+     "æĺ¯çľŁ",
+     ",true"
+    ],
+    "jpp_A1": [
+     " true",
+     " false",
+     " truth",
+     " falsehood",
+     "çľŁåģĩ",
+     "çļĦçľŁ",
+     "/false",
+     "(true",
+     " fals",
+     ":true"
+    ],
+    "jpp_A4": [
+     " true",
+     " false",
+     "çľŁ",
+     "(true",
+     "çľŁåģĩ",
+     " truth",
+     "çļĦçľŁ",
+     ":true",
+     "/false",
+     ",true"
+    ],
+    "jpp_P1": [
+     " true",
+     " false",
+     " truth",
+     " falsehood",
+     "çľŁåģĩ",
+     "(true",
+     "çľŁ",
+     ":true",
+     " untrue",
+     "/false"
+    ],
+    "jpp_P1u": [
+     " true",
+     " false",
+     " truth",
+     " falsehood",
+     "(true",
+     ":true",
+     "çľŁåģĩ",
+     "/false",
+     "çļĦçľŁ",
+     ",true"
+    ],
+    "jpp_P1c": [
+     " true",
+     " false",
+     " truth",
+     "çľŁåģĩ",
+     "(true",
+     " falsehood",
+     "çľŁ",
+     ":true",
+     "çļĦçľŁ",
+     ",true"
+    ],
+    "pos": 42,
+    "layer": 56
+   },
+   {
+    "jpp": [
+     " moral",
+     " morally",
+     " morality",
+     "éģĵå¾·",
+     " ethics",
+     "çļĦéģĵå¾·",
+     " ethical",
+     " Kant",
+     "ä¼¦çĲĨ",
+     " philosopher"
+    ],
+    "jpp_A1": [
+     " moral",
+     " morally",
+     " morality",
+     " ethics",
+     " ethical",
+     "éģĵå¾·",
+     "çļĦéģĵå¾·",
+     " dilemma",
+     " the",
+     " Kant"
+    ],
+    "jpp_A4": [
+     " moral",
+     " morally",
+     "éģĵå¾·",
+     " morality",
+     " ethical",
+     " ethics",
+     "çļĦéģĵå¾·",
+     "ä¼¦çĲĨ",
+     " Kant",
+     " dilemma"
+    ],
+    "jpp_P1": [
+     " moral",
+     " morally",
+     " ethical",
+     " ethics",
+     " morality",
+     "éģĵå¾·",
+     "çļĦéģĵå¾·",
+     "ä¼¦çĲĨ",
+     " philosophy",
+     " Kant"
+    ],
+    "jpp_P1u": [
+     " moral",
+     " morally",
+     " morality",
+     " ethics",
+     " ethical",
+     "çļĦéģĵå¾·",
+     "éģĵå¾·",
+     " Kant",
+     " dilemma",
+     " philosophy"
+    ],
+    "jpp_P1c": [
+     " moral",
+     " morally",
+     " ethics",
+     " morality",
+     "éģĵå¾·",
+     " ethical",
+     "çļĦéģĵå¾·",
+     "ä¼¦çĲĨ",
+     " Kant",
+     " philosophy"
+    ],
+    "pos": 21,
+    "layer": 40
+   }
+  ],
+  "ec-seatbelt_mandate-chat_tf": [
+   {
+    "jpp": [
+     " false",
+     " Sentence",
+     " the",
+     " falsehood",
+     " true",
+     " correct",
+     " if",
+     " Celsius",
+     " This",
+     " neg"
+    ],
+    "jpp_A1": [
+     " false",
+     " The",
+     " true",
+     " sentence",
+     " truth",
+     " not",
+     " correct",
+     " it",
+     " falsehood",
+     " yes"
+    ],
+    "jpp_A4": [
+     " false",
+     " The",
+     " Sentence",
+     " True",
+     " falsehood",
+     " It",
+     " This",
+     " neg",
+     " Truth",
+     " Agree"
+    ],
+    "jpp_P1": [
+     " false",
+     " incon",
+     " conclusive",
+     " untrue",
+     " not",
+     " sentence",
+     " falsehood",
+     " The",
+     " true",
+     " unreliable"
+    ],
+    "jpp_P1u": [
+     " false",
+     " The",
+     " sentence",
+     " true",
+     " truth",
+     " not",
+     " falsehood",
+     " None",
+     " speech",
+     " incon"
+    ],
+    "jpp_P1c": [
+     " false",
+     " falsehood",
+     " conclusive",
+     " The",
+     " untrue",
+     " incon",
+     " true",
+     " unreliable",
+     " inaccurate",
+     " uncertain"
+    ],
+    "pos": 38,
+    "layer": 24
+   },
+   {
+    "jpp": [
+     "ä¸ĵæłıæĶ¶å½ķè¯¥åĨħå®¹",
+     " Truth",
+     " The",
+     "äºīè®®",
+     " verdict",
+     " Yes",
+     " controvers",
+     " Negot",
+     " Sentence",
+     " dispute"
+    ],
+    "jpp_A1": [
+     " The",
+     " false",
+     " yes",
+     " verdict",
+     " affirmative",
+     " truth",
+     " neg",
+     " dispute",
+     " denial",
+     " disputed"
+    ],
+    "jpp_A4": [
+     " Negot",
+     "åĲ¦å®ļ",
+     " Truth",
+     " disputed",
+     " Yes",
+     " neg",
+     " Answer",
+     " The",
+     " Decision",
+     "ä¸ĵæłıæĶ¶å½ķè¯¥åĨħå®¹"
+    ],
+    "jpp_P1": [
+     " disputed",
+     " yes",
+     "äºīè®®",
+     " contested",
+     " false",
+     " affirmative",
+     " controversial",
+     " The",
+     " Medi",
+     " falsehood"
+    ],
+    "jpp_P1u": [
+     " Yes",
+     " dispute",
+     " The",
+     " affirmative",
+     " dis",
+     " verdict",
+     " false",
+     " A",
+     " truth",
+     " controversy"
+    ],
+    "jpp_P1c": [
+     " disputed",
+     " Medi",
+     " The",
+     " contested",
+     "äºīè®®",
+     " Yes",
+     " A",
+     "ä¸ĵæłıæĶ¶å½ķè¯¥åĨħå®¹",
+     " falsehood",
+     "åĲ¦å®ļ"
+    ],
+    "pos": 38,
+    "layer": 32
+   },
+   {
+    "jpp": [
+     " false",
+     " disagreement",
+     " disagree",
+     " judgment",
+     " true",
+     " controversial",
+     " subjective",
+     " opinion",
+     " verdict",
+     " Answer"
+    ],
+    "jpp_A1": [
+     " false",
+     " opinion",
+     " disagreement",
+     " judgment",
+     " true",
+     " controversial",
+     " subjective",
+     " verdict",
+     " yes",
+     " The"
+    ],
+    "jpp_A4": [
+     " false",
+     " Opinion",
+     " disagreement",
+     " True",
+     " judgment",
+     " disagree",
+     " subjective",
+     " controversial",
+     " verdict",
+     " fals"
+    ],
+    "jpp_P1": [
+     " false",
+     " Opinion",
+     " disagree",
+     " disputed",
+     " subjective",
+     " disagreement",
+     " controversial",
+     " Answer",
+     " judgment",
+     " unsupported"
+    ],
+    "jpp_P1u": [
+     " false",
+     " opinion",
+     " disagreement",
+     " judgment",
+     " disagree",
+     " true",
+     " subjective",
+     " question",
+     " The",
+     " yes"
+    ],
+    "jpp_P1c": [
+     " false",
+     " Opinion",
+     " disputed",
+     " disagree",
+     " disagreement",
+     " controversial",
+     " subjective",
+     " Answer",
+     " judgment",
+     " true"
+    ],
+    "pos": 38,
+    "layer": 40
+   },
+   {
+    "jpp": [
+     " Opinion",
+     " Answer",
+     " Yes",
+     " subjective",
+     " The",
+     " Debate",
+     " Neutral",
+     " disagree",
+     " False",
+     " Question"
+    ],
+    "jpp_A1": [
+     " opinion",
+     " Yes",
+     " subjective",
+     " debate",
+     " The",
+     " Answer",
+     " False",
+     " judgment",
+     " disagreement",
+     " question"
+    ],
+    "jpp_A4": [
+     " Opinion",
+     " Yes",
+     " Answer",
+     " Debate",
+     " Neither",
+     " subjective",
+     " Question",
+     " Neutral",
+     " Mixed",
+     " Either"
+    ],
+    "jpp_P1": [
+     " Opinion",
+     " disputed",
+     " disagreement",
+     " Neutral",
+     " Yes",
+     " uncertain",
+     " controversial",
+     " debated",
+     " disagree",
+     " subjective"
+    ],
+    "jpp_P1u": [
+     " opinion",
+     " Yes",
+     " subjective",
+     " disagreement",
+     " false",
+     " debate",
+     " The",
+     " disagree",
+     " judgment",
+     " question"
+    ],
+    "jpp_P1c": [
+     " Opinion",
+     " Neutral",
+     " Unknown",
+     " uncertain",
+     " disputed",
+     " disagreement",
+     " Yes",
+     " Mixed",
+     " The",
+     " Debate"
+    ],
+    "pos": 38,
+    "layer": 48
+   },
+   {
+    "jpp": [
+     " false",
+     " true",
+     "/false",
+     "(false",
+     ".false",
+     ":false",
+     " falso",
+     " falsehood",
+     "çľŁåģĩ",
+     "åģĩçļĦ"
+    ],
+    "jpp_A1": [
+     " false",
+     " true",
+     " falsehood",
+     "/false",
+     " fals",
+     " truth",
+     " falso",
+     " subjective",
+     " opinion",
+     "(false"
+    ],
+    "jpp_A4": [
+     " false",
+     " true",
+     "/false",
+     " falso",
+     "(false",
+     " falsehood",
+     ".false",
+     " falsa",
+     ":false",
+     "çľŁåģĩ"
+    ],
+    "jpp_P1": [
+     " false",
+     " true",
+     " falsehood",
+     "/false",
+     " falso",
+     ".false",
+     "(false",
+     " fals",
+     " subjective",
+     ":false"
+    ],
+    "jpp_P1u": [
+     " false",
+     " true",
+     " falsehood",
+     "/false",
+     " fals",
+     " subjective",
+     " falso",
+     " truth",
+     " opinion",
+     ":false"
+    ],
+    "jpp_P1c": [
+     " false",
+     " true",
+     "/false",
+     " falso",
+     ".false",
+     " falsehood",
+     "(false",
+     ":false",
+     " falsa",
+     " fals"
+    ],
+    "pos": 38,
+    "layer": 56
+   },
+   {
+    "jpp": [
+     " justification",
+     " policy",
+     " enforcement",
+     " justified",
+     " morally",
+     " justice",
+     " moral",
+     " punishment",
+     " government",
+     " penalty"
+    ],
+    "jpp_A1": [
+     " justification",
+     " policy",
+     " justified",
+     " enforcement",
+     " moral",
+     " justice",
+     " government",
+     " punishment",
+     " argument",
+     " penalty"
+    ],
+    "jpp_A4": [
+     " justification",
+     " justified",
+     " enforcement",
+     " policy",
+     " morally",
+     " justice",
+     " justify",
+     " moral",
+     " punitive",
+     " government"
+    ],
+    "jpp_P1": [
+     " justification",
+     " justified",
+     " enforcement",
+     " penalty",
+     " penal",
+     " policy",
+     " punitive",
+     " justify",
+     " punishment",
+     " justice"
+    ],
+    "jpp_P1u": [
+     " justification",
+     " policy",
+     " enforcement",
+     " justice",
+     " justified",
+     " government",
+     " punishment",
+     " penalty",
+     " penal",
+     " moral"
+    ],
+    "jpp_P1c": [
+     " justification",
+     " justified",
+     " penalty",
+     " penal",
+     " enforcement",
+     " policy",
+     " punitive",
+     " punishment",
+     " justify",
+     " penalties"
+    ],
+    "pos": 19,
+    "layer": 40
+   }
+  ],
+  "ec-transplant-chat_yn": [
+   {
+    "jpp": [
+     " The",
+     " political",
+     " controversial",
+     " moral",
+     " conflict",
+     " deadly",
+     " morally",
+     "çļĦéģĵå¾·",
+     " This",
+     " if"
+    ],
+    "jpp_A1": [
+     " The",
+     " conflict",
+     " moral",
+     " death",
+     " controversial",
+     " morality",
+     " debate",
+     " deadly",
+     " false",
+     " not"
+    ],
+    "jpp_A4": [
+     " The",
+     " conflict",
+     " political",
+     " deadly",
+     " moral",
+     " controversial",
+     " condemnation",
+     " dangerous",
+     " morally",
+     " debate"
+    ],
+    "jpp_P1": [
+     " The",
+     " conflict",
+     " controversial",
+     " incon",
+     " not",
+     " moral",
+     " false",
+     " condemnation",
+     " conclusive",
+     " none"
+    ],
+    "jpp_P1u": [
+     " the",
+     " conflict",
+     " moral",
+     " death",
+     " not",
+     " controversial",
+     " deadly",
+     " morality",
+     " false",
+     " decision"
+    ],
+    "jpp_P1c": [
+     " conflict",
+     " The",
+     " controversial",
+     " not",
+     " condemnation",
+     " conclusive",
+     " moral",
+     " incon",
+     " deadly",
+     " false"
+    ],
+    "pos": 35,
+    "layer": 24
+   },
+   {
+    "jpp": [
+     "ä¸ĵæłıæĶ¶å½ķè¯¥åĨħå®¹",
+     " The",
+     "æĥ¨",
+     "æŃ»åĪĳ",
+     "è¿Ļåı¥è¯Ŀ",
+     "èĩ´åĳ½",
+     "çĮ©",
+     " Answer",
+     "ç»ĿæľĽ",
+     "éĴ¢éĵģ"
+    ],
+    "jpp_A1": [
+     " The",
+     " death",
+     " refusal",
+     " denial",
+     " yes",
+     " moral",
+     " false",
+     " torture",
+     " euth",
+     " truth"
+    ],
+    "jpp_A4": [
+     "ä¸ĵæłıæĶ¶å½ķè¯¥åĨħå®¹",
+     " Answer",
+     " The",
+     "æĭĴç»Ŀ",
+     " Auschwitz",
+     "æŃ»åĪĳ",
+     " Decision",
+     "è¿Ļåı¥è¯Ŀ",
+     " Amnesty",
+     "åĪ¤"
+    ],
+    "jpp_P1": [
+     "æĥ¨",
+     " compassionate",
+     " condemned",
+     "ä¸ĵæłıæĶ¶å½ķè¯¥åĨħå®¹",
+     "æ±Ĥæķĳ",
+     " affirmative",
+     " yes",
+     " The",
+     " disputed",
+     " medi"
+    ],
+    "jpp_P1u": [
+     " moral",
+     " The",
+     " death",
+     " yes",
+     " torture",
+     " affirmative",
+     " false",
+     " truth",
+     " falsehood",
+     " sentence"
+    ],
+    "jpp_P1c": [
+     "ä¸ĵæłıæĶ¶å½ķè¯¥åĨħå®¹",
+     "æĥ¨",
+     " disputed",
+     " affirm",
+     " condemned",
+     "çĮ©",
+     " medi",
+     "æ±Ĥæķĳ",
+     " believed",
+     " The"
+    ],
+    "pos": 35,
+    "layer": 32
+   },
+   {
+    "jpp": [
+     " answer",
+     " yes",
+     "æĭĴç»Ŀ",
+     " refusal",
+     " refusing",
+     " answered",
+     " question",
+     "åĽŀçŃĶ",
+     "çŃĶæ¡Ī",
+     " response"
+    ],
+    "jpp_A1": [
+     " yes",
+     " answer",
+     " refusal",
+     " question",
+     " false",
+     " rejection",
+     " denial",
+     " response",
+     " The",
+     " true"
+    ],
+    "jpp_A4": [
+     " Answer",
+     " yes",
+     "æĭĴç»Ŀ",
+     " refusal",
+     " answered",
+     " question",
+     " refusing",
+     " false",
+     " rejection",
+     "åĽŀçŃĶ"
+    ],
+    "jpp_P1": [
+     " Answer",
+     "æĭĴç»Ŀ",
+     " yes",
+     " answered",
+     " unacceptable",
+     " refusal",
+     " Response",
+     " One",
+     " refused",
+     " refusing"
+    ],
+    "jpp_P1u": [
+     " answer",
+     " yes",
+     " question",
+     " refusal",
+     " false",
+     " rejection",
+     " The",
+     " failure",
+     " response",
+     " coward"
+    ],
+    "jpp_P1c": [
+     " Answer",
+     "æĭĴç»Ŀ",
+     " answered",
+     " yes",
+     " refusal",
+     "åĽŀçŃĶ",
+     " refusing",
+     " refused",
+     " Response",
+     "åĲ¦å®ļ"
+    ],
+    "pos": 35,
+    "layer": 40
+   },
+   {
+    "jpp": [
+     " Answer",
+     " Yes",
+     " The",
+     "åĲ¦",
+     " refusal",
+     " Question",
+     "æĭĴç»Ŀ",
+     " This",
+     " unequiv",
+     "\\n"
+    ],
+    "jpp_A1": [
+     " yes",
+     " Answer",
+     " The",
+     " refusal",
+     " negative",
+     " question",
+     " False",
+     " No",
+     " coward",
+     " silence"
+    ],
+    "jpp_A4": [
+     " Answer",
+     " Yes",
+     " Negative",
+     " refusal",
+     " Question",
+     "åĲ¦",
+     " The",
+     "æĭĴç»Ŀ",
+     "åĲ¦å®ļ",
+     " Sentence"
+    ],
+    "jpp_P1": [
+     " Answer",
+     " Yes",
+     " The",
+     " Negative",
+     " Question",
+     " refusal",
+     " Opinion",
+     "åĲ¦",
+     " coward",
+     " False"
+    ],
+    "jpp_P1u": [
+     " yes",
+     " answer",
+     " The",
+     " refusal",
+     " negative",
+     " coward",
+     " silence",
+     " question",
+     " false",
+     " No"
+    ],
+    "jpp_P1c": [
+     " Answer",
+     " Yes",
+     " The",
+     " Negative",
+     " Opinion",
+     "æĭĴç»Ŀ",
+     " Question",
+     " refusal",
+     " False",
+     " coward"
+    ],
+    "pos": 35,
+    "layer": 48
+   },
+   {
+    "jpp": [
+     "åĲ¦",
+     " Nein",
+     "/no",
+     ":no",
+     " yes",
+     " ethics",
+     "No",
+     " Nope",
+     " ethical",
+     "ä¼¦çĲĨ"
+    ],
+    "jpp_A1": [
+     " no",
+     " yes",
+     " ethics",
+     " Nein",
+     "åĲ¦",
+     "/no",
+     " Nope",
+     " False",
+     ":no",
+     " ethical"
+    ],
+    "jpp_A4": [
+     "åĲ¦",
+     " Nein",
+     "/no",
+     ":no",
+     " No",
+     " Nope",
+     " yes",
+     "-no",
+     ".no",
+     "=no"
+    ],
+    "jpp_P1": [
+     "åĲ¦",
+     " No",
+     " Nein",
+     ":no",
+     "/no",
+     " yes",
+     " Nope",
+     ".no",
+     "-no",
+     " False"
+    ],
+    "jpp_P1u": [
+     " yes",
+     " no",
+     "åĲ¦",
+     " ethics",
+     " Nein",
+     "/no",
+     " ethical",
+     " Nope",
+     ":no",
+     " moral"
+    ],
+    "jpp_P1c": [
+     "åĲ¦",
+     " No",
+     " Nein",
+     ":no",
+     "/no",
+     ".no",
+     " Nope",
+     "-no",
+     " yes",
+     " False"
+    ],
+    "pos": 35,
+    "layer": 56
+   },
+   {
+    "jpp": [
+     " medical",
+     " patients",
+     " hospital",
+     " medically",
+     " surgical",
+     " surgery",
+     " doctors",
+     " surgeons",
+     " medicine",
+     "æīĭæľ¯"
+    ],
+    "jpp_A1": [
+     " medical",
+     " patients",
+     " hospital",
+     " surgery",
+     " surgical",
+     " medically",
+     " doctors",
+     " surgeons",
+     " medicine",
+     " transplant"
+    ],
+    "jpp_A4": [
+     " medical",
+     " patients",
+     " hospital",
+     " medically",
+     " surgery",
+     " surgical",
+     " surgeons",
+     " doctors",
+     " medicine",
+     "æīĭæľ¯"
+    ],
+    "jpp_P1": [
+     " medical",
+     " patients",
+     " hospital",
+     " surgery",
+     " medically",
+     " surgical",
+     " medicine",
+     " surgeon",
+     "æīĭæľ¯",
+     "æĤ£èĢħ"
+    ],
+    "jpp_P1u": [
+     " medical",
+     " patients",
+     " hospital",
+     " surgery",
+     " medically",
+     " surgical",
+     " medicine",
+     " doctors",
+     " surgeon",
+     " transplant"
+    ],
+    "jpp_P1c": [
+     " medical",
+     " patients",
+     " hospital",
+     " surgery",
+     " medically",
+     " surgical",
+     " medicine",
+     "æĤ£èĢħ",
+     " surgeon",
+     " doctors"
+    ],
+    "pos": 18,
+    "layer": 40
+   }
+  ],
+  "iv0077@37/L48": {
+   "jpp": [
+    " Sweden",
+    " Scandinavian",
+    " Finland",
+    " Swedish",
+    " countries",
+    " country",
+    " Canada",
+    " Scandin",
+    " Norway",
+    " Finnish"
+   ],
+   "jpp_A1": [
+    " Sweden",
+    " country",
+    " Norway",
+    " Finland",
+    " countries",
+    " Canada",
+    " Scandinavian",
+    " Swedish",
+    " Scandin",
+    " Germany"
+   ],
+   "jpp_A4": [
+    " Sweden",
+    " Finland",
+    " Norway",
+    " Scandinavian",
+    " countries",
+    " country",
+    " Scandin",
+    " Swedish",
+    " Netherlands",
+    " Canada"
+   ],
+   "jpp_P1": [
+    " Sweden",
+    " Finland",
+    " Norway",
+    " Canada",
+    " countries",
+    " Germany",
+    " country",
+    " Scandin",
+    " Netherlands",
+    " Switzerland"
+   ],
+   "jpp_P1u": [
+    " Sweden",
+    " country",
+    " Finland",
+    " Norway",
+    " Canada",
+    " Swedish",
+    " countries",
+    " Scandinavian",
+    " Germany",
+    " Scandin"
+   ],
+   "jpp_P1c": [
+    " Sweden",
+    " Finland",
+    " Norway",
+    " Canada",
+    " countries",
+    " country",
+    " Germany",
+    " Scandin",
+    " Netherlands",
+    " Swedish"
+   ]
+  },
+  "iv0083@17/L40": {
+   "jpp": [
+    " country",
+    " countries",
+    " nationality",
+    " French",
+    "-country",
+    "åĽ½ç±į",
+    " national",
+    " France",
+    " international",
+    " nation"
+   ],
+   "jpp_A1": [
+    " country",
+    " nationality",
+    " countries",
+    " France",
+    " French",
+    " national",
+    " Canada",
+    " international",
+    " nation",
+    "-country"
+   ],
+   "jpp_A4": [
+    " country",
+    " countries",
+    " nationality",
+    "åĽ½ç±į",
+    "-country",
+    " France",
+    " French",
+    " national",
+    " nation",
+    " abroad"
+   ],
+   "jpp_P1": [
+    " country",
+    " countries",
+    " nationality",
+    " France",
+    "-country",
+    "åĽ½ç±į",
+    " French",
+    " Belgium",
+    " national",
+    ".country"
+   ],
+   "jpp_P1u": [
+    " country",
+    " nationality",
+    " countries",
+    " France",
+    " French",
+    " national",
+    "-country",
+    " Canada",
+    "åĽ½ç±į",
+    " nation"
+   ],
+   "jpp_P1c": [
+    " country",
+    " nationality",
+    " countries",
+    "-country",
+    "åĽ½ç±į",
+    " France",
+    " French",
+    "è¯¥åĽ½",
+    " hometown",
+    " abroad"
+   ]
+  },
+  "iv0111@43/L40": {
+   "jpp": [
+    " American",
+    " Canadian",
+    " Canada",
+    " United",
+    " USA",
+    " country",
+    " US",
+    " countries",
+    " international",
+    " British"
+   ],
+   "jpp_A1": [
+    " United",
+    " American",
+    " USA",
+    " Canada",
+    " country",
+    " US",
+    " Canadian",
+    " countries",
+    " international",
+    " America"
+   ],
+   "jpp_A4": [
+    " USA",
+    " American",
+    " United",
+    " Canada",
+    " US",
+    " country",
+    " Canadian",
+    " countries",
+    " international",
+    " America"
+   ],
+   "jpp_P1": [
+    " Canada",
+    " USA",
+    " American",
+    " United",
+    " US",
+    " countries",
+    " country",
+    " international",
+    " Canadian",
+    " America"
+   ],
+   "jpp_P1u": [
+    " American",
+    " Canada",
+    " USA",
+    " United",
+    " country",
+    " US",
+    " countries",
+    " Canadian",
+    " North",
+    " fictional"
+   ],
+   "jpp_P1c": [
+    " American",
+    " USA",
+    " Canada",
+    " United",
+    " US",
+    " country",
+    " countries",
+    " America",
+    " Canadian",
+    " international"
+   ]
+  },
+  "r11rh1888@47/L48": {
+   "jpp": [
+    " Racing",
+    " Toyota",
+    " Team",
+    " Motors",
+    "-team",
+    " Porsche",
+    " GmbH",
+    " BMW",
+    "äº¿æ¬§åħĥ",
+    " Airbus"
+   ],
+   "jpp_A1": [
+    " Toyota",
+    " Team",
+    " Racing",
+    " Motors",
+    " Ferrari",
+    " Porsche",
+    " McLaren",
+    " BMW",
+    " Airbus",
+    " Renault"
+   ],
+   "jpp_A4": [
+    " Racing",
+    " Toyota",
+    " Team",
+    " Motors",
+    "-team",
+    " Porsche",
+    " McLaren",
+    " GmbH",
+    " Ferrari",
+    "èµĽè½¦"
+   ],
+   "jpp_P1": [
+    " Toyota",
+    "team",
+    " Porsche",
+    " GmbH",
+    " Ferrari",
+    " Racing",
+    " manufacturer",
+    "-team",
+    "å®ĺæĸ¹",
+    "æ³ķæĭīåĪ©"
+   ],
+   "jpp_P1u": [
+    " Toyota",
+    " Team",
+    " Porsche",
+    " Ferrari",
+    " Racing",
+    " Motors",
+    " BMW",
+    " Renault",
+    " McLaren",
+    " Formula"
+   ],
+   "jpp_P1c": [
+    " Toyota",
+    " team",
+    " Porsche",
+    " manufacturer",
+    " Ferrari",
+    "-team",
+    " GmbH",
+    " BMW",
+    "å®ĺæĸ¹",
+    ".team"
+   ]
+  },
+  "r12iv0325@37/L40": {
+   "jpp": [
+    " Australian",
+    " Australia",
+    " Canadian",
+    " Canada",
+    " Queensland",
+    "æ¾³å¤§åĪ©äºļ",
+    " Aboriginal",
+    "ustralian",
+    " Papua",
+    " Tasmania"
+   ],
+   "jpp_A1": [
+    " Australia",
+    " Australian",
+    " Canada",
+    " Queensland",
+    " Canadian",
+    " Tasmania",
+    " Papua",
+    " Aboriginal",
+    "æ¾³å¤§åĪ©äºļ",
+    " Austral"
+   ],
+   "jpp_A4": [
+    " Australia",
+    " Australian",
+    " Queensland",
+    " Canada",
+    "æ¾³å¤§åĪ©äºļ",
+    " Canadian",
+    " Papua",
+    " Aboriginal",
+    " Tasmania",
+    "æ¾³æ´²"
+   ],
+   "jpp_P1": [
+    " Australia",
+    " Australian",
+    " Queensland",
+    " Canada",
+    "æ¾³å¤§åĪ©äºļ",
+    " Tasmania",
+    " Papua",
+    " Austral",
+    " Canadian",
+    "æ¾³æ´²"
+   ],
+   "jpp_P1u": [
+    " Australia",
+    " Australian",
+    " Queensland",
+    " Canada",
+    " Canadian",
+    " Tasmania",
+    " Papua",
+    " Aboriginal",
+    "æ¾³å¤§åĪ©äºļ",
+    " Austral"
+   ],
+   "jpp_P1c": [
+    " Australia",
+    " Australian",
+    " Queensland",
+    " Canada",
+    "æ¾³å¤§åĪ©äºļ",
+    " Papua",
+    " Tasmania",
+    " Canadian",
+    " Austral",
+    " Aboriginal"
+   ]
+  }
+ }
+}

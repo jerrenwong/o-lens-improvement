@@ -46,7 +46,7 @@ TF = f"{D}/targets_{args.target}.pt" if args.target in ("c", "u") else P_(args.t
 NAME = args.name or f"ph1{args.target}"
 GRID = [float(x) for x in args.grid.split(",")]
 BS, EVAL_EVERY, LR_REL = 256, 50, 3e-3
-OUT, ROUT = f"{R}/.hf27/ph1/maps", f"{R}/runs/ph1/fits"
+OUT, ROUT = P_(os.environ.get("PH1_MAPS", ".hf27/ph1/maps")), P_(os.environ.get("PH1_RUNS", "runs/ph1") + "/fits")  # env: w27p
 os.makedirs(OUT, exist_ok=True); os.makedirs(ROUT, exist_ok=True)
 t_all = time.time()
 
