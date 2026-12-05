@@ -18,8 +18,36 @@
    "strongest": true
   },
   {
+   "slug": "a_lens_mp1_v2_uncentred_98k_x5",
+   "name": "A-lens, trained at 5 positions"
+  },
+  {
+   "slug": "a_lens_mp1_v3_half_centred_98k_x5",
+   "name": "A-lens, half-centred"
+  },
+  {
+   "slug": "a_lens_mp1_v4_centred_98k_x5",
+   "name": "A-lens, fully centred"
+  },
+  {
    "slug": "jpp_a_lens_u_ce_98k",
-   "name": "J++ + A-lens (unstated word)"
+   "name": "J++ + A-lens, fitted weight 0.5"
+  },
+  {
+   "slug": "jpp_a_lens_mp1_v0_u98k_lam1",
+   "name": "J++ + A-lens, equal weight"
+  },
+  {
+   "slug": "jpp_a_lens_mp1_v2_uncentred_98k_x5_lam1",
+   "name": "J++ + A-lens trained at 5 positions, equal weight"
+  },
+  {
+   "slug": "jpp_a_lens_mp1_v3_half_centred_98k_x5_lam1",
+   "name": "J++ + half-centred A-lens, equal weight"
+  },
+  {
+   "slug": "jpp_a_lens_mp1_v4_centred_98k_x5_lam1",
+   "name": "J++ + fully centred A-lens, equal weight"
   },
   {
    "slug": "a_lens_anti_theme_g1_nofunc",
@@ -58,12 +86,24 @@
   "a_lens_later_mix_a0_5_30k",
   "a_lens_later_mix_a0_7_30k",
   "a_lens_later_mix_a1_30k",
+  "a_lens_position_specific_ph1c",
+  "a_lens_positions_uncentred_ph1u",
+  "a_lens_u_ce_lc1_10k",
+  "a_lens_u_ce_lc1_30k",
+  "a_lens_u_ce_lc1_3k",
+  "a_lens_u_ce_lc1_60k",
+  "a_lens_u_ce_lc1_all",
   "jpp_a_lens_anti_theme_g0_5",
   "jpp_a_lens_anti_theme_g1",
   "jpp_a_lens_decoy_u_q8",
   "jpp_a_lens_decoy_u_q8_anti_theme",
   "jpp_a_lens_later_mix_a0_5_30k",
   "jpp_a_lens_later_mix_a1_30k",
+  "jpp_a_lens_mp1_v1_ph1u_lam1",
+  "jpp_a_lens_mp1_v2_uncentred_98k_x5_fitlam",
+  "jpp_a_lens_mp1_v2_v4_lam1",
+  "jpp_a_lens_mp1_v3_half_centred_98k_x5_fitlam",
+  "jpp_a_lens_mp1_v4_centred_98k_x5_fitlam",
   "jpp_a_lens_on_top_anti_theme_nofunc_jpp_target_mu_1",
   "jpp_a_lens_on_top_decoy_u_q8_jpp_target_mu_1",
   "jpp_a_lens_on_top_decoy_u_q8_mu_10",
@@ -78,6 +118,13 @@
   "jpp_a_lens_on_top_u_init_zero_mu_100",
   "jpp_a_lens_on_top_u_init_zero_mu_inf",
   "jpp_a_lens_on_top_u_jpp_target_mu_0",
-  "jpp_a_lens_on_top_u_jpp_target_mu_10"
+  "jpp_a_lens_on_top_u_jpp_target_mu_10",
+  "jpp_a_lens_position_specific_ph1c",
+  "jpp_a_lens_positions_uncentred_ph1u",
+  "jpp_a_lens_u_ce_lc1_10k",
+  "jpp_a_lens_u_ce_lc1_30k",
+  "jpp_a_lens_u_ce_lc1_3k",
+  "jpp_a_lens_u_ce_lc1_60k",
+  "jpp_a_lens_u_ce_lc1_all"
  ]
 }

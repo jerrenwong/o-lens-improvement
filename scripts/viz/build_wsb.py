@@ -11,7 +11,9 @@ read position x layer for every arm (judgings of one lens share readouts, so ide
 unit["grid"] = {pos: [...], tok: [token at each position], voc: [token strings], g: [one string per distinct grid:
 cell (pos * n_layers + layer) * 10 + rank is the 2 characters at 2 * cell, base-64 (B64) of 1 + index into voc,
 "AA" = none], arm: {arm slug: index into g}}. NYT Connections text is
-never republished (benchmark rule): prompt, gold, summaries, quotes and readouts are left out for that family. --check prints unit outcome counts per family and arm (for test_viz.js).
+never republished (benchmark rule): prompt, gold, summaries, quotes and readouts are left out for that family.
+A judging where any scored family has items without a judge summary (results.json numbers.extras.summary.n_items_unsummarized
+> 0) is left out of every score (lens bar, family values of those families) and listed in "left_out"; its readouts stay viewable. --check prints unit outcome counts per family and arm (for test_viz.js).
 """
 import argparse
 import json
@@ -312,7 +314,8 @@ def load_rows(arm, fam):
     num = d.get("numbers") or {}
     RES[(arm, fam)] = dict(rows=d.get("rows") or [])
     value = (num.get("extras") or {}).get("fast_family_value", num.get("value"))  # = scripts/wsb/noise.py
-    return dict(value=value, ci=num.get("ci95"), n=d.get("n_items"), rows=d.get("rows") or [])
+    nun = ((num.get("extras") or {}).get("summary") or {}).get("n_items_unsummarized") or 0
+    return dict(value=value, ci=num.get("ci95"), n=d.get("n_items"), rows=d.get("rows") or [], unsum=int(nun))
 
 
 def rows_of(fam, rows, uid):
@@ -501,24 +504,34 @@ for fam in CFG["families"] + CFG["zero_families"]:
         units.append({"id": uid, "group": g, "prompt": prompt_of(fam, uid, any_rows), "gold": gold, "extra": extra,
                       "read": read, "arms": per, "grid": grid})
     fams_out.append({"family": fam, "desc": DESC.get(fam, ""), "zero": zero,
-                     "scores": {arm: ({"value": res[arm]["value"], "n": res[arm]["n"]} if res[arm] else None) for arm in SLUGS},
+                     "scores": {arm: ({"value": res[arm]["value"], "n": res[arm]["n"], "unsum": res[arm]["unsum"]} if res[arm] else None)
+                                for arm in SLUGS},
                      "counts": c, "n_units": len(all_units(fam)),
                      "pool": pool, "units": units})
     print(f"{fam}: {len(units)} units sampled; pool {fams_out[-1]['pool']}", file=sys.stderr)
 
 # ---------- shared tab shape (scripts/viz/qualtab.py) ----------
 ALLF = CFG["families"] + CFG["zero_families"]
-macro = {}
+macro, broken = {}, {}
 for arm in SLUGS:  # judge score = unweighted mean of the 10 family values (scripts/wsb/noise.py; zero families left out)
     vals = [next(f for f in fams_out if f["family"] == fam)["scores"][arm] for fam in CFG["families"]]
-    macro[arm] = sum(v["value"] for v in vals) / len(vals) if all(v and v["value"] is not None for v in vals) else None
+    # broken judging: a scored family has items the judge got no summary (digest) for -> left out of every score
+    nun = sum((v or {}).get("unsum", 0) for v in vals)
+    if nun > 0:
+        broken[arm] = nun
+    macro[arm] = (sum(v["value"] for v in vals) / len(vals) if all(v and v["value"] is not None for v in vals) else None) \
+        if arm not in broken else None
 lenses = []
 for l in CFG["lenses"]:
-    runs = [x["slug"] for x in ARMS if x["lens"] == l["slug"]]
-    dots = [macro[r] for r in runs if macro[r] is not None]
+    runs_all = [x["slug"] for x in ARMS if x["lens"] == l["slug"]]
+    runs = [r for r in runs_all if macro[r] is not None]
+    dots = [macro[r] for r in runs]
     lenses.append({"slug": l["slug"], "name": l["name"], "strongest": bool(l.get("strongest")),
                    "v": sum(dots) / len(dots) if dots else None, "lo": None, "hi": None, "n": len(dots),
-                   "reg": None, "reg_run": None, "lam": None, "dots": dots, "runs": runs})
+                   "reg": None, "reg_run": None, "lam": None, "dots": dots, "runs": runs,
+                   "left_out": [{"run": r, "unsum": broken[r]} for r in runs_all if r in broken]})
+if broken:
+    print("judgings left out of scores (summaries missing): " + ", ".join(f"{k} ({v} items)" for k, v in broken.items()), file=sys.stderr)
 uid, ucat = [], []
 for ci, fam in enumerate(ALLF):
     for u in all_units(fam):
@@ -526,8 +539,8 @@ for ci, fam in enumerate(ALLF):
         ucat.append(ci)
 CH = {"pass": "1", "fail": "0", "undecided": "u", None: "-"}
 outs = {arm: "".join(CH[outcome(i.split("|", 1)[0], arm, i.split("|", 1)[1])] for i in uid) for arm in SLUGS}
-cat_scores = {arm: {f["family"]: [f["scores"][arm]["value"], f["scores"][arm]["n"]] for f in fams_out if f["scores"].get(arm)}
-              for arm in SLUGS}
+cat_scores = {arm: {f["family"]: [None if arm in broken and f["scores"][arm].get("unsum") else f["scores"][arm]["value"], f["scores"][arm]["n"]]
+                    for f in fams_out if f["scores"].get(arm)} for arm in SLUGS}
 for arm in SLUGS:
     cat_scores[arm]["all"] = [macro[arm], None]
 items = []
@@ -542,7 +555,9 @@ out = {"id": "wsb", "label": "WorkspaceBench", "model": "Qwen3.6-27B", "metric":
        "cats": [{"key": f["family"], "name": f["family"], "desc": f["desc"], "zero": f["zero"], "n_units": f["n_units"],
                  "pool": f["pool"]} for f in fams_out],
        "lenses": lenses,
-       "sel": [{"slug": x["slug"], "name": x["name"], "lens": x["lens"], "judging": x["judging"]} for x in ARMS],
+       "sel": [{"slug": x["slug"], "name": x["name"] + (" · summaries missing" if x["slug"] in broken else ""), "lens": x["lens"],
+                "judging": x["judging"]} for x in ARMS],
+       "left_out": [{"run": k, "unsum": v} for k, v in broken.items()],
        "default_a": CFG["default_a"], "default_b": CFG["default_b"], "cat_scores": cat_scores,
        "units": {"id": uid, "item": uid, "cat": ucat}, "out": outs, "items": items, "views": {}}
 s = json.dumps(out, ensure_ascii=False, separators=(",", ":"))

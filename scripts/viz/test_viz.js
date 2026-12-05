@@ -11,7 +11,7 @@
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm"), cp = require("child_process");
 const R = "/workspace/o-lens-improvement", VIZ = "/workspace/fleet/projects/o-lens/viz";
-const NODE = process.execPath, TMP = "/root/.claude/jobs/7d53b276/tmp";
+const NODE = process.execPath, TMP = "/dev/shm/viz_test_tmp";
 let nFail = 0, nPass = 0;
 function ok(cond, msg) { if (cond) nPass++; else { nFail++; console.log("FAIL " + msg); } }
 function eq(a, b, msg) { const x = JSON.stringify(a), y = JSON.stringify(b); ok(x === y, msg + (x === y ? "" : `\n   got      ${x.slice(0, 400)}\n   expected ${y.slice(0, 400)}`)); }
@@ -258,6 +258,68 @@ W.items.filter(u => u.grid).forEach(u => {
 eq(dpOk, dpN, `WSB default position = best-ranked gold (else last), ${dpN} units`);
 ok(!ctx.overlaps(" the", ctx.wordSet(["the reason of the law"], true)) && ctx.overlaps(" law", ctx.wordSet(["the reason of the law"], true)) && ctx.overlaps("7", ctx.wordSet(["7"], true)), "gold marks skip stop words, keep single digits");
 
+// ---------- mp1 additions: broken-judging rule (WSB) and new probes lenses ----------
+const unsum = JSON.parse(py(["-"], `
+import json, os
+root = "${R}/runs/wsb/openai_gpt-6-luna"; fams = ${JSON.stringify(ARMS_FAMS())}
+out = {}
+for a in ${JSON.stringify(W.sel.map(x => x.slug))}:
+    n = 0
+    for f in fams:
+        p = os.path.join(root, a, f, "results.json")
+        if os.path.exists(p):
+            n += int(((json.load(open(p)).get("numbers") or {}).get("extras") or {}).get("summary", {}).get("n_items_unsummarized") or 0)
+    out[a] = n
+print(json.dumps(out))
+`));
+function ARMS_FAMS() { return JSON.parse(fs.readFileSync(path.join(R, "scripts/viz/arms.json"), "utf8")).families; }
+const brokenRuns = Object.keys(unsum).filter(a => unsum[a] > 0).sort();
+eq(brokenRuns, ["jpp_A1_L5", "jpp_P1_L5"], "WSB: broken judgings found from results.json (n_items_unsummarized > 0 in a scored family)");
+eq(W.left_out.map(x => x.run).sort(), brokenRuns, "WSB: left_out = broken judgings");
+W.left_out.forEach(x => eq(x.unsum, unsum[x.run], `WSB: ${x.run} unsummarized count`));
+eq([unsum.jpp_A1_L5, unsum.jpp_P1_L5], [102, 77], "WSB: A1 52+50, P1 9+61+7 items without a summary");
+ok(W.lenses.every(l => l.runs.every(r => !brokenRuns.includes(r))), "WSB: no broken judging counts in any lens score");
+brokenRuns.forEach(r => ok(W.cat_scores[r].all[0] == null, `WSB: ${r} has no overall score`));
+ok(W.sel.filter(x => brokenRuns.includes(x.slug)).every(x => /summaries missing/.test(x.name)), "WSB: broken judgings marked in the pickers");
+const lA1 = W.lenses.find(l => l.slug === "jpp_A1"), lP1 = W.lenses.find(l => l.slug === "jpp_P1");
+ok(lA1.v == null && lA1.dots.length === 0 && lA1.left_out.length === 1, "WSB: uncentred A-lens: no valid judging, readouts kept");
+ok(W.items.some(u => u.grid && u.grid.arm.jpp_A1_L5 != null), "WSB: uncentred A-lens readouts still viewable");
+eq(lP1.name, "J++ + A-lens with learned centring", "WSB: learned-centring lens name");
+eq(lP1.runs, ["jpp_P1r2_L5", "jpp_P1r3_L5"], "WSB: learned centring scored on judgings 2 and 3");
+near(lP1.dots[0], 0.1034, "WSB: learned centring judging 2 = 0.1034", 5e-5);
+near(lP1.dots[1], 0.0926, "WSB: learned centring judging 3 = 0.0926", 5e-5);
+near(lP1.v, 0.098, "WSB: learned centring mean 0.098", 5e-4);
+near(lj.v, 0.106, "WSB: J++ mean 0.106", 5e-4);
+near(la.v, 0.1155, "WSB: read-time centred mean 0.1155 (~0.116)", 5e-5);
+ok(W.items.some(u => u.grid && u.grid.arm.jpp_P1r2_L5 != null), "WSB: learned-centring readouts in the grids");
+// probes: the seven new lenses, values = runs/mp1/table_9b.md
+const MP1 = {
+  jpp_a_lens_mp1_v0_u98k_lam1: ["J++ + A-lens, equal weight", 108, 131],
+  a_lens_mp1_v2_uncentred_98k_x5: ["A-lens, trained at 5 positions", 112, 131],
+  jpp_a_lens_mp1_v2_uncentred_98k_x5_lam1: ["J++ + A-lens trained at 5 positions, equal weight", 110, 131],
+  a_lens_mp1_v3_half_centred_98k_x5: ["A-lens, half-centred", 108, 138],
+  jpp_a_lens_mp1_v3_half_centred_98k_x5_lam1: ["J++ + half-centred A-lens, equal weight", 109, 129],
+  a_lens_mp1_v4_centred_98k_x5: ["A-lens, fully centred", 101, 128],
+  jpp_a_lens_mp1_v4_centred_98k_x5_lam1: ["J++ + fully centred A-lens, equal weight", 103, 127],
+  jpp_a_lens_u_ce_98k: ["J++ + A-lens, fitted weight 0.5", 106, 124],
+};
+Object.keys(MP1).forEach(sl => {
+  const [nm, v1, v2] = MP1[sl];
+  [[P1, v1, 121], [P2, v2, 150]].forEach(([S, k, n]) => {
+    const l = S.lenses.find(x => x.slug === sl);
+    ok(l && l.name === nm, `probes ${S.id}: ${nm} present`);
+    eq(pyProbes[S.id][sl] && pyProbes[S.id][sl].all, [k, n], `probes ${S.id}: ${nm} found ${k}/${n} (table_9b.md)`);
+    if (l) near(l.v, k / n, `probes ${S.id}: ${nm} bar = ${k}/${n}`);
+  });
+});
+eq(P2.lenses.find(l => l.slug === "jpp_a_lens_u_ce_98k").lam, 0.5, "probes: fitted-weight J++ + A-lens has lam 0.5");
+[P1, P2].forEach(S => {
+  ok(!S.lenses.some(l => /decoy|q8|lc1|fitlam|v1_ph1u|v2_v4|ph1/.test(l.slug)), `probes ${S.id}: no decoy / q8 / skipped mp1 / ph1 lenses`);
+  const order = S.lenses.map(l => l.slug), ix = s => order.indexOf(s);
+  ok(ix("j_lens") === 0 && ix("jpp") === 1 && ix("a_lens_mp1_v4_centred_98k_x5") < ix("jpp_a_lens_u_ce_98k") && ix("jpp_a_lens_u_ce_98k") < ix("jpp_a_lens_mp1_v0_u98k_lam1"), `probes ${S.id}: picker order J-lens, J++, A-lens alone, J++ + A-lens`);
+  eq(S.lenses.length, 16, `probes ${S.id}: 16 curated lenses`);
+});
+
 // sizes
 const sizes = ["index.html", "data/wsb.json", "data/test.json", "data/probes.json"].map(f => fs.statSync(path.join(VIZ, f)).size);
 ok(sizes.reduce((s, x) => s + x, 0) < 16e6, `page + data < 16 MB (${(sizes.reduce((s, x) => s + x, 0) / 1e6).toFixed(2)} MB)`);
@@ -322,14 +384,16 @@ const curId = E => (E.card.innerHTML.match(/<div class="card" data-id="([^"]*)"/
   eq(E.pane.attrs["aria-labelledby"], "tab-wsb", "WSB tab by default");
   eq([E.lensA.value, E.lensB.value], ["jpp_L5", "jpp_A4_L5"], "WSB defaults: J++ vs centred A-lens (strongest)");
   ok(/task families/.test(E.note.textContent) && /Qwen3\.6-27B/.test(E.note.textContent) && /judge/.test(E.note.textContent), "WSB: one-line description (what, model, how scored)");
-  eq(E.lensA._opts.length, 14, "WSB: 14 judged runs selectable (decoy arm removed)");
+  eq(E.lensA._opts.length, 17, "WSB: 17 judged runs selectable (decoy arm removed; 3 learned-centring judgings added)");
+  ok(/2 judgings left out: summaries missing for 179 items\./.test(E.scoresNote.textContent), "WSB: left-out judgings noted under Scores");
+  eq((E.scores.innerHTML.match(/no valid judging/g) || []).length, 1, "WSB: one lens (uncentred probability A-lens) shows 'no valid judging'");
   eq((E.scores.innerHTML.match(/class="srow/g) || []).length, W.lenses.length + 1, "WSB: one score row per lens + axis");
   eq((E.scores.innerHTML.match(/class="dot on"/g) || []).length, 2, "WSB: A and B judgings filled");
   let h = ctx.h2h(W, "jpp_L5", "jpp_A4_L5").all;
   eq(big(E), { a: h.a, b: h.b, both: h.both, neither: h.neither }, "WSB head-to-head: four big counts");
   eq((E.h2hTable.innerHTML.match(/<tr class="click/g) || []).length, W.cats.length, "WSB: head-to-head row per family");
   eq((E.catTable.innerHTML.match(/<tbody>[\s\S]*/)[0].match(/<tr/g) || []).length, W.cats.length + 1, "WSB: category table row per family + all");
-  eq((E.catTable.innerHTML.match(/<th class="ln/g) || []).length, 14, "WSB: category table column per judged run");
+  eq((E.catTable.innerHTML.match(/<th class="ln/g) || []).length, 17, "WSB: category table column per judged run");
   eq(counter(E), "1 / " + W.items.length, "WSB: deck = every sampled unit, one at a time");
   eq((E.card.innerHTML.match(/<div class="card"/g) || []).length, 1, "WSB: exactly one example shown");
   ok(E.exPrev.disabled && !E.exNext.disabled, "WSB: ← disabled on the first example");

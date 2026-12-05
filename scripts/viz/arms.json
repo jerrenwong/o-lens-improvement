@@ -40,6 +40,10 @@
   {
    "slug": "jpp_A5",
    "name": "J++ + A-lens, chat positions + centred"
+  },
+  {
+   "slug": "jpp_P1",
+   "name": "J++ + A-lens with learned centring"
   }
  ],
  "arms": [
@@ -126,6 +130,24 @@
    "lens": "jpp_A5",
    "judging": 1,
    "readouts": "jpp_A5"
+  },
+  {
+   "slug": "jpp_P1_L5",
+   "lens": "jpp_P1",
+   "judging": 1,
+   "readouts": "jpp_P1"
+  },
+  {
+   "slug": "jpp_P1r2_L5",
+   "lens": "jpp_P1",
+   "judging": 2,
+   "readouts": "jpp_P1r2"
+  },
+  {
+   "slug": "jpp_P1r3_L5",
+   "lens": "jpp_P1",
+   "judging": 3,
+   "readouts": "jpp_P1r3"
   }
  ],
  "families": [
