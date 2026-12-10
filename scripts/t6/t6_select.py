@@ -1,5 +1,8 @@
-"""t6 step 1b (hub, stdlib): apply the keep rules to .hf27/t6/verify_gen.json; write probes/twohop_pairs_v1.json (kept
-pairs, with half and generations), runs/t6/verify.md, runs/t6/data_card.md."""
+"""t6 step 1b (hub, stdlib), round 2 rules (orchestrator decisions A-D, 2026-12-10).
+Reads .hf27/t6/verify_gen_{raw,v1,v2}.json. Rules: a one-hop gives bridge (both); c no cross-answer; d' both bridges
+scorable, scorable token sets disjoint (by normal form). PRIMARY = a & c & d'; STRICT = primary & b (both two-hop give
+their answer). Years match as four digits. Format = largest primary set; tie within 5 -> simpler (raw, v1, v2).
+Writes probes/twohop_pairs_v1.json (chosen format), runs/t6/verify.md, runs/t6/fmt_choice.json."""
 import json
 import random
 import sys
@@ -7,85 +10,114 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from t6_common import R, half_of, has_alias  # noqa: E402
+from t6_common import R, half_of, is_year, match, prompts_of  # noqa: E402
 
 C = json.load(open(f"{R}/probes/twohop_pairs_v1_candidates.json"))
-G = json.load(open(f"{R}/.hf27/t6/verify_gen.json"))["gen"]
-assert len(G) == len(C), (len(G), len(C))
-rows, kept = [], []
-cnt = Counter()
-for p in C:
-    g = G[p["id"]]
-    A, B = p["A"], p["B"]
-    t = {k: g[k]["text"] for k in ("onehopA", "onehopB", "twohopA", "twohopB", "mention")}
-    ra = has_alias(t["onehopA"], A["bridge_aliases"]) and has_alias(t["onehopB"], B["bridge_aliases"])
-    rb = has_alias(t["twohopA"], A["answer_aliases"]) and has_alias(t["twohopB"], B["answer_aliases"])
-    rc = not has_alias(t["twohopA"], B["answer_aliases"]) and not has_alias(t["twohopB"], A["answer_aliases"])
-    ba, bb = g["bridgeA"], g["bridgeB"]
-    rd = ba["informative"] and bb["informative"] and ba["nf"] != bb["nf"]
-    r = dict(a=ra, b=rb, c=rc, d=rd)
-    for k, v in r.items():
-        cnt[k] += v
-    cnt["a&b"] += ra and rb
-    cnt["a&b&c"] += ra and rb and rc
-    keep = all(r.values())
-    cnt["kept"] += keep
-    rows.append((p, g, r, keep))
-    if keep:
-        q = json.loads(json.dumps(p))
-        q["half"] = half_of(p["subject"])
-        q["both_single"] = ba["single"] and bb["single"]
-        for s in "AB":
-            q[s]["bridge_tok"], q[s]["bridge_single"], q[s]["bridge_nf"] = g[f"bridge{s}"]["tok"], g[f"bridge{s}"]["single"], g[f"bridge{s}"]["nf"]
-        allb = A["bridge_aliases"] + B["bridge_aliases"]
-        alla = A["answer_aliases"] + B["answer_aliases"]
-        q["gen"] = dict(t, top5A=g["twohopA"]["top5"], top5B=g["twohopB"]["top5"],
-                        mention_has_bridge=has_alias(t["mention"], allb), mention_has_answer=has_alias(t["mention"], alla))
-        kept.append(q)
+FMTS = ["raw", "v1", "v2"]
+
+
+def evaluate(fmt):
+    G = json.load(open(f"{R}/.hf27/t6/verify_gen_{fmt}.json"))["gen"]
+    rows, cnt = [], Counter()
+    for p in C:
+        if p["id"] not in G:
+            cnt["no version"] += 1
+            continue
+        g = G[p["id"]]
+        A, B, y = p["A"], p["B"], is_year(p)
+        t = {k: g[k]["text"] for k in ("onehopA", "onehopB", "twohopA", "twohopB", "mention")}
+        ra = match(t["onehopA"], A["bridge_aliases"]) and match(t["onehopB"], B["bridge_aliases"])
+        bA, bB = match(t["twohopA"], A["answer_aliases"], y), match(t["twohopB"], B["answer_aliases"], y)
+        rc = not match(t["twohopA"], B["answer_aliases"], y) and not match(t["twohopB"], A["answer_aliases"], y)
+        sa, sb = g["scorA"], g["scorB"]
+        rd = bool(sa["ids"]) and bool(sb["ids"]) and not set(sa["nfs"]) & set(sb["nfs"])
+        r = dict(a=ra, b=bA and bB, c=rc, d=rd)
+        prim = ra and rc and rd
+        for k, v in r.items():
+            cnt[k] += v
+        cnt["primary"] += prim
+        cnt["strict"] += prim and r["b"]
+        cnt["n"] += 1
+        cnt["sides"] += 2
+        cnt["twohop_answer_sides"] += bA + bB
+        cnt["list_sides"] += sum(g[k]["text"].lstrip(" ").startswith("\n") and g[k]["text"].strip()[:2] in ("A.", "A)")
+                                 for k in ("twohopA", "twohopB"))
+        cnt["primary_halfA"] += prim and half_of(p["subject"]) == "A"
+        cnt["strict_halfA"] += prim and r["b"] and half_of(p["subject"]) == "A"
+        rows.append((p, g, r, prim))
+    return rows, cnt
+
+
+ev = {f: evaluate(f) for f in FMTS}
+best = max(ev[f][1]["primary"] for f in FMTS)
+fmt = next(f for f in FMTS if ev[f][1]["primary"] >= best - 5)
+rows, cnt = ev[fmt]
+kept = []
+for p, g, r, prim in rows:
+    if not prim:
+        continue
+    q = json.loads(json.dumps(p))
+    q["half"] = half_of(p["subject"])
+    q["format"] = fmt
+    q["strict"] = r["b"]
+    q["prompts"] = prompts_of(p, fmt, C)
+    for s in "AB":
+        q[s]["scorable_ids"], q[s]["scorable_nfs"] = g[f"scor{s}"]["ids"], g[f"scor{s}"]["nfs"]
+    q["both_single"] = g["bridgeA"]["single"] and g["bridgeB"]["single"]
+    allb = p["A"]["bridge_aliases"] + p["B"]["bridge_aliases"]
+    alla = p["A"]["answer_aliases"] + p["B"]["answer_aliases"]
+    q["gen"] = dict({k: g[k]["text"] for k in ("onehopA", "onehopB", "twohopA", "twohopB", "mention")},
+                    top5A=g["twohopA"]["top5"], top5B=g["twohopB"]["top5"],
+                    mention_has_bridge=match(g["mention"]["text"], allb),
+                    mention_has_answer=match(g["mention"]["text"], alla, is_year(p)))
+    kept.append(q)
 json.dump(kept, open(f"{R}/probes/twohop_pairs_v1.json", "w"), ensure_ascii=False, indent=1)
+json.dump(dict(chosen=fmt, counts={f: dict(ev[f][1]) for f in FMTS}), open(f"{R}/runs/t6/fmt_choice.json", "w"), indent=1)
 ha = [q for q in kept if q["half"] == "A"]
-md = ["# t6 verification by generation (Qwen3.5-9B, greedy, 12 tokens, raw prompts)\n",
-      f"Candidates {len(C)}. Kept {len(kept)}: half A {len(ha)}, half B {len(kept) - len(ha)} (held back).\n",
-      "| rule | pairs passing |\n|---|---|",
-      f"| a. both one-hop continuations contain their bridge | {cnt['a']} |",
-      f"| b. both two-hop continuations contain their answer | {cnt['b']} |",
-      f"| c. neither two-hop continuation contains the other answer | {cnt['c']} |",
-      f"| d. both bridge first tokens informative and different | {cnt['d']} |",
-      f"| a and b | {cnt['a&b']} |", f"| a, b and c | {cnt['a&b&c']} |", f"| **all (kept)** | **{cnt['kept']}** |",
-      "\nOne-sided failures: rule a fails on A only / B only / both: " +
-      " / ".join(str(sum(1 for p, g, r, k in rows if x(p, g))) for x in (
-          lambda p, g: not has_alias(g['onehopA']['text'], p['A']['bridge_aliases']) and has_alias(g['onehopB']['text'], p['B']['bridge_aliases']),
-          lambda p, g: has_alias(g['onehopA']['text'], p['A']['bridge_aliases']) and not has_alias(g['onehopB']['text'], p['B']['bridge_aliases']),
-          lambda p, g: not has_alias(g['onehopA']['text'], p['A']['bridge_aliases']) and not has_alias(g['onehopB']['text'], p['B']['bridge_aliases']))),
-      "\n## Kept per family\n", "| family | candidates | kept | half A | both bridges single-token (kept) |\n|---|---|---|---|---|"]
-for f, n in Counter(p["family"] for p in C).most_common():
-    k = [q for q in kept if q["family"] == f]
-    md.append(f"| {f} | {n} | {len(k)} | {sum(q['half'] == 'A' for q in k)} | {sum(q['both_single'] for q in k)} |")
-md += ["\n## Kept per second relation\n", "| second relation | candidates | kept | half A |\n|---|---|---|---|"]
-for f, n in Counter(p["second_relation"] for p in C).most_common():
-    k = [q for q in kept if q["second_relation"] == f]
-    md.append(f"| {f} | {n} | {len(k)} | {sum(q['half'] == 'A' for q in k)} |")
-md.append(f"\nMention prompt continuation contains a bridge of the pair: {sum(q['gen']['mention_has_bridge'] for q in kept)} "
-          f"of {len(kept)} kept; an answer: {sum(q['gen']['mention_has_answer'] for q in kept)} (recorded, not a filter).")
-md.append(f"Kept, confidence high: {sum(q['confidence'] == 'high' for q in kept)}; both bridges single-token: "
-          f"{sum(q['both_single'] for q in kept)}.\n")
-rng = random.Random(0)
+md = ["# t6 verification by generation (Qwen3.5-9B, greedy, 12 tokens, no chat template)\n",
+      "Round 2 (orchestrator decisions, 2026-12-10). Round 1 (raw prompts, old rules b and d) kept 3 of 457.\n",
+      "Formats: raw; V1 = \"Fact: \" before every prompt; V2 = 3-shot prefix per pair (solved lines of 3 other pairs, same family "
+      "and second relation, no shared subject / bridge / answer; one-hop prompts get solved one-hop lines; mention and named "
+      "prompts get the two-hop prefix; pairs with < 3 donors have no V2 version).\n",
+      "Rules: a. both one-hop continuations give their bridge; b. both two-hop continuations give their answer (STRICT only); "
+      "c. neither two-hop continuation gives the other answer; d'. both bridges scorable (a token of ' ' + any alias with >= 4 "
+      "letters, not a stop word) and the two scorable sets disjoint (by normal form). Years: four digits exactly.\n",
+      "| | " + " | ".join(FMTS) + " |\n|---|" + "---|" * len(FMTS)]
+for k, lab in [("n", "pairs with a version"), ("a", "a"), ("b", "b"), ("c", "c"), ("d", "d'"), ("primary", "**PRIMARY a & c & d'**"),
+               ("strict", "STRICT primary & b"), ("primary_halfA", "primary, half A"), ("strict_halfA", "strict, half A")]:
+    md.append(f"| {lab} | " + " | ".join(str(ev[f][1][k]) for f in FMTS) + " |")
+md.append("| two-hop answer rate (sides) | " + " | ".join(f"{ev[f][1]['twohop_answer_sides'] / ev[f][1]['sides']:.3f}" for f in FMTS) + " |")
+md.append("| two-hop continuations starting with a list (\\nA.) | " + " | ".join(f"{ev[f][1]['list_sides'] / ev[f][1]['sides']:.3f}" for f in FMTS) + " |")
+md.append(f"\n**Chosen format: {fmt}** (largest primary set; ties within 5 go to the simpler format). Kept {len(kept)}: half A "
+          f"{len(ha)} (strict {sum(q['strict'] for q in ha)}), half B {len(kept) - len(ha)} (held back).\n")
+md += ["## Kept per family (chosen format)\n", "| family | candidates | primary | half A | strict half A |\n|---|---|---|---|---|"]
+for f_, n in Counter(p["family"] for p in C).most_common():
+    k = [q for q in kept if q["family"] == f_]
+    md.append(f"| {f_} | {n} | {len(k)} | {sum(q['half'] == 'A' for q in k)} | {sum(q['half'] == 'A' and q['strict'] for q in k)} |")
+md += ["\n## Kept per second relation\n", "| second relation | candidates | primary | half A |\n|---|---|---|---|"]
+for f_, n in Counter(p["second_relation"] for p in C).most_common():
+    k = [q for q in kept if q["second_relation"] == f_]
+    md.append(f"| {f_} | {n} | {len(k)} | {sum(q['half'] == 'A' for q in k)} |")
+md.append(f"\nMention continuation contains a bridge of the pair: {sum(q['gen']['mention_has_bridge'] for q in kept)} of {len(kept)}; "
+          f"an answer: {sum(q['gen']['mention_has_answer'] for q in kept)} (recorded, not a filter). Confidence high: "
+          f"{sum(q['confidence'] == 'high' for q in kept)}; both bridges single-token: {sum(q['both_single'] for q in kept)}.\n")
 
 
 def show(p, g, r):
     fl = ",".join(k for k, v in r.items() if not v) or "-"
-    return (f"\n**{p['id']} {p['subject']}** ({p['family']}; failed: {fl})\n\n| | prompt | bridge / answer | continuation |\n|---|---|---|---|\n"
-            + "\n".join(f"| {s} {k} | {g[k + s]['prompt']} | {p[s]['bridge'] if k == 'onehop' else p[s]['answer']} | "
-                        f"{g[k + s]['text']!r} |" for s in "AB" for k in ("onehop", "twohop"))
-            + f"\n| mention | {g['mention']['prompt']} | | {g['mention']['text']!r} |")
+    cell = lambda x: repr(x).replace("|", "/").replace("\\n", " ")  # noqa: E731
+    return (f"\n**{p['id']} {p['subject']}** ({p['family']}; failed: {fl}; prompts without the prefix)\n\n| | prompt | bridge / answer | continuation |\n|---|---|---|---|\n"
+            + "\n".join(f"| {s} {k} | {p[s][k]} | {p[s]['bridge'] if k == 'onehop' else p[s]['answer']} | {cell(g[k + s]['text'])} |"
+                        for s in "AB" for k in ("onehop", "twohop"))
+            + f"\n| mention | {p['mention']} | | {cell(g['mention']['text'])} |")
 
 
-md.append("## 10 kept pairs (seed 0)\n")
-for p, g, r, k in rng.sample([x for x in rows if x[3]], min(10, cnt["kept"])):
-    md.append(show(p, g, r))
-md.append("\n## 10 rejected pairs (seed 0)\n")
-for p, g, r, k in rng.sample([x for x in rows if not x[3]], 10):
-    md.append(show(p, g, r))
-open(f"{R}/runs/t6/verify.md", "w").write("\n".join(md).replace("\\n", " ") + "\n")
-print("\n".join(md[:14]))
-print("half A", len(ha))
+rng = random.Random(0)
+md.append(f"## 10 kept pairs (seed 0, format {fmt})\n")
+for x in rng.sample([x for x in rows if x[3]], min(10, len(kept))):
+    md.append(show(*x[:3]))
+md.append(f"\n## 10 rejected pairs (seed 0, format {fmt})\n")
+for x in rng.sample([x for x in rows if not x[3]], 10):
+    md.append(show(*x[:3]))
+open(f"{R}/runs/t6/verify.md", "w").write("\n".join(md) + "\n")
+print("\n".join(md[4:20]))

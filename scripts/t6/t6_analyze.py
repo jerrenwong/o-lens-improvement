@@ -27,8 +27,8 @@ def hitm(arm, key, layer=None):
 def excluded(vkey, g, k):
     """[n] bool: bridge group g is the model's top-1 (k=1) / among top-5 (k=5) next-token groups at vkey."""
     if k == 1:
-        return D["next_top1"][vkey] == g
-    return (D["next_top5"][vkey] == g[:, None]).any(1)
+        return (D["next_top1"][vkey][:, None] == g).any(1)
+    return (D["next_top5"][vkey][:, :, None] == g[:, None, :]).any(2).any(1)
 
 
 def boot(d, cl):
@@ -105,7 +105,7 @@ for pos in ("last", "desc"):
         md.append(f"| {a} | " + " | ".join(cells) + " |")
 
 # S1: same bridge needed vs only associated (unit = bridge)
-md.append("\n## S1. Same bridge, needed (its own prompt) vs only associated (the other prompt), any layer, top-1 exclusion\n")
+md.append("\n## CO-PRIMARY S1. Same bridge, needed (its own prompt) vs only associated (the other prompt), any layer, top-1 exclusion\n")
 for pos in ("last", "desc"):
     md.append(f"\n### {pos}\n\n| lens | bridge when needed | same bridge when associated | difference [95% CI] | n bridges |\n|---|---|---|---|---|")
     for a in ARMS:
@@ -166,6 +166,7 @@ subset_table("per family", lambda p: p["family"])
 subset_table("per second relation", lambda p: p["second_relation"])
 subset_table("both bridges single-token", lambda p: "both single" if p["both_single"] else "not both single")
 subset_table("confidence", lambda p: p["confidence"])
+subset_table("strict subset", lambda p: "strict (both two-hop answers given)" if p["strict"] else "not strict")
 for pos in ("desc",):
     pass
 open(f"{R}/runs/t6/results.md", "w").write("\n".join(md) + "\n")
@@ -177,8 +178,8 @@ tok = AutoTokenizer.from_pretrained(D["model"])
 dec = lambda i: tok.decode([int(i)]).strip()  # noqa: E731
 idx = random.Random(0).sample(range(n), min(20, n))
 ex = ["# Task 6: 20 half-A pairs (seed 0), the two prompts side by side\n",
-      "Top-10 = f4 groups (best member token) at the last token, at the layer where the needed bridge ranks best for that "
-      "lens. **[N]** = needed bridge group, _[S]_ = associated (the other prompt's bridge) group.\n"]
+      "Prompts are shown without the format prefix. Top-10 = f4 groups (best member token) at the last token, at the layer where the needed bridge ranks best for that "
+      "lens. **[N]** = best-ranked scorable group of the needed bridge, _[S]_ = of the associated (the other prompt's bridge) group.\n"]
 for i in idx:
     p = P[i]
     ex.append(f"\n## {p['id']} {p['subject']} ({p['family']}; {p['second_relation']}; {p['confidence']})\n")

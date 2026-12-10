@@ -18,6 +18,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--model", default="Qwen/Qwen3.5-9B")
 ap.add_argument("--limit", type=int, default=0)
 ap.add_argument("--bs", type=int, default=32)
+ap.add_argument("--fmt", default="raw", choices=["raw", "v1", "v2"])
 args = ap.parse_args()
 torch.set_grad_enabled(False)
 
@@ -27,12 +28,15 @@ if args.limit:
 model = load_model(args.model)
 tok, hf = model.tokenizer, model._hf_model
 enc = lambda s: tok(s, add_special_tokens=False).input_ids  # noqa: E731
+from t6_common import prompts_of, scorable  # noqa: E402
+allp = json.load(open(f"{R}/probes/twohop_pairs_v1_candidates.json"))
 prompts = {}
 for p in pairs:
-    for s in "AB":
-        prompts[(p["id"], f"onehop{s}")] = p[s]["onehop"]
-        prompts[(p["id"], f"twohop{s}")] = p[s]["twohop"]
-    prompts[(p["id"], "mention")] = p["mention"]
+    pr = prompts_of(p, args.fmt, allp)
+    if pr is None:
+        continue
+    for k in ("onehopA", "onehopB", "twohopA", "twohopB", "mention"):
+        prompts[(p["id"], k)] = pr[k]
 keys = list(prompts)
 ids = [enc(prompts[k]) for k in keys]
 groups = {}
@@ -57,9 +61,12 @@ for k, o, t in zip(keys, out, top5):
     res.setdefault(k[0], {})[k[1]] = dict(prompt=prompts[k], text=o, **({"top5": t} if k[1].startswith("twohop") else {}))
 from t6_common import bridge_token  # noqa: E402
 for p in pairs:
+    if p["id"] not in res:
+        continue
     for s in "AB":
+        res[p["id"]][f"scor{s}"] = dict(zip(("ids", "nfs"), scorable(tok, p[s]["bridge_aliases"])))
         tid, single, nf, inf = bridge_token(tok, p[s]["bridge"])
         res[p["id"]][f"bridge{s}"] = dict(tok=tid, tokstr=tok.decode([tid]), single=single, nf=nf, informative=inf)
 os.makedirs(f"{R}/.hf27/t6", exist_ok=True)
-json.dump(dict(model=args.model, gen=res), open(f"{R}/.hf27/t6/verify_gen.json", "w"), ensure_ascii=False, indent=0)
-log("saved .hf27/t6/verify_gen.json")
+json.dump(dict(model=args.model, fmt=args.fmt, gen=res), open(f"{R}/.hf27/t6/verify_gen_{args.fmt}.json", "w"), ensure_ascii=False, indent=0)
+log(f"saved .hf27/t6/verify_gen_{args.fmt}.json")

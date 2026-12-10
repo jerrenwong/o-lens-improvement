@@ -42,3 +42,73 @@ def load_half_a():
     """Kept pairs of half A from the frozen set. Half B never leaves this function."""
     import json
     return [p for p in json.load(open(f"{R}/probes/twohop_pairs_v1.json")) if p["half"] == "A"]
+
+
+# ---------------- round 2 (orchestrator decisions A-D, 2026-12-10)
+def match(text, aliases, year=False):
+    """Alias match; for year answers the four digits must appear as a separate number."""
+    import re as _re
+    if year:
+        return any(_re.search(rf"(?<!\d){_re.escape(a)}(?!\d)", text) for a in aliases)
+    return has_alias(text, aliases)
+
+
+def is_year(pair):
+    return "year" in pair["second_relation"]
+
+
+def scorable(tok, aliases):
+    """d': tokens of ' ' + any alias whose normal form has >= 4 letters and is not a stop word -> sorted ids, nfs."""
+    ids, nfs = set(), set()
+    for a in aliases:
+        for t in tok(" " + a, add_special_tokens=False).input_ids:
+            nf = normal_form(tok.decode([t]))
+            if sum(c.isalpha() for c in nf) >= 4 and nf not in STOP:
+                ids.add(t); nfs.add(nf)
+    return sorted(ids), sorted(nfs)
+
+
+def _overlap(p, q):
+    def words(x):
+        s = {x["subject"].lower()}
+        for side in "AB":
+            s |= {a.lower() for a in x[side]["bridge_aliases"] + x[side]["answer_aliases"]}
+        return s
+    return bool(words(p) & words(q))
+
+
+def v2_prefixes(pair, allpairs):
+    """3-shot prefixes: (twohop_prefix, onehop_prefix) or None. Donors: other pairs, same family and second relation,
+    no shared subject / bridge / answer alias; 3 chosen with a seed fixed by the pair id; side of each donor by the same rng."""
+    import random as _r
+    don = [q for q in allpairs if q["id"] != pair["id"] and q["family"] == pair["family"]
+           and q["second_relation"] == pair["second_relation"] and not _overlap(pair, q)]
+    if len(don) < 3:
+        return None
+    rng = _r.Random(int(hashlib.md5(pair["id"].encode()).hexdigest()[:8], 16))
+    ch = rng.sample(don, 3)
+    sides = [rng.choice("AB") for _ in ch]
+    two = "".join(f"{q[s]['twohop']} {q[s]['answer']}.\n" for q, s in zip(ch, sides))
+    one = "".join(f"{q[s]['onehop']} {q[s]['bridge_aliases'][0]}.\n" for q, s in zip(ch, sides))
+    return two, one
+
+
+def prompts_of(pair, fmt, allpairs):
+    """-> dict of full prompt strings and prefix lengths (chars) for fmt raw | v1 | v2; None if no v2 version.
+    Keys onehopA/B, twohopA/B, mention, namedA/B; 'pre_twohop' = prefix used before two-hop / mention / named."""
+    if fmt == "raw":
+        p2 = p1 = ""
+    elif fmt == "v1":
+        p2 = p1 = "Fact: "
+    else:
+        v = v2_prefixes(pair, allpairs)
+        if v is None:
+            return None
+        p2, p1 = v
+    out = {"pre_twohop": p2, "pre_onehop": p1, "mention": p2 + pair["mention"]}
+    for s in "AB":
+        out[f"onehop{s}"] = p1 + pair[s]["onehop"]
+        out[f"twohop{s}"] = p2 + pair[s]["twohop"]
+        out[f"desc{s}"] = p2 + pair[s]["desc"]
+        out[f"named{s}"] = p2 + pair[s]["named"]
+    return out

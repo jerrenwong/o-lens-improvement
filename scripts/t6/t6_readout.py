@@ -3,7 +3,7 @@ Code reused from scripts/th1/hop_readout.py (make_ctx, residual hooks, group ran
 Prompts per pair: twohopA, twohopB (read at last token and descriptor's last token), mention, namedA, namedB (last).
 Lenses: jlens unit(J h); jpp unit(J++ h); A unit(unit(m(h)) + unit(m(h))) with m = the U CE 98k map in both slots;
         jpp+A unit(J++ h) + 1 * A(h). Check arm jpp+A@0 (lam 0) must equal jpp.
-Targets: group of bridge A, of bridge B, of a shuffled bridge (another pair of the same family, seed 0).
+Targets: scorable groups of bridge A, of bridge B (rank = best rank over the set), of a shuffled bridge (another pair of the same family, seed 0).
 Also: model next-token top-1 and top-5 f4 groups at each read position; top-10 group-best ids at twohop last/desc.
 Checks: (1) 5 old TwoHopFact items (first 5 of .hf27/twohop/items_9b.json), run in the exact batches of the earlier run:
 J++ twohop.last.B ranks must equal .hf27/twohop/readout_9b.pt. (2) jpp+A@0 == jpp everywhere.
@@ -112,8 +112,11 @@ def main():
             gm = torch.full((lg.shape[0], G), float("-inf"), device=DEV).scatter_reduce(1, gid.expand_as(lg), lg, "amax",
                                                                                       include_self=True)
             for k, t in targets.items():
-                tv = gm.gather(1, t[b0:b0 + 64, None])
-                out[k].append(((gm > tv).sum(1) + 1).clamp(max=32000).to(torch.int16).cpu())
+                tt = t[b0:b0 + 64]
+                tt = tt[:, None] if tt.dim() == 1 else tt                   # [m, K] groups (padded by repetition)
+                tv = gm.gather(1, tt)
+                rkk = torch.stack([(gm > tv[:, j:j + 1]).sum(1) + 1 for j in range(tt.shape[1])], 1).min(1).values
+                out[k].append(rkk.clamp(max=32000).to(torch.int16).cpu())
             tg = gm.topk(10, -1).indices
             top.append(torch.stack([lg.masked_fill(gid[None] != tg[:, j:j + 1], float("-inf")).argmax(-1)
                                     for j in range(10)], 1).cpu())
@@ -141,28 +144,31 @@ def main():
     del H
 
     # ---- targets
-    Ba = gid[torch.tensor([p["A"]["bridge_tok"] for p in pairs], device=DEV)]
-    Bb = gid[torch.tensor([p["B"]["bridge_tok"] for p in pairs], device=DEV)]
+    def padded(lists):
+        K = max(len(x) for x in lists)
+        return torch.tensor([x + [x[0]] * (K - len(x)) for x in lists], device=DEV)
+    Ba = gid[padded([p["A"]["scorable_ids"] for p in pairs])]           # [n, K] scorable groups of bridge A
+    Bb = gid[padded([p["B"]["scorable_ids"] for p in pairs])]
     rng = random.Random(0)
     shuf = []
     for i, p in enumerate(pairs):
-        own = {p["A"]["bridge_nf"], p["B"]["bridge_nf"]}
+        own = set(p["A"]["scorable_nfs"]) | set(p["B"]["scorable_nfs"])
         pool = [(j, s) for j, o in enumerate(pairs) for s in "AB" if j != i and o["family"] == p["family"]
-                and o[s]["bridge_nf"] not in own]
+                and not set(o[s]["scorable_nfs"]) & own]
         j, s = rng.choice(pool) if pool else (i, "A")
-        shuf.append(pairs[j][s]["bridge_tok"])
-    Sg = gid[torch.tensor(shuf, device=DEV)]
+        shuf.append(pairs[j][s]["scorable_ids"])
+    Sg = gid[padded(shuf)]
 
     def desc_last(p, s, ids):
-        d = enc(p[s]["desc"])
+        d = enc(p["prompts"][f"desc{s}"])
         assert ids[:len(d)] == d, (p["id"], s)
         return len(d) - 1
     variants = {
-        "twohopA": ([p["A"]["twohop"] for p in pairs], lambda i, s: [len(s) - 1, desc_last(pairs[i], "A", s)]),
-        "twohopB": ([p["B"]["twohop"] for p in pairs], lambda i, s: [len(s) - 1, desc_last(pairs[i], "B", s)]),
-        "mention": ([p["mention"] for p in pairs], lambda i, s: [len(s) - 1]),
-        "namedA": ([p["A"]["named"] for p in pairs], lambda i, s: [len(s) - 1]),
-        "namedB": ([p["B"]["named"] for p in pairs], lambda i, s: [len(s) - 1]),
+        "twohopA": ([p["prompts"]["twohopA"] for p in pairs], lambda i, s: [len(s) - 1, desc_last(pairs[i], "A", s)]),
+        "twohopB": ([p["prompts"]["twohopB"] for p in pairs], lambda i, s: [len(s) - 1, desc_last(pairs[i], "B", s)]),
+        "mention": ([p["prompts"]["mention"] for p in pairs], lambda i, s: [len(s) - 1]),
+        "namedA": ([p["prompts"]["namedA"] for p in pairs], lambda i, s: [len(s) - 1]),
+        "namedB": ([p["prompts"]["namedB"] for p in pairs], lambda i, s: [len(s) - 1]),
     }
     ranks = {a: {} for a in arms}
     top10, nt1, nt5 = {a: {} for a in arms}, {}, {}
