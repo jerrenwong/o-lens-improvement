@@ -141,6 +141,25 @@ def curves():
             L.append(T.diff(named, pairs, False, ""))
     else:
         L.append("No draw pair scored yet.")
+    L += ["", "## Label controls: asked minus asked_nextword / asked_reply at each size (paired bootstrap)", ""]
+    named, pairs = [], []
+    for n in ("64", "128", "256"):
+        for e in ("single", "experts"):
+            a = jpp(e, "asked", n)
+            if not exists(a):
+                continue
+            for t in ("asked_nextword", "asked_reply"):
+                c = jpp(e, t, n)
+                if exists(c):
+                    named += [(f"{e} asked n{n}", a), (f"{e} {t} n{n}", c)]
+                    pairs.append((f"{e} asked n{n}", f"{e} {t} n{n}"))
+    named = list(dict.fromkeys(named))
+    if pairs:
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            L.append(T.diff(named, pairs, False, ""))
+    else:
+        L.append("No control pair scored yet.")
     (R / "runs/x1/curves.md").write_text("\n".join(L) + "\n")
     print("wrote curves.md")
 

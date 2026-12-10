@@ -5,13 +5,9 @@
 
 A job = (lens file, run stem, filter, constants). Stem = x1_9b_<file name without .pt>[__noconst]; run = <stem>_<filter>_heldout.
 A job is done when auto/runs/<run>/summary.json exists. Each job is one call of scripts/x1/x1_score.sh with X1_FILTERS=<filter>.
-Priority (tier, then order within the tier):
-  1 jpp_*            f4 then f1 (no constants exist)
-  2 map, CE stage,    targets next_end/next_same/asked, n in 64..16384 or all: f4, constants on
-  3 the same, ridge stage: f4, constants on
-  4 tiers 2-3 with constants off (X1_CONST=0): f4
-  5 f1 for tiers 2-4
-  6 every other map file (draws, variants, next_33, old-data checks): f4 on, f4 off, f1 on, f1 off
+Priority: see plan() (a jpp f4; b maps CE + constants, asked / next_same / asked inprompt; c their no-constant and ridge
+runs; d every other f4 run; e all f1). Two workers may run at once (env X1_WORKER): a run is claimed with
+auto/runs/<run>.lock (mkdir), removed afterwards; a lock older than 30 min is taken over.
 After each job the queue is rebuilt (new files are picked up); a job that failed in this pass is not retried in the same pass.
 After a pass: if nothing is left, or nothing new succeeded, count an idle pass; stop after 3 idle passes in a row; sleep 5 min
 between passes. GPU guard (X1_GPU_GUARD=1) lives in x1_score.sh."""
@@ -27,61 +23,87 @@ LD = R / ".hf27/x1/lenses/9b"
 TARGETS = ["next_end", "next_same", "asked"]
 NS = ["64", "128", "256", "512", "1024", "4096", "16384", "all"]
 PRIM = re.compile(r"^map__(next_end|next_same|asked)__n(64|128|256|512|1024|4096|16384|all)__(ce|ridge)$")
-_HASB = {}
 
 
 def has_b(f):
-    k = (str(f), f.stat().st_mtime)
-    if k not in _HASB:
-        import torch
-        try:
-            d = torch.load(f, map_location="cpu", weights_only=False, mmap=True)
-            _HASB[k] = d.get("b") is not None
-        except Exception as e:  # file still being written: skip this time
-            print(f"[x1_score_all] cannot read {f.name} yet ({type(e).__name__})", flush=True)
-            return None
-    return _HASB[k]
+    """Trained-map files carry constants (x1_fit_maps writes b for every stage); no file probe (it cost a full read of
+    every lens over /workspace). A map without b fails its X1_CONST=1 run and is then left to the no-constant run."""
+    return f.stem.startswith("map__")
+
+
+_DONE = {}  # run -> summary mtime (cache: a finished run stays finished unless its lens is re-written)
+_DIRS = set()
+
+
+def refresh_dirs():
+    """No-op: listing auto/runs (2,600 entries) takes ~30 s on the pod's mount; single stats take ms."""
 
 
 def done(stem, flt, lens=None):
     """summary.json exists and (when the lens file is given) is newer than the lens file (a re-written lens is re-scored)."""
-    s = R / "auto/runs" / f"{stem}_{flt}_heldout" / "summary.json"
-    return s.exists() and (lens is None or s.stat().st_mtime > lens.stat().st_mtime)
+    run = f"{stem}_{flt}_heldout"
+    if run not in _DONE:
+        s = R / "auto/runs" / run / "summary.json"
+        if not s.exists():
+            return False
+        _DONE[run] = s.stat().st_mtime
+    return lens is None or _DONE[run] > _LMT.get(lens, 0)
+
+
+_LMT = {}
 
 
 def plan():
+    """Tiers (coordinator, 10 Dec evening): a jpp_* f4 | b maps CE constants on, targets asked / next_same at the main
+    sizes, and asked variant inprompt | c the same files without constants, and their ridge stage with constants |
+    d every other f4 run (next_end, other variants, ...) | e every f1 run (jpp first)."""
     jobs = []  # (priority key, file, stem, filter, const)
-    for f in sorted(LD.glob("*.pt")):
+    refresh_dirs()
+    for e in os.scandir(LD):
+        if e.name.endswith(".pt"):
+            _LMT[LD / e.name] = e.stat().st_mtime
+    for f in sorted(_LMT):
         b = f.stem
         if b.startswith("jpp_"):
-            for i, flt in enumerate(("f4", "f1")):
-                jobs.append(((1, i, b), f, f"x1_9b_{b}", flt, ""))
+            jobs.append(((1, 0, b), f, f"x1_9b_{b}", "f4", ""))
+            jobs.append(((5, 0, b), f, f"x1_9b_{b}", "f1", ""))
             continue
         if not b.startswith("map__"):
             continue
-        hb = has_b(f)
-        if hb is None:
-            continue
         m = PRIM.match(b)
-        consts = [("1", ""), ("0", "__noconst")] if hb else [("", "")]
-        if m:
-            t, n, stage = m.groups()
-            o = (TARGETS.index(t), NS.index(n))
-            for c, suf in consts:
-                for flt in ("f4", "f1"):
-                    if flt == "f1":
-                        tier = 5
-                    elif c == "0":
-                        tier = 4
-                    else:
-                        tier = 2 if stage == "ce" else 3
-                    jobs.append(((tier, stage != "ce", o, c), f, f"x1_9b_{b}{suf}", flt, c))
-        else:
-            for c, suf in consts:
-                for flt in ("f4", "f1"):
-                    jobs.append(((6, flt, c != "0", b), f, f"x1_9b_{b}{suf}", flt, c))
+        main = bool(m) and m.group(1) in ("asked", "next_same")
+        inprompt = b.startswith("map__asked__") and "inprompt" in b
+        ce = b.endswith("__ce")
+        o = (TARGETS.index(m.group(1)), NS.index(m.group(2))) if m else (9, 9)
+        for c, suf in (("1", ""), ("0", "__noconst")):
+            if (main or inprompt) and ce:
+                tier = 2 if c == "1" else 3
+            elif (main or inprompt) and not ce and c == "1":
+                tier = 3
+            else:
+                tier = 4
+            jobs.append(((tier, o, c != "1", b), f, f"x1_9b_{b}{suf}", "f4", c))
+            jobs.append(((5, 1, o, c != "1", b), f, f"x1_9b_{b}{suf}", "f1", c))
     jobs.sort(key=lambda j: tuple(str(x) for x in j[0]))
-    return [j for j in jobs if not done(j[2], j[3], j[1])]
+    return jobs
+
+
+def pending(jobs):
+    """Lazy filter: done() is only evaluated until a caller stops iterating."""
+    return (j for j in jobs if not done(j[2], j[3], j[1]))
+
+
+def claim(run):
+    """Per-run lock (two workers): mkdir auto/runs/<run>.lock; a lock older than 30 min is taken over."""
+    lk = R / "auto/runs" / f"{run}.lock"
+    try:
+        lk.mkdir()
+        return lk
+    except FileExistsError:
+        if time.time() - lk.stat().st_mtime > 1800:
+            os.utime(lk)
+            return lk
+        return None
 
 
 def key(j):
@@ -90,20 +112,35 @@ def key(j):
 
 def main():
     if "--plan" in sys.argv:
-        for j in plan():
+        for j in pending(plan()):
             print(j[0][0], j[2], j[3], f"X1_CONST={j[4]}")
         return
     idle = 0
     while idle < 3:
         failed, ok = set(), 0
         while True:
-            q = [j for j in plan() if key(j) not in failed]
-            if not q:
+            lk, any_left = None, False
+            for j in pending(plan()):
+                if key(j) in failed:
+                    continue
+                any_left = True
+                lk = claim(f"{j[2]}_{j[3]}_heldout")
+                if lk:
+                    break
+            if not any_left:
                 break
-            j = q[0]
+            if lk is None:  # everything left is being run by the other worker
+                time.sleep(60)
+                continue
             env = dict(os.environ, X1_FILTERS=j[3], X1_CONST=j[4], X1_FORCE="1")
-            print(f"[x1_score_all] {time.strftime('%H:%M:%S')} tier {j[0][0]} {j[2]} {j[3]} X1_CONST={j[4]}", flush=True)
+            print(f"[x1_score_all] w{os.environ.get('X1_WORKER', '0')} {time.strftime('%H:%M:%S')} tier {j[0][0]} {j[2]} {j[3]} X1_CONST={j[4]}", flush=True)
             subprocess.run(["bash", str(R / "scripts/x1/x1_score.sh"), "9b", str(j[1].relative_to(R)), j[2]], env=env, cwd=R)
+            try:
+                lk.rmdir()
+            except OSError:
+                pass
+            _DONE.pop(f"{j[2]}_{j[3]}_heldout", None)
+            refresh_dirs()
             if done(j[2], j[3], j[1]):
                 ok += 1
             else:

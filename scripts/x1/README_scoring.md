@@ -39,3 +39,19 @@ fleet run <pod> x1gate --cd /workspace/o-lens-improvement -- "X1_PY=/root/jpp_le
 - Dev / test are computed from the held-out run's per-row CSV with `auto/split_9b.json`; pooled is asserted equal to summary.json.
 - `diff`: r2_boot's scheme (within-task resampling, 5,000 draws, default_rng(0)); the test-half column restricts the
   items to the test split before resampling. `--check-r2boot` asserts the pooled column equals r2_boot's output.
+
+## Pod queue, tables, reading dump (added 10 Dec)
+- **Scoring queue (pod):** `X1_PY=/root/jpp_lens/.venv/bin/python bash scripts/x1/x1_score_all.sh`.
+  - It scores every lens in `.hf27/x1/lenses/9b` that has no finished run. A lens re-written after its run is re-scored.
+  - Order: jpp_* (f4 then f1); maps with targets next_end, next_same and asked at the main sizes (CE, then ridge, then no constants, all f4); f1 for those; every other map file.
+  - It works in passes, sleeps 5 minutes between passes and stops after 3 idle passes.
+  - GPU guard: GPU 0 only (`X1_GPU_ONLY=0`). Before each run it waits (30 s polls, up to 20 min) for >= 25 GB free.
+  - `--plan` prints the queue without running anything.
+- **Launch with a stale-copy check:** write `md5sum <scripts>` to a file under /workspace, then start a tmux session that runs `md5sum -c` first (see `runs/x1/evlogs/chain1.sh`).
+- **Result tables:** `env -u PYTHONPATH python3 scripts/x1/x1_tables_b.py [64 128 256]` writes `runs/x1/table1_n<N>.md`, `table2_n<N>.md` and `curves.md` from whatever runs exist. Rows without a run are listed as missing.
+- **Reading dump:**
+  - The model's own next tokens: once on the pod, `bash scripts/x1/x1_model_next.sh` writes `runs/x1/reading/model_next_9b.json`.
+  - A batch (hub CPU is fine): `python3.12 scripts/x1/x1_reading_dump.py dump <name> <lens list json> --device cpu`, with the cpuenv PYTHONPATH.
+  - Output: `runs/x1/reading/<name>.json`, `<name>_blind.md`, `<name>_key.json`, `<name>_open.md`.
+  - `... md <name>` rebuilds the markdown, for example after model_next changes.
+- **Map wiring check:** `bash scripts/x1/x1_mapcheck.sh` on the pod.
