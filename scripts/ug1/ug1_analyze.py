@@ -240,27 +240,105 @@ def full():
             md.append(f"| {l} | {arm} | " + " | ".join(row) + " |")
     open(f"{R}/runs/ug1/results.md", "w").write("\n".join(md) + "\n")
     json.dump(res, open(f"{R}/runs/ug1/results.json", "w"), indent=1)
-    # examples: 20 random S1 items (seed 0), twohop last, layer 24, both arms
-    keys = sorted({u["key"] for u in U if u["var"] == "twohop"}, key=int)
+    # ---------------- EXPLORATORY (not in SPEC; requested after the pilot)
+    import sys
+    sys.path.insert(0, f"{R}/scripts/ug1")
+    from ug1_data import load_half_a
+    meta = {it["uid"]: it for it in load_half_a()}
+    ex_md = ["\n# EXPLORATORY (not in SPEC.md; added after the pilot at the coordinator's request)\n"]
+
+    def unit_of(k, var, l, arm, pos="last"):
+        return next((x for x in U if x["key"] == k and x["var"] == var and x["pos"] == pos and x["layer"] == l
+                     and x["arm"] == arm), None)
+    twk = sorted({u["key"] for u in U if u["var"] == "twohop"}, key=int)
+    ex_md.append("## X1 size-normalised effect E / (|change|/|h|), twohop last token\n")
+    ex_md.append("| layer | arm | n | bridge E/size median | other candidates E/size median | share bridge > all 49 median |"
+                 " bridge rank by E/size (median) |\n|---|---|---|---|---|---|---|")
+    for l in READ:
+        for arm in ("A", "B"):
+            nb, no, gt, rk = [], [], [], []
+            for k in twk:
+                u = unit_of(k, "twohop", l, arm)
+                if u is None:
+                    continue
+                t = u["target_idx"]
+                z = [e / max(sz, 1e-6) for e, sz in zip(u["E"], u["size_rel"])]
+                oth = [z[i] for i in range(min(NC, len(z))) if i != t]
+                nb.append(z[t]); no.append(st.median(oth)); gt.append(z[t] > st.median(oth))
+                rk.append(1 + sum(x > z[t] for x in oth))
+            ex_md.append(f"| {l} | {arm} | {len(nb)} | {q(nb)} | {q(no)} | {sum(gt) / max(1, len(gt)):.2f} | "
+                         f"{st.median(rk) if rk else '-'} |")
+    ex_md.append("\n## X2 bridge rank by E among the candidates, twohop vs ctl_d (items with the bridge in both top-50s)\n")
+    ex_md.append("| layer | arm | n | rank twohop (median [q1,q3]) | rank ctl_d | twohop rank better | equal |\n|---|---|---|---|---|---|---|")
+
+    def erank(u):
+        t = u["target_idx"]
+        return 1 + sum(u["E"][i] > u["E"][t] for i in range(min(NC, len(u["E"]))) if i != t)
+    for l in READ:
+        for arm in ("A", "B"):
+            p = []
+            for k in twk:
+                a_, d_ = unit_of(k, "twohop", l, arm), unit_of(k, "ctl_d", l, arm)
+                if a_ and d_ and not a_["target_extra"] and not d_["target_extra"]:
+                    p.append((erank(a_), erank(d_)))
+            x, y = [i for i, _ in p], [j for _, j in p]
+            ex_md.append(f"| {l} | {arm} | {len(p)} | {q(x).replace('+', '')} | {q(y).replace('+', '')} | "
+                         f"{sum(i < j for i, j in p)} | {sum(i == j for i, j in p)} |")
+    ex_md.append("\n## X3 per category, bridge hit plain/gated (last token), L24\n")
+    cats = defaultdict(list)
+    for k in twk:
+        cats[meta[k]["category"]].append(k)
+    ex_md.append(f"{len(twk)} items in {len(cats)} categories.\n")
+    ex_md.append("| category | n | twohop A plain/gated | twohop B gated | ctl_d A plain/gated | ctl_d B gated |\n|---|---|---|---|---|---|")
+    for c, ks in sorted(cats.items(), key=lambda z: -len(z[1])):
+        def r(var, arm, w):
+            v = [hit(u, w) for u in (unit_of(k, var, 24, arm) for k in ks) if u]
+            v = [x for x in v if x is not None]
+            return f"{sum(v)}/{len(v)}"
+        ex_md.append(f"| {c} | {len(ks)} | {r('twohop', 'A', 'plain')} / {r('twohop', 'A', 'gated')} | {r('twohop', 'B', 'gated')} | "
+                     f"{r('ctl_d', 'A', 'plain')} / {r('ctl_d', 'A', 'gated')} | {r('ctl_d', 'B', 'gated')} |")
+    ex_md.append("\n## X4 ctl_d continuation vs twohop continuation\n")
+    same = []
+    for k in twk:
+        a_, d_ = unit_of(k, "twohop", 24, "A"), unit_of(k, "ctl_d", 24, "A")
+        if a_ and d_:
+            same.append((k, any(al.lower() in d_["cont"].lower() for al in meta[k]["answer_aliases"])))
+    ex_md.append(f"ctl_d continuation contains the two-hop answer (any alias): {sum(s_ for _, s_ in same)}/{len(same)} items.\n")
+    ex_md.append("| twohop prompt -> continuation | ctl_d prompt -> continuation | answer |\n|---|---|---|")
+    ks10 = list(twk)
+    random.Random(0).shuffle(ks10)
+    for k in ks10[:10]:
+        a_, d_ = unit_of(k, "twohop", 24, "A"), unit_of(k, "ctl_d", 24, "A")
+        if a_ and d_:
+            ex_md.append(f"| {a_['prompt']!r} -> {a_['cont']!r} | {d_['prompt']!r} -> {d_['cont']!r} | {meta[k]['answer']} |")
+    md += ex_md
+    # examples: 20 random S1 items (seed 0): twohop and ctl_d side by side, layer 24, arm B
+    keys = list(twk)
     random.Random(0).shuffle(keys)
-    ex = ["# ug1 examples: 20 random S1 half-A items (seed 0), twohop last token, layer 24\n"]
+    ex = ["# ug1 examples: 20 random S1 half-A items (seed 0), last token, layer 24, gated = arm B\n"]
     removed = []
     for k in keys[:20]:
-        for arm in ("A", "B"):
-            u = next(x for x in U if x["key"] == k and x["var"] == "twohop" and x["pos"] == "last" and x["layer"] == 24
-                     and x["arm"] == arm)
-            plain, gated = gated_top10(u)
-            if arm == "A":
-                ex.append(f"\n## {u['prompt']!r} -> {u['cont']!r}; bridge **{u['bridge']}**; next-5 {u['next5']}\n")
-                ex.append(f"- plain: {[u['cand_txt'][i] for i in plain]}")
-            ex.append(f"- gated arm {arm}: {[u['cand_txt'][i] for i in gated]}")
-            gone = [u["cand_txt"][i] for i in plain if i not in gated]
-            ex.append(f"  - removed by the gate: {gone}")
-            removed.append((u["prompt"], arm, gone))
-    ex.append("\n## Words the gate removed (all 20 items; read by hand for ones that look right)\n")
-    for p, arm, gone in removed:
-        ex.append(f"- arm {arm}: {p!r}: {gone}")
+        ex.append(f"\n## bridge **{meta[k]['bridge']}**, answer {meta[k]['answer']} ({meta[k]['category']})\n")
+        ex.append("| | twohop | ctl_d |\n|---|---|---|")
+        cols = [unit_of(k, v, 24, "B") for v in ("twohop", "ctl_d")]
+        def cell(u, f_):
+            return f_(u) if u else "-"
+        ex.append("| prompt | " + " | ".join(cell(u, lambda u: repr(u["prompt"])) for u in cols) + " |")
+        ex.append("| continuation | " + " | ".join(cell(u, lambda u: repr(u["cont"])) for u in cols) + " |")
+        ex.append("| next-5 (apart) | " + " | ".join(cell(u, lambda u: ", ".join(u["next5"])) for u in cols) + " |")
+        ex.append("| plain top-10 | " + " | ".join(cell(u, lambda u: ", ".join(u["cand_txt"][i] for i in gated_top10(u)[0])) for u in cols) + " |")
+        ex.append("| gated top-10 | " + " | ".join(cell(u, lambda u: ", ".join(u["cand_txt"][i] for i in gated_top10(u)[1])) for u in cols) + " |")
+        ex.append("| E(bridge), plain rank | " + " | ".join(cell(u, lambda u: f"{u['E'][u['target_idx']]:+.3f}, "
+                  f"{'>50' if u['target_extra'] else u['target_rank']}") for u in cols) + " |")
+        u = cols[0]
+        if u:
+            pl, ga = gated_top10(u)
+            removed.append((u["prompt"], [u["cand_txt"][i] for i in pl if i not in ga]))
+    ex.append("\n## Words the gate (L24 arm B) removed from the twohop plain top-10 (read by hand for ones that look right)\n")
+    for p, gone in removed:
+        ex.append(f"- {p!r}: {gone}")
     open(f"{R}/runs/ug1/examples.md", "w").write("\n".join(ex) + "\n")
+    open(f"{R}/runs/ug1/results.md", "w").write("\n".join(md) + "\n")
     print("\n".join(md))
 
 
