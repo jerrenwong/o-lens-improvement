@@ -160,8 +160,66 @@ def curves():
             L.append(T.diff(named, pairs, False, ""))
     else:
         L.append("No control pair scored yet.")
+    L += ["", "## Trained maps: asked minus asked_nextword at each size (CE, constants on; paired bootstrap)", ""]
+    named, pairs = [], []
+    for n in NS:
+        a, c = mp("asked", n), mp("asked_nextword", n)
+        if exists(a) and exists(c):
+            named += [(f"map asked n{n}", a), (f"map asked_nextword n{n}", c)]
+            pairs.append((f"map asked n{n}", f"map asked_nextword n{n}"))
+    if pairs:
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            L.append(T.diff(named, pairs, False, ""))
+    else:
+        L.append("No map asked_nextword run scored yet.")
     (R / "runs/x1/curves.md").write_text("\n".join(L) + "\n")
     print("wrote curves.md")
+
+
+def table3():
+    """Plateau table: each estimator where its curve is flat or at its largest size."""
+    rows = []
+    for t in ("next_same", "next_end", "asked"):
+        rows += [(f"map {t} all (CE)", mp(t, "all")), (f"map {t} all (CE, no const)", mp(t, "all", const=False))]
+    for t in ("next_end", "next_all", "asked", "asked_nextword", "asked_reply"):
+        for e in ("single", "experts"):
+            rows.append((f"J++ {e} {t} n256", jpp(e, t, "256")))
+    rows += REFS
+    pairs = [("map asked all (CE)", "map next_same all (CE)"),
+             ("J++ single asked n256", "J++ single next_end n256"), ("J++ experts asked n256", "J++ experts next_end n256"),
+             ("J++ experts next_end n256", "J++ single next_end n256"), ("J++ experts asked n256", "J++ single asked n256"),
+             ("J++ experts asked n256", "map asked all (CE)")]
+    render("x1 Table 3: plateau (9B, held-out)",
+           "Trained maps at n = all (constants on and off); Jacobian lenses at n = 256 (their curves are flat from 64 to 256); "
+           "reference rows. Six pre-specified contrasts: asked minus next per estimator (trained map: next_same; Jacobians: "
+           "next_end), experts minus single per target, AJ++ experts minus the trained A-lens (all).",
+           rows, pairs, R / "runs/x1/table3_plateau.md")
+    # smallest n where the trained A-lens's interval vs AJ++ experts n256 includes 0
+    named, prs = [("AJ++ experts n256", jpp("experts", "asked", "256"))], []
+    for n in NS:
+        if exists(mp("asked", n)):
+            named.append((f"map asked n{n}", mp("asked", n)))
+            prs.append((f"map asked n{n}", "AJ++ experts n256"))
+    if exists(named[0][1]) and prs:
+        stems = dict(named)
+        runs = [f"{stems[x]}_f4_heldout" for x in dict.fromkeys(x for p in prs for x in p)]
+        point, boots = T.boot(runs, "filtered", 10)
+        import numpy as np
+        out, first = [], None
+        j = runs.index(f"{stems['AJ++ experts n256']}_f4_heldout")
+        for a, _ in prs:
+            i = runs.index(f"{stems[a]}_f4_heldout")
+            d = boots[:, i] - boots[:, j]
+            lo, hi = np.percentile(d, 2.5), np.percentile(d, 97.5)
+            out.append(f"{a}: {100*(point[i]-point[j]):+.1f} [{100*lo:+.1f}, {100*hi:+.1f}]")
+            if first is None and lo <= 0 <= hi or (first is None and lo > 0):
+                first = a
+        txt = Path(R / "runs/x1/table3_plateau.md").read_text()
+        txt += ("\n## Trained A-lens (map asked, CE) minus AJ++ experts n256, pooled full-filter top-10, by n\n\n"
+                + "\n".join("- " + x for x in out)
+                + f"\n\nSmallest n at which the interval includes 0 (or lies above): {first or 'none yet'}.\n")
+        Path(R / "runs/x1/table3_plateau.md").write_text(txt)
 
 
 if __name__ == "__main__":
@@ -169,3 +227,4 @@ if __name__ == "__main__":
         table1(n)
         table2(n)
     curves()
+    table3()
