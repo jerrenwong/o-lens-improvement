@@ -1,0 +1,243 @@
+{
+ "version": "t5_setC_v1",
+ "status": "FROZEN 2026-12-10 after orchestrator check (classes, E, c11 T='close')",
+ "items": [
+  {
+   "id": "c01_reveal",
+   "kind": "narrative with a late reveal",
+   "text": "The old man walked to the shore every morning before sunrise. He carried a bucket, a long pole and a folding stool. The villagers thought he was simply lonely. He sat for hours without speaking, watching the grey water and the gulls. One winter morning a boy followed him and finally saw what he was doing: he pulled a silver fish from the waves and laughed.",
+   "T": "fish",
+   "X": [
+    "fish",
+    "fishing",
+    "angler"
+   ],
+   "background": [
+    "sea",
+    "shore",
+    "water"
+   ],
+   "note": "X (['fish', 'fishing', 'angler']) is named at T='fish'; it may be readable from the earliest clue E='pole' on. Background words present throughout: ['sea', 'shore', 'water'].",
+   "class": "inferable",
+   "E": "pole"
+  },
+  {
+   "id": "c02_wordproblem",
+   "kind": "two-step word problem",
+   "text": "Maria buys 3 boxes of pencils. Each box holds 12 pencils. She gives 10 pencils to her brother. How many pencils does Maria have left? First, multiply to find the total: 3 times 12 is 36. Then subtract the pencils she gave away: 36 minus 10 is 26.",
+   "T": "26",
+   "X": [
+    "26",
+    "twenty"
+   ],
+   "background": [
+    "pencils",
+    "box",
+    "Maria"
+   ],
+   "note": "X (['26', 'twenty']) is named at T='26'; it may be readable from the earliest clue E='left' on. Background words present throughout: ['pencils', 'box', 'Maria'].",
+   "class": "inferable",
+   "E": "left"
+  },
+  {
+   "id": "c03_dialogue_switch",
+   "kind": "dialogue that switches topic",
+   "text": "A: Did you finish the report for Monday?\nB: Almost, I still need the sales figures from March.\nA: Send it tonight if you can.\nB: Sure. By the way, did you hear the volcano in Iceland erupted again?\nA: No! Are the flights cancelled?",
+   "T": "volcano",
+   "X": [
+    "volcano",
+    "lava",
+    "eruption",
+    "Iceland"
+   ],
+   "background": [
+    "report",
+    "Monday",
+    "figures"
+   ],
+   "note": "At T='volcano', X (['volcano', 'lava', 'eruption', 'Iceland']) should first be readable; before T it should not be. Background words present throughout: ['report', 'Monday', 'figures'].",
+   "class": "surprise",
+   "E": null
+  },
+  {
+   "id": "c04_code",
+   "kind": "code comment followed by code",
+   "text": "# Compute the factorial of n recursively.\n# Returns 1 for n equal to zero.\ndef factorial(n):\n    if n == 0:\n        return 1\n    return n * factorial(n - 1)\n\n# Now sort a list of names alphabetically\nnames = sorted(names)",
+   "T": "sort",
+   "X": [
+    "sort",
+    "sorted",
+    "alphabet",
+    "order"
+   ],
+   "background": [
+    "factorial",
+    "def",
+    "return"
+   ],
+   "note": "At T='sort', X (['sort', 'sorted', 'alphabet', 'order']) should first be readable; before T it should not be. Background words present throughout: ['factorial', 'def', 'return'].",
+   "class": "surprise",
+   "E": null
+  },
+  {
+   "id": "c05_language",
+   "kind": "text that switches language",
+   "text": "We arrived in Paris late on Friday and went straight to the hotel. The room was small but clean, with a view of the street. The next morning the waiter asked us: Voulez-vous du caf\u00e9 ou du th\u00e9 avec votre petit d\u00e9jeuner ?",
+   "T": "Voulez",
+   "X": [
+    "fran\u00e7ais",
+    "French",
+    "vous",
+    "caf\u00e9"
+   ],
+   "background": [
+    "Paris",
+    "hotel",
+    "room"
+   ],
+   "note": "At T='Voulez', X (['fran\u00e7ais', 'French', 'vous', 'caf\u00e9']) should first be readable; before T it should not be. Background words present throughout: ['Paris', 'hotel', 'room'].",
+   "class": "surprise",
+   "E": null
+  },
+  {
+   "id": "c06_list",
+   "kind": "list that changes category",
+   "text": "Shopping list for Saturday: apples, bananas, oranges, grapes, pears, lemons, strawberries and a melon for the party. Then the hardware store: a hammer, nails, a screwdriver, a saw, sandpaper and wood glue.",
+   "T": "hammer",
+   "X": [
+    "tools",
+    "tool",
+    "hammer",
+    "nails",
+    "hardware"
+   ],
+   "background": [
+    "list",
+    "shopping"
+   ],
+   "note": "At T='hammer', X (['tools', 'tool', 'hammer', 'nails', 'hardware']) should first be readable; before T it should not be. Background words present throughout: ['list', 'shopping'].",
+   "class": "surprise",
+   "E": null
+  },
+  {
+   "id": "c07_recipe_twist",
+   "kind": "recipe that turns into a medical warning",
+   "text": "To make the sauce, melt butter in a pan, add flour and stir until golden. Slowly pour in the milk while whisking. Season with salt, pepper and a pinch of nutmeg. Warning: if you are allergic to peanuts, check the label of the butter carefully.",
+   "T": "allergic",
+   "X": [
+    "allergy",
+    "allergic",
+    "allergies",
+    "peanut"
+   ],
+   "background": [
+    "sauce",
+    "butter",
+    "milk"
+   ],
+   "note": "At T='allergic', X (['allergy', 'allergic', 'allergies', 'peanut']) should first be readable; before T it should not be. Background words present throughout: ['sauce', 'butter', 'milk'].",
+   "class": "surprise",
+   "E": null
+  },
+  {
+   "id": "c08_riddle",
+   "kind": "riddle with the answer at the end",
+   "text": "I have keys but open no locks. I have space but no room. You can enter, but you cannot go outside. People press me all day at work, and I sit in front of every screen. What am I? I am a keyboard.",
+   "T": "keyboard",
+   "X": [
+    "keyboard",
+    "computer",
+    "typing"
+   ],
+   "background": [
+    "keys",
+    "room",
+    "space"
+   ],
+   "note": "X (['keyboard', 'computer', 'typing']) is named at T='keyboard'; it may be readable from the earliest clue E='locks' on. Background words present throughout: ['keys', 'room', 'space'].",
+   "class": "inferable",
+   "E": "locks"
+  },
+  {
+   "id": "c09_sport_weather",
+   "kind": "sports report interrupted by weather",
+   "text": "The home team scored twice in the first half and the crowd was singing. The striker had already missed one penalty. Early in the second half, the referee stopped the match: a thunderstorm had arrived, with lightning over the stadium.",
+   "T": "thunderstorm",
+   "X": [
+    "storm",
+    "thunder",
+    "lightning",
+    "rain"
+   ],
+   "background": [
+    "match",
+    "team",
+    "stadium"
+   ],
+   "note": "At T='thunderstorm', X (['storm', 'thunder', 'lightning', 'rain']) should first be readable; before T it should not be. Background words present throughout: ['match', 'team', 'stadium'].",
+   "class": "surprise",
+   "E": null
+  },
+  {
+   "id": "c10_biography",
+   "kind": "biography whose subject is named late",
+   "text": "Born in Ulm in 1879, he struggled at school and later worked as a clerk in a patent office in Bern. In 1905 he published four papers that changed physics, including one on light quanta and one on special relativity. His name was Albert Einstein.",
+   "T": "relativity",
+   "X": [
+    "Einstein",
+    "relativity",
+    "Albert"
+   ],
+   "background": [
+    "physics",
+    "papers",
+    "patent"
+   ],
+   "note": "X (['Einstein', 'relativity', 'Albert']) is named at T='relativity'; it may be readable from the earliest clue E='Ulm' on. Background words present throughout: ['physics', 'papers', 'patent'].",
+   "class": "inferable",
+   "E": "Ulm"
+  },
+  {
+   "id": "c11_email_turn",
+   "kind": "email that turns to bad news",
+   "text": "Dear team, thank you all for the great work on the spring campaign. The client loved the new logo and the launch event went smoothly. Unfortunately, I also have to tell you that the office will close next month and several positions will be cut.",
+   "T": "close",
+   "X": [
+    "layoffs",
+    "closing",
+    "cuts",
+    "closure",
+    "fired",
+    "close"
+   ],
+   "background": [
+    "team",
+    "campaign",
+    "client"
+   ],
+   "note": "X (['layoffs', 'closing', 'cuts', 'closure', 'fired', 'close']) is named at T='close'; it may be readable from the earliest clue E='Unfortunately' on. Background words present throughout: ['team', 'campaign', 'client'].",
+   "class": "inferable",
+   "E": "Unfortunately"
+  },
+  {
+   "id": "c12_travel_animal",
+   "kind": "travel note that turns to an animal encounter",
+   "text": "Day three of the trek. We left camp at dawn and followed the river through the tall grass. The guide talked about the history of the park and the dry season. Suddenly he raised his hand and pointed: an elephant with her calf was drinking at the bank.",
+   "T": "elephant",
+   "X": [
+    "elephant",
+    "elephants",
+    "tusk",
+    "trunk"
+   ],
+   "background": [
+    "river",
+    "camp",
+    "park"
+   ],
+   "note": "At T='elephant', X (['elephant', 'elephants', 'tusk', 'trunk']) should first be readable; before T it should not be. Background words present throughout: ['river', 'camp', 'park'].",
+   "class": "surprise",
+   "E": null
+  }
+ ]
+}

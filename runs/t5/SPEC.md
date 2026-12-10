@@ -40,3 +40,8 @@ alpha in {0, 0.5, 1}; alpha = 0 is the raw lens (check: ranks identical to the r
 3. On set C the marked content disappears along with the repeated words.
 
 No verdict thresholds. Nothing tuned on scored items. Half B of the two-hop pairs is never loaded.
+
+## Set C rules (added 2026-12-10 after the orchestrator's check, before any read-out of set C)
+See `probes/t5_setC_v1_README.md` "Frozen": classes surprise (7) / inferable (5, with earliest clue E); c11 T = "close".
+Measures per transcript x arm x (raw, centred alpha 1 and 0.5): first X position relative to T (and E); X at T; false early hits
+(surprise, positions < T); early inference hits (inferable, positions in [E, T)); repetition share; background-word share. Counts per class.
