@@ -21,6 +21,8 @@ Held-out items: 156 dev + 153 test = 309 pooled. Pooled numbers equal each run's
 | control J++ experts asked_reply n64 | 53.7 / 33.2 | 51.8 / 31.5 | **52.7** / 32.4 | 22.7 / 11.2 | `x1_9b_jpp_experts__asked_reply__n64_f4_heldout` |
 | map next_same ridge n64 | 4.1 / 1.0 | 4.5 / 1.2 | **4.3** / 1.1 | 1.0 / 0.2 | `x1_9b_map__next_same__n64__ridge_f4_heldout` |
 | map next_same CE no constants n64 | 12.5 / 3.4 | 15.5 / 6.7 | **14.0** / 5.0 | 3.2 / 0.9 | `x1_9b_map__next_same__n64__ce__noconst_f4_heldout` |
+| map asked ridge n64 | 1.8 / 0.0 | 1.0 / 0.0 | **1.4** / 0.0 | 0.6 / 0.0 | `x1_9b_map__asked__n64__ridge_f4_heldout` |
+| map asked CE no constants n64 | 0.7 / 0.0 | 2.8 / 0.3 | **1.8** / 0.2 | 0.3 / 0.0 | `x1_9b_map__asked__n64__ce__noconst_f4_heldout` |
 | logit lens | 33.4 / 9.6 | 33.6 / 10.0 | **33.5** / 9.8 | 9.2 / 1.8 | `x1_9b_ref_logit_f4_heldout` |
 | J-lens (ours) | 45.6 / 20.8 | 40.8 / 21.7 | **43.3** / 21.2 | 14.3 / 4.6 | `x1_9b_ref_jlens_f4_heldout` |
 | J++ released | 61.0 / 38.7 | 59.1 / 37.4 | **60.1** / 38.1 | 28.7 / 12.8 | `x1_9b_ref_jpp_f4_heldout` |
@@ -47,6 +49,8 @@ Held-out items: 156 dev + 153 test = 309 pooled. Pooled numbers equal each run's
 | control J++ experts asked_reply n64 | 52.3 / 31.6 | 51.3 / 31.5 | **51.8** / 31.5 | 21.7 / 10.6 | `x1_9b_jpp_experts__asked_reply__n64_f1_heldout` |
 | map next_same ridge n64 | not scored yet | | | | `x1_9b_map__next_same__n64__ridge_f1_heldout` |
 | map next_same CE no constants n64 | not scored yet | | | | `x1_9b_map__next_same__n64__ce__noconst_f1_heldout` |
+| map asked ridge n64 | not scored yet | | | | `x1_9b_map__asked__n64__ridge_f1_heldout` |
+| map asked CE no constants n64 | not scored yet | | | | `x1_9b_map__asked__n64__ce__noconst_f1_heldout` |
 | logit lens | 32.0 / 9.6 | 32.9 / 7.9 | **32.4** / 8.8 | 8.8 / 1.5 | `x1_9b_ref_logit_f1_heldout` |
 | J-lens (ours) | 41.5 / 20.8 | 35.5 / 20.0 | **38.6** / 20.4 | 12.0 / 4.4 | `x1_9b_ref_jlens_f1_heldout` |
 | J++ released | 59.5 / 38.5 | 58.1 / 35.4 | **58.8** / 36.9 | 26.9 / 12.2 | `x1_9b_ref_jpp_f1_heldout` |
@@ -73,6 +77,8 @@ Held-out items: 156 dev + 153 test = 309 pooled. Pooled numbers equal each run's
 | control J++ experts asked_reply n64 | 52.3 / 31.6 | 51.3 / 31.5 | **51.8** / 31.5 | 21.7 / 10.6 | `x1_9b_jpp_experts__asked_reply__n64_f4_heldout` |
 | map next_same ridge n64 | 2.5 / 0.7 | 4.0 / 0.5 | **3.2** / 0.6 | 0.8 / 0.1 | `x1_9b_map__next_same__n64__ridge_f4_heldout` |
 | map next_same CE no constants n64 | 11.5 / 3.1 | 13.0 / 5.5 | **12.2** / 4.2 | 2.7 / 0.7 | `x1_9b_map__next_same__n64__ce__noconst_f4_heldout` |
+| map asked ridge n64 | 0.5 / 0.0 | 0.7 / 0.0 | **0.6** / 0.0 | 0.2 / 0.0 | `x1_9b_map__asked__n64__ridge_f4_heldout` |
+| map asked CE no constants n64 | 0.7 / 0.0 | 2.8 / 0.3 | **1.8** / 0.2 | 0.3 / 0.0 | `x1_9b_map__asked__n64__ce__noconst_f4_heldout` |
 | logit lens | 30.8 / 9.6 | 31.2 / 7.8 | **31.0** / 8.7 | 8.2 / 1.5 | `x1_9b_ref_logit_f4_heldout` |
 | J-lens (ours) | 36.2 / 16.7 | 31.0 / 13.6 | **33.7** / 15.2 | 8.8 / 3.0 | `x1_9b_ref_jlens_f4_heldout` |
 | J++ released | 57.2 / 33.3 | 54.5 / 32.2 | **55.9** / 32.8 | 24.0 / 9.8 | `x1_9b_ref_jpp_f4_heldout` |
@@ -99,6 +105,8 @@ Held-out items: 156 dev + 153 test = 309 pooled. Pooled numbers equal each run's
 | control J++ experts asked_reply n64 | 15.9 | 19.2 | 18.9 | 15.8 | 31.2 | 33.2 | 24.6 |
 | map next_same ridge n64 | 0.6 | 0.4 | 0.4 | 0.4 | 0.4 | 0.7 | 3.9 |
 | map next_same CE no constants n64 | 0.8 | 2.2 | 1.3 | 2.1 | 0.8 | 4.8 | 10.6 |
+| map asked ridge n64 | 0.6 | 0.7 | 0.3 | 0.7 | 0.6 | 0.6 | 0.6 |
+| map asked CE no constants n64 | 0.5 | 0.7 | 0.3 | 0.1 | 0.4 | 0.2 | 0.1 |
 | logit lens | 7.3 | 5.0 | 2.9 | 1.3 | 7.3 | 21.5 | 19.0 |
 | J-lens (ours) | 2.6 | 5.0 | 7.3 | 6.6 | 20.7 | 30.6 | 27.5 |
 | J++ released | 17.0 | 22.4 | 27.5 | 22.0 | 36.7 | 41.4 | 34.0 |
@@ -125,6 +133,8 @@ Held-out items: 156 dev + 153 test = 309 pooled. Pooled numbers equal each run's
 | control J++ experts asked_reply n64 | 14.6 | 74.1 | 65.4 | 10.9 | 98.7 |
 | map next_same ridge n64 | 0.0 | 5.6 | 11.9 | 0.0 | 3.9 |
 | map next_same CE no constants n64 | 0.0 | 24.1 | 29.9 | 1.6 | 14.3 |
+| map asked ridge n64 | 0.0 | 0.0 | 1.3 | 3.1 | 2.6 |
+| map asked CE no constants n64 | 0.0 | 0.0 | 2.3 | 0.0 | 6.5 |
 | logit lens | 1.2 | 79.6 | 39.7 | 1.6 | 45.5 |
 | J-lens (ours) | 6.1 | 88.9 | 56.6 | 6.2 | 58.4 |
 | J++ released | 30.5 | 90.7 | 71.8 | 12.5 | 94.8 |
