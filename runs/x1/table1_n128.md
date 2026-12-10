@@ -21,6 +21,8 @@ Held-out items: 156 dev + 153 test = 309 pooled. Pooled numbers equal each run's
 | control J++ experts asked_reply n128 | 50.6 / 28.7 | 48.2 / 30.9 | **49.4** / 29.7 | 23.0 / 11.5 | `x1_9b_jpp_experts__asked_reply__n128_f4_heldout` |
 | map next_same ridge n128 | 8.5 / 2.1 | 9.5 / 2.1 | **9.0** / 2.1 | 1.6 / 0.3 | `x1_9b_map__next_same__n128__ridge_f4_heldout` |
 | map next_same CE no constants n128 | 14.1 / 3.9 | 17.9 / 6.4 | **15.9** / 5.1 | 3.5 / 1.1 | `x1_9b_map__next_same__n128__ce__noconst_f4_heldout` |
+| map next_end ridge n128 | 0.0 / 0.0 | 0.0 / 0.0 | **0.0** / 0.0 | 0.0 / 0.0 | `x1_9b_map__next_end__n128__ridge_f4_heldout` |
+| map next_end CE no constants n128 | 4.8 / 0.0 | 2.3 / 0.0 | **3.6** / 0.0 | 0.7 / 0.0 | `x1_9b_map__next_end__n128__ce__noconst_f4_heldout` |
 | map asked ridge n128 | 3.6 / 0.0 | 5.7 / 0.2 | **4.6** / 0.1 | 1.5 / 0.0 | `x1_9b_map__asked__n128__ridge_f4_heldout` |
 | map asked CE no constants n128 | 5.9 / 0.5 | 3.9 / 0.0 | **5.0** / 0.3 | 1.3 / 0.0 | `x1_9b_map__asked__n128__ce__noconst_f4_heldout` |
 | logit lens | 33.4 / 9.6 | 33.6 / 10.0 | **33.5** / 9.8 | 9.2 / 1.8 | `x1_9b_ref_logit_f4_heldout` |
@@ -49,6 +51,8 @@ Held-out items: 156 dev + 153 test = 309 pooled. Pooled numbers equal each run's
 | control J++ experts asked_reply n128 | not scored yet | | | | `x1_9b_jpp_experts__asked_reply__n128_f1_heldout` |
 | map next_same ridge n128 | not scored yet | | | | `x1_9b_map__next_same__n128__ridge_f1_heldout` |
 | map next_same CE no constants n128 | not scored yet | | | | `x1_9b_map__next_same__n128__ce__noconst_f1_heldout` |
+| map next_end ridge n128 | not scored yet | | | | `x1_9b_map__next_end__n128__ridge_f1_heldout` |
+| map next_end CE no constants n128 | not scored yet | | | | `x1_9b_map__next_end__n128__ce__noconst_f1_heldout` |
 | map asked ridge n128 | not scored yet | | | | `x1_9b_map__asked__n128__ridge_f1_heldout` |
 | map asked CE no constants n128 | not scored yet | | | | `x1_9b_map__asked__n128__ce__noconst_f1_heldout` |
 | logit lens | 32.0 / 9.6 | 32.9 / 7.9 | **32.4** / 8.8 | 8.8 / 1.5 | `x1_9b_ref_logit_f1_heldout` |
@@ -77,6 +81,8 @@ Held-out items: 156 dev + 153 test = 309 pooled. Pooled numbers equal each run's
 | control J++ experts asked_reply n128 | 49.4 / 27.5 | 47.7 / 30.5 | **48.6** / 29.0 | 22.1 / 10.3 | `x1_9b_jpp_experts__asked_reply__n128_f4_heldout` |
 | map next_same ridge n128 | 6.7 / 2.1 | 8.5 / 2.1 | **7.6** / 2.1 | 1.4 / 0.3 | `x1_9b_map__next_same__n128__ridge_f4_heldout` |
 | map next_same CE no constants n128 | 12.7 / 3.7 | 16.2 / 6.2 | **14.4** / 4.9 | 3.0 / 1.0 | `x1_9b_map__next_same__n128__ce__noconst_f4_heldout` |
+| map next_end ridge n128 | 0.0 / 0.0 | 0.0 / 0.0 | **0.0** / 0.0 | 0.0 / 0.0 | `x1_9b_map__next_end__n128__ridge_f4_heldout` |
+| map next_end CE no constants n128 | 4.6 / 0.0 | 1.5 / 0.0 | **3.1** / 0.0 | 0.6 / 0.0 | `x1_9b_map__next_end__n128__ce__noconst_f4_heldout` |
 | map asked ridge n128 | 2.4 / 0.0 | 3.3 / 0.0 | **2.8** / 0.0 | 0.8 / 0.0 | `x1_9b_map__asked__n128__ridge_f4_heldout` |
 | map asked CE no constants n128 | 5.7 / 0.5 | 3.9 / 0.0 | **4.9** / 0.3 | 1.2 / 0.0 | `x1_9b_map__asked__n128__ce__noconst_f4_heldout` |
 | logit lens | 30.8 / 9.6 | 31.2 / 7.8 | **31.0** / 8.7 | 8.2 / 1.5 | `x1_9b_ref_logit_f4_heldout` |
@@ -105,6 +111,8 @@ Held-out items: 156 dev + 153 test = 309 pooled. Pooled numbers equal each run's
 | control J++ experts asked_reply n128 | 15.8 | 19.1 | 21.1 | 19.5 | 32.9 | 29.5 | 23.2 |
 | map next_same ridge n128 | 0.6 | 0.6 | 0.4 | 0.4 | 0.4 | 0.7 | 8.4 |
 | map next_same CE no constants n128 | 1.5 | 1.7 | 0.9 | 1.4 | 1.5 | 6.7 | 11.1 |
+| map next_end ridge n128 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| map next_end CE no constants n128 | 0.5 | 0.3 | 0.0 | 0.1 | 0.8 | 1.8 | 1.2 |
 | map asked ridge n128 | 1.5 | 2.1 | 0.7 | 0.7 | 1.7 | 1.7 | 2.4 |
 | map asked CE no constants n128 | 0.6 | 0.5 | 0.1 | 0.1 | 2.5 | 3.4 | 1.8 |
 | logit lens | 7.3 | 5.0 | 2.9 | 1.3 | 7.3 | 21.5 | 19.0 |
@@ -133,6 +141,8 @@ Held-out items: 156 dev + 153 test = 309 pooled. Pooled numbers equal each run's
 | control J++ experts asked_reply n128 | 20.7 | 59.3 | 62.0 | 6.2 | 98.7 |
 | map next_same ridge n128 | 0.0 | 20.4 | 20.6 | 0.0 | 3.9 |
 | map next_same CE no constants n128 | 0.0 | 24.1 | 34.6 | 1.6 | 19.5 |
+| map next_end ridge n128 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| map next_end CE no constants n128 | 1.2 | 9.3 | 0.8 | 1.6 | 5.2 |
 | map asked ridge n128 | 0.0 | 0.0 | 6.8 | 4.7 | 11.7 |
 | map asked CE no constants n128 | 0.0 | 7.4 | 8.1 | 1.6 | 7.8 |
 | logit lens | 1.2 | 79.6 | 39.7 | 1.6 | 45.5 |

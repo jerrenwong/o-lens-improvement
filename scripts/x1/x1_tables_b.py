@@ -195,6 +195,28 @@ def table3():
            "reference rows. Six pre-specified contrasts: asked minus next per estimator (trained map: next_same; Jacobians: "
            "next_end), experts minus single per target, AJ++ experts minus the trained A-lens (all).",
            rows, pairs, R / "runs/x1/table3_plateau.md")
+    # extra contrasts (not pre-specified), appended below
+    ex_rows = [("map asked all (CE)", mp("asked", "all")), ("J++ experts next_all n256", jpp("experts", "next_all", "256")),
+               ("J++ released", "x1_9b_ref_jpp"), ("A-lens 98k (w9)", "x1_9b_ref_alens98k"),
+               ("map asked_nextword all (CE)", mp("asked_nextword", "all")), ("map asked n16384 (CE)", mp("asked", "16384")),
+               ("map asked_nextword n16384 (CE)", mp("asked_nextword", "16384"))]
+    ex_pairs = [("map asked all (CE)", "J++ experts next_all n256"), ("map asked all (CE)", "J++ released"),
+                ("map asked all (CE)", "A-lens 98k (w9)"), ("J++ experts next_all n256", "J++ released"),
+                ("map asked all (CE)", "map asked_nextword all (CE)"), ("map asked n16384 (CE)", "map asked_nextword n16384 (CE)")]
+    have = [r for r in ex_rows if exists(r[1])]
+    hn = dict(have)
+    ok = [p for p in ex_pairs if p[0] in hn and p[1] in hn]
+    extra = "\n## Extra contrasts (not pre-specified)\n\n"
+    if ok:
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            extra += T.diff(have, ok, False, "")
+    missing = [f"{a} - {c}" for a, c in ex_pairs if (a, c) not in ok]
+    if missing:
+        extra += "\nNot scored yet: " + "; ".join(missing) + "\n"
+    extra += "\n(Mean over layers is not bootstrapped: r2_boot's statistic is the best-over-layers score.)\n"
+    p3 = R / "runs/x1/table3_plateau.md"
+    p3.write_text(p3.read_text() + extra)
     # smallest n where the trained A-lens's interval vs AJ++ experts n256 includes 0
     named, prs = [("AJ++ experts n256", jpp("experts", "asked", "256"))], []
     for n in NS:

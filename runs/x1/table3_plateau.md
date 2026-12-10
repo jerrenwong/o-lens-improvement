@@ -2,8 +2,6 @@
 
 Trained maps at n = all (constants on and off); Jacobian lenses at n = 256 (their curves are flat from 64 to 256); reference rows. Six pre-specified contrasts: asked minus next per estimator (trained map: next_same; Jacobians: next_end), experts minus single per target, AJ++ experts minus the trained A-lens (all).
 
-Not scored yet: map asked all (CE, no const) (`x1_9b_map__asked__nall__ce__noconst`)
-
 Held-out items: 156 dev + 153 test = 309 pooled. Pooled numbers equal each run's summary.json (checked). Cells: top-10 / top-1, in %.
 
 ### Full filter (f4)
@@ -15,6 +13,7 @@ Held-out items: 156 dev + 153 test = 309 pooled. Pooled numbers equal each run's
 | map next_end all (CE) | 21.3 / 1.7 | 14.0 / 2.4 | **17.8** / 2.1 | 4.1 / 0.3 | `x1_9b_map__next_end__nall__ce_f4_heldout` |
 | map next_end all (CE, no const) | 31.7 / 13.0 | 28.9 / 7.6 | **30.4** / 10.4 | 8.9 / 2.2 | `x1_9b_map__next_end__nall__ce__noconst_f4_heldout` |
 | map asked all (CE) | 62.1 / 33.3 | 60.1 / 32.6 | **61.2** / 33.0 | 35.7 / 11.2 | `x1_9b_map__asked__nall__ce_f4_heldout` |
+| map asked all (CE, no const) | 45.7 / 22.4 | 50.8 / 21.6 | **48.2** / 22.0 | 23.7 / 6.1 | `x1_9b_map__asked__nall__ce__noconst_f4_heldout` |
 | J++ single next_end n256 | 47.0 / 20.6 | 41.4 / 17.8 | **44.3** / 19.2 | 16.0 / 4.9 | `x1_9b_jpp_single__next_end__n256_f4_heldout` |
 | J++ experts next_end n256 | 60.4 / 34.5 | 52.1 / 31.0 | **56.4** / 32.8 | 23.7 / 10.7 | `x1_9b_jpp_experts__next_end__n256_f4_heldout` |
 | J++ single next_all n256 | 45.7 / 19.9 | 41.3 / 18.1 | **43.6** / 19.0 | 15.1 / 4.6 | `x1_9b_jpp_single__next_all__n256_f4_heldout` |
@@ -43,6 +42,7 @@ Held-out items: 156 dev + 153 test = 309 pooled. Pooled numbers equal each run's
 | map next_end all (CE) | not scored yet | | | | `x1_9b_map__next_end__nall__ce_f1_heldout` |
 | map next_end all (CE, no const) | not scored yet | | | | `x1_9b_map__next_end__nall__ce__noconst_f1_heldout` |
 | map asked all (CE) | not scored yet | | | | `x1_9b_map__asked__nall__ce_f1_heldout` |
+| map asked all (CE, no const) | not scored yet | | | | `x1_9b_map__asked__nall__ce__noconst_f1_heldout` |
 | J++ single next_end n256 | not scored yet | | | | `x1_9b_jpp_single__next_end__n256_f1_heldout` |
 | J++ experts next_end n256 | 55.7 / 33.4 | 51.5 / 31.0 | **53.7** / 32.3 | 21.6 / 10.2 | `x1_9b_jpp_experts__next_end__n256_f1_heldout` |
 | J++ single next_all n256 | not scored yet | | | | `x1_9b_jpp_single__next_all__n256_f1_heldout` |
@@ -71,6 +71,7 @@ Held-out items: 156 dev + 153 test = 309 pooled. Pooled numbers equal each run's
 | map next_end all (CE) | 21.1 / 1.7 | 13.3 / 2.4 | **17.3** / 2.1 | 4.0 / 0.3 | `x1_9b_map__next_end__nall__ce_f4_heldout` |
 | map next_end all (CE, no const) | 31.4 / 11.5 | 26.0 / 6.6 | **28.8** / 9.1 | 8.0 / 2.0 | `x1_9b_map__next_end__nall__ce__noconst_f4_heldout` |
 | map asked all (CE) | 62.0 / 33.3 | 59.6 / 32.6 | **60.8** / 33.0 | 35.3 / 11.0 | `x1_9b_map__asked__nall__ce_f4_heldout` |
+| map asked all (CE, no const) | 45.7 / 21.7 | 48.5 / 21.6 | **47.1** / 21.7 | 22.6 / 5.9 | `x1_9b_map__asked__nall__ce__noconst_f4_heldout` |
 | J++ single next_end n256 | 35.2 / 15.0 | 33.9 / 11.7 | **34.6** / 13.4 | 9.7 / 3.0 | `x1_9b_jpp_single__next_end__n256_f4_heldout` |
 | J++ experts next_end n256 | 54.6 / 31.4 | 49.2 / 27.3 | **52.0** / 29.4 | 19.8 / 8.3 | `x1_9b_jpp_experts__next_end__n256_f4_heldout` |
 | J++ single next_all n256 | 30.6 / 14.3 | 28.8 / 11.0 | **29.7** / 12.7 | 7.7 / 2.4 | `x1_9b_jpp_single__next_all__n256_f4_heldout` |
@@ -99,6 +100,7 @@ Held-out items: 156 dev + 153 test = 309 pooled. Pooled numbers equal each run's
 | map next_end all (CE) | 0.3 | 1.6 | 1.8 | 0.5 | 2.6 | 11.6 | 10.2 |
 | map next_end all (CE, no const) | 3.9 | 4.9 | 2.3 | 1.4 | 7.3 | 20.0 | 22.6 |
 | map asked all (CE) | 20.9 | 27.0 | 26.1 | 27.9 | 45.7 | 50.7 | 51.6 |
+| map asked all (CE, no const) | 11.8 | 17.1 | 17.9 | 20.8 | 32.1 | 34.7 | 31.8 |
 | J++ single next_end n256 | 5.2 | 7.8 | 7.4 | 7.4 | 27.1 | 32.0 | 24.9 |
 | J++ experts next_end n256 | 15.4 | 20.6 | 21.6 | 18.0 | 32.9 | 34.0 | 23.0 |
 | J++ single next_all n256 | 5.8 | 5.5 | 5.3 | 7.0 | 24.9 | 30.5 | 26.9 |
@@ -127,6 +129,7 @@ Held-out items: 156 dev + 153 test = 309 pooled. Pooled numbers equal each run's
 | map next_end all (CE) | 0.0 | 57.4 | 11.9 | 0.0 | 19.5 |
 | map next_end all (CE, no const) | 0.0 | 83.3 | 12.1 | 3.1 | 53.2 |
 | map asked all (CE) | 35.4 | 94.4 | 76.7 | 26.6 | 72.7 |
+| map asked all (CE, no const) | 24.4 | 79.6 | 59.7 | 18.8 | 58.4 |
 | J++ single next_end n256 | 2.4 | 88.9 | 58.1 | 4.7 | 67.5 |
 | J++ experts next_end n256 | 26.8 | 85.2 | 67.2 | 7.8 | 94.8 |
 | J++ single next_all n256 | 2.4 | 88.9 | 60.6 | 6.2 | 59.7 |
@@ -171,6 +174,31 @@ Held-out items: 156 dev + 153 test = 309 pooled. Pooled numbers equal each run's
 | J++ experts asked n256 - J++ single asked n256 | none top-10 | +4.0 [-0.6, +8.4] | +6.0 [-0.1, +12.3] |
 | J++ experts asked n256 - map asked all (CE) | none top-10 | -10.2 [-15.2, -5.8] | -10.9 [-17.8, -4.3] |
 
+
+## Extra contrasts (not pre-specified)
+
+| contrast | metric | pooled diff [95%] | test half diff [95%] |
+|---|---|---|---|
+| map asked all (CE) - J++ experts next_all n256 | full top-10 | +1.1 [-3.0, +5.5] | +2.9 [-3.4, +9.5] |
+| map asked all (CE) - J++ released | full top-10 | +1.1 [-2.8, +5.0] | +1.1 [-5.1, +7.6] |
+| map asked all (CE) - A-lens 98k (w9) | full top-10 | -2.3 [-5.2, +0.5] | -1.5 [-5.8, +2.9] |
+| J++ experts next_all n256 - J++ released | full top-10 | -0.0 [-3.0, +2.8] | -1.9 [-6.3, +1.7] |
+| map asked all (CE) - map asked_nextword all (CE) | full top-10 | +15.6 [+12.2, +19.1] | +14.6 [+9.9, +19.8] |
+| map asked n16384 (CE) - map asked_nextword n16384 (CE) | full top-10 | +13.4 [+9.1, +17.9] | +15.4 [+8.6, +22.5] |
+| map asked all (CE) - J++ experts next_all n256 | full top-1 | -0.3 [-5.4, +4.8] | +0.7 [-5.9, +7.8] |
+| map asked all (CE) - J++ released | full top-1 | -5.1 [-9.6, -0.6] | -4.9 [-10.7, +0.7] |
+| map asked all (CE) - A-lens 98k (w9) | full top-1 | -5.8 [-10.7, -1.1] | -5.6 [-11.9, +0.6] |
+| J++ experts next_all n256 - J++ released | full top-1 | -4.7 [-8.5, -1.2] | -5.6 [-11.1, -0.6] |
+| map asked all (CE) - map asked_nextword all (CE) | full top-1 | +11.7 [+6.9, +16.5] | +11.9 [+4.8, +18.9] |
+| map asked n16384 (CE) - map asked_nextword n16384 (CE) | full top-1 | +10.9 [+5.9, +15.8] | +7.9 [+1.0, +15.0] |
+| map asked all (CE) - J++ experts next_all n256 | none top-10 | +3.9 [-0.3, +8.5] | +6.0 [-0.6, +13.2] |
+| map asked all (CE) - J++ released | none top-10 | +4.9 [+1.0, +9.1] | +5.2 [-1.3, +11.8] |
+| map asked all (CE) - A-lens 98k (w9) | none top-10 | -2.6 [-5.4, +0.2] | -1.9 [-6.1, +2.4] |
+| J++ experts next_all n256 - J++ released | none top-10 | +1.0 [-2.3, +4.1] | -0.8 [-6.1, +3.9] |
+| map asked all (CE) - map asked_nextword all (CE) | none top-10 | +15.6 [+12.2, +19.1] | +14.7 [+10.0, +20.0] |
+| map asked n16384 (CE) - map asked_nextword n16384 (CE) | none top-10 | +13.8 [+9.5, +18.2] | +15.9 [+9.2, +22.9] |
+
+(Mean over layers is not bootstrapped: r2_boot's statistic is the best-over-layers score.)
 
 ## Trained A-lens (map asked, CE) minus AJ++ experts n256, pooled full-filter top-10, by n
 

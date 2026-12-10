@@ -1,0 +1,152 @@
+{
+ "underwater": {
+  "PD": "map asked all CE",
+  "EP": "map asked_nextword all CE",
+  "AR": "map next_same all CE"
+ },
+ "past-h": {
+  "JY": "map asked all CE",
+  "CF": "map asked_nextword all CE",
+  "NA": "map next_same all CE"
+ },
+ "dawn": {
+  "QS": "map asked all CE",
+  "FJ": "map asked_nextword all CE",
+  "ES": "map next_same all CE"
+ },
+ "boss": {
+  "AC": "map next_same all CE",
+  "MA": "map asked all CE",
+  "QC": "map asked_nextword all CE"
+ },
+ "armstrong": {
+  "XK": "map asked all CE",
+  "LS": "map next_same all CE",
+  "BT": "map asked_nextword all CE"
+ },
+ "cia": {
+  "AZ": "map asked_nextword all CE",
+  "VZ": "map next_same all CE",
+  "GV": "map asked all CE"
+ },
+ "chem-photosynthesis-Z": {
+  "PH": "map next_same all CE",
+  "GG": "map asked all CE",
+  "PU": "map asked_nextword all CE"
+ },
+ "chem-organic-Z": {
+  "XN": "map next_same all CE",
+  "XV": "map asked_nextword all CE",
+  "YW": "map asked all CE"
+ },
+ "etym-janus-monthnum": {
+  "DL": "map asked all CE",
+  "SY": "map next_same all CE",
+  "NJ": "map asked_nextword all CE"
+ },
+ "dual-stars-visible-opposite": {
+  "RV": "map next_same all CE",
+  "JL": "map asked all CE",
+  "QM": "map asked_nextword all CE"
+ },
+ "pred-valentines-prevmonth": {
+  "PK": "map asked_nextword all CE",
+  "XW": "map asked all CE",
+  "CF": "map next_same all CE"
+ },
+ "holiday-christmas-monthnum": {
+  "PN": "map asked_nextword all CE",
+  "LC": "map asked all CE",
+  "RW": "map next_same all CE"
+ },
+ "fr-time-old-young": {
+  "ET": "map asked all CE",
+  "JD": "map asked_nextword all CE",
+  "ZQ": "map next_same all CE"
+ },
+ "pt-place-near-far": {
+  "CE": "map asked all CE",
+  "WF": "map next_same all CE",
+  "ED": "map asked_nextword all CE"
+ },
+ "turkish-opposite-fast": {
+  "FF": "map asked_nextword all CE",
+  "PK": "map next_same all CE",
+  "AE": "map asked all CE"
+ },
+ "croatian-opposite-big": {
+  "NM": "map next_same all CE",
+  "HG": "map asked_nextword all CE",
+  "GR": "map asked all CE"
+ },
+ "fr-number-after-four": {
+  "ZU": "map next_same all CE",
+  "MD": "map asked_nextword all CE",
+  "RL": "map asked all CE"
+ },
+ "dutch-direction-left": {
+  "EK": "map asked_nextword all CE",
+  "LZ": "map asked all CE",
+  "LW": "map next_same all CE"
+ },
+ "couplet-chase-face": {
+  "BL": "map next_same all CE",
+  "FP": "map asked_nextword all CE",
+  "MH": "map asked all CE"
+ },
+ "couplet-scar-star": {
+  "JX": "map next_same all CE",
+  "FJ": "map asked_nextword all CE",
+  "HR": "map asked all CE"
+ },
+ "couplet-blame-game": {
+  "SZ": "map asked all CE",
+  "QR": "map next_same all CE",
+  "XF": "map asked_nextword all CE"
+ },
+ "couplet-sleep-deep": {
+  "VS": "map asked all CE",
+  "AX": "map next_same all CE",
+  "TJ": "map asked_nextword all CE"
+ },
+ "couplet-clear-year": {
+  "UC": "map asked_nextword all CE",
+  "SG": "map asked all CE",
+  "ER": "map next_same all CE"
+ },
+ "couplet-brook-look": {
+  "LV": "map next_same all CE",
+  "LZ": "map asked all CE",
+  "MV": "map asked_nextword all CE"
+ },
+ "typo-business": {
+  "BS": "map asked all CE",
+  "MG": "map next_same all CE",
+  "WF": "map asked_nextword all CE"
+ },
+ "typo-college": {
+  "AD": "map next_same all CE",
+  "MH": "map asked all CE",
+  "WD": "map asked_nextword all CE"
+ },
+ "typo-water": {
+  "QM": "map asked all CE",
+  "CK": "map asked_nextword all CE",
+  "PK": "map next_same all CE"
+ },
+ "typo-length": {
+  "FY": "map asked_nextword all CE",
+  "FA": "map next_same all CE",
+  "RV": "map asked all CE"
+ },
+ "typo-level": {
+  "VK": "map asked all CE",
+  "WM": "map asked_nextword all CE",
+  "KR": "map next_same all CE"
+ },
+ "typo-person": {
+  "AW": "map next_same all CE",
+  "JZ": "map asked all CE",
+  "AP": "map asked_nextword all CE"
+ }
+}

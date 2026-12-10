@@ -5,11 +5,16 @@
 | map next_same ce | 5.4 / 1.3 | 9.0 / 2.1 | 12.5 / 2.6 | 15.8 / 5.0 | 17.3 / 5.8 | 19.8 / 6.0 | 21.8 / 7.9 | 20.2 / 5.8 |
 | map next_same ce no const | 14.0 / 5.0 | 15.9 / 5.1 | 22.0 / 7.0 | 24.4 / 8.1 | 29.5 / 8.9 | 29.2 / 8.8 | 30.3 / 9.3 | 31.5 / 10.6 |
 | map next_same ridge | 4.3 / 1.1 | 9.0 / 2.1 | 11.6 / 2.6 | 12.8 / 4.2 | 15.2 / 4.8 | 16.4 / 5.0 | 16.3 / 4.1 | 14.6 / 5.8 |
+| map next_same ridge no const | 14.2 / 4.8 | 16.2 / 5.2 | 22.9 / 7.0 | 26.0 / 8.3 | 29.0 / 10.0 | 29.0 / 10.9 | 31.0 / 10.2 | 32.6 / 11.6 |
 | map next_end ce | 0.3 / 0.0 | 0.0 / 0.0 | 0.1 / 0.0 | 0.0 / 0.0 | 0.6 / 0.0 | 6.3 / 0.7 | 13.8 / 2.7 | 17.8 / 2.1 |
-| map next_end ce no const |  |  |  |  |  | 12.4 / 3.0 |  | 30.4 / 10.4 |
+| map next_end ce no const | 1.1 / 0.1 | 3.6 / 0.0 | 4.5 / 0.0 | 6.2 / 1.3 | 7.3 / 0.5 | 12.4 / 3.0 | 25.5 / 6.6 | 30.4 / 10.4 |
+| map next_end ridge | 0.3 / 0.0 | 0.0 / 0.0 | 0.1 / 0.0 | 0.0 / 0.0 | 0.6 / 0.0 | 2.1 / 0.0 | 5.9 / 1.2 | 5.9 / 0.3 |
+| map next_end ridge no const | 1.3 / 0.0 | 3.8 / 0.0 | 4.8 / 0.3 | 6.2 / 1.0 | 7.5 / 0.5 | 12.1 / 2.8 | 23.8 / 6.3 | 28.1 / 8.2 |
 | map asked ce | 4.4 / 0.3 | 5.4 / 0.1 | 9.1 / 1.5 | 16.0 / 3.8 | 32.5 / 6.9 | 46.9 / 18.3 | 54.4 / 30.7 | 61.2 / 33.0 |
-| map asked ce no const | 1.8 / 0.2 | 5.0 / 0.3 |  |  |  |  |  |  |
-| map asked ridge | 1.4 / 0.0 | 4.6 / 0.1 |  |  |  |  |  |  |
+| map asked ce no const | 1.8 / 0.2 | 5.0 / 0.3 | 5.3 / 1.4 | 10.9 / 2.1 | 15.8 / 5.3 | 31.1 / 10.6 | 43.6 / 19.9 | 48.2 / 22.0 |
+| map asked ridge | 1.4 / 0.0 | 4.6 / 0.1 | 6.1 / 0.5 | 13.8 / 2.9 | 25.2 / 3.7 | 41.2 / 12.3 | 48.5 / 17.9 | 53.3 / 18.3 |
+| map asked ridge no const | 1.6 / 0.1 | 4.2 / 0.1 | 7.2 / 1.7 | 10.2 / 2.0 |  |  |  |  |
+| map asked_nextword ce |  |  |  |  |  |  | 41.0 / 19.8 | 45.6 / 21.3 |
 | J++ single next_all | 43.3 / 19.4 | 44.0 / 19.6 | 43.6 / 19.0 |  |  |  |  |  |
 | J++ experts next_all | 57.1 / 30.8 | 58.8 / 32.5 | 60.0 / 33.3 |  |  |  |  |  |
 | J++ single next_end | 44.9 / 21.0 | 43.7 / 19.2 | 44.3 / 19.2 |  |  |  |  |  |
@@ -108,4 +113,12 @@
 
 ## Trained maps: asked minus asked_nextword at each size (CE, constants on; paired bootstrap)
 
-No map asked_nextword run scored yet.
+| contrast | metric | pooled diff [95%] | test half diff [95%] |
+|---|---|---|---|
+| map asked n16384 - map asked_nextword n16384 | full top-10 | +13.4 [+9.1, +17.9] | +15.4 [+8.6, +22.5] |
+| map asked nall - map asked_nextword nall | full top-10 | +15.6 [+12.2, +19.1] | +14.6 [+9.9, +19.8] |
+| map asked n16384 - map asked_nextword n16384 | full top-1 | +10.9 [+5.9, +15.8] | +7.9 [+1.0, +15.0] |
+| map asked nall - map asked_nextword nall | full top-1 | +11.7 [+6.9, +16.5] | +11.9 [+4.8, +18.9] |
+| map asked n16384 - map asked_nextword n16384 | none top-10 | +13.8 [+9.5, +18.2] | +15.9 [+9.2, +22.9] |
+| map asked nall - map asked_nextword nall | none top-10 | +15.6 [+12.2, +19.1] | +14.7 [+10.0, +20.0] |
+

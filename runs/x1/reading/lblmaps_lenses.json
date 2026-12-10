@@ -1,0 +1,26 @@
+[
+ {
+  "name": "map asked all CE",
+  "cand": "auto/candidates/x1_lens.py",
+  "env": {
+   "X1_LENS": ".hf27/x1/lenses/9b/map__asked__nall__ce.pt",
+   "X1_CONST": "1"
+  }
+ },
+ {
+  "name": "map asked_nextword all CE",
+  "cand": "auto/candidates/x1_lens.py",
+  "env": {
+   "X1_LENS": ".hf27/x1/lenses/9b/map__asked_nextword__nall__ce.pt",
+   "X1_CONST": "1"
+  }
+ },
+ {
+  "name": "map next_same all CE",
+  "cand": "auto/candidates/x1_lens.py",
+  "env": {
+   "X1_LENS": ".hf27/x1/lenses/9b/map__next_same__nall__ce.pt",
+   "X1_CONST": "1"
+  }
+ }
+]

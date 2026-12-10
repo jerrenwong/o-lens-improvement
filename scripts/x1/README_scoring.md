@@ -55,3 +55,23 @@ fleet run <pod> x1gate --cd /workspace/o-lens-improvement -- "X1_PY=/root/jpp_le
   - Output: `runs/x1/reading/<name>.json`, `<name>_blind.md`, `<name>_key.json`, `<name>_open.md`.
   - `... md <name>` rebuilds the markdown, for example after model_next changes.
 - **Map wiring check:** `bash scripts/x1/x1_mapcheck.sh` on the pod.
+
+## For other agents using these scripts (10 Dec, late)
+- **Run names:** use your own prefix (t4_, t5_, x1_2b_...). x1_score.sh names runs `<stem>_<filter>_heldout` under auto/runs. Never reuse an `x1_9b_*` stem: those belong to the x1 9B queue.
+- **Locks:**
+  - The lock scheme exists only inside x1_score_all.py, which runs only x1_9b_* lens files. x1_score.sh itself takes no lock.
+  - If you run x1_score.sh in parallel with yourself, claim each run first with `mkdir auto/runs/<run>.lock` and skip it if mkdir fails. Remove the lock when the run ends.
+  - A lock older than 30 min with no summary.json may be taken over.
+- **x1_score.sh options:**
+  - With `X1_PY` set it runs auto/evaluate.py (pod).
+  - Set `X1_GPU_GUARD=1 X1_GPU_ONLY=<gpu>` to wait for >= `X1_MIN_FREE` MiB (default 25000) on that GPU before each run.
+  - `X1_FILTERS="f4"` limits the filters. `X1_FORCE=1` re-runs even if summary.json exists. `X1_CAND` picks another candidate file.
+  - The 2B model: tag `2b`. On the hub CPU only 9B works (scripts/x1/x1_cpu_eval.py); use a pod for 2B.
+- **Current GPU budget for x1 9B scoring (coordinator):** 2 workers on GPU 0, 1 on GPU 1, 1 on GPU 2.
+- **Tables:**
+  - `x1_table.py table|diff` takes `"display name=run stem"` pairs. A stem S means the runs S_f4_heldout and S_f1_heldout; rows without an f4 run are dropped.
+  - Dev / test are split with auto/split_9b.json, so a 2B table needs a 2B split. x1_table.py does not handle 2B yet: SPLIT is hard-wired to split_9b.json. Copy the module rather than editing it.
+  - Run x1_table.py with `env -u PYTHONPATH python3` on the hub (system pandas).
+- **Pod mount:** listing auto/runs on the pod takes about 30 s (2,600 entries). Test single paths instead.
+- **Stale files:** the pod can serve a stale copy of a file edited on the hub for a minute or more. Check md5sum before launching.
+- **Shared modules:** do not edit x1_score.sh, x1_lens.py or x1_table.py in place. Add new files instead.
