@@ -34,7 +34,7 @@ OUT = R / "runs/x1/reading"
 ITEMS = json.loads((R / "runs/x1/reading_items.json").read_text())["items"]
 MODEL = "Qwen/Qwen3.5-9B"
 LAYERS = [4, 8, 12, 16, 20, 24, 28]
-SHOW = [20, 24, 28]
+SHOW = [int(x) for x in os.environ.get("X1_READ_SHOW", "20,24,28").split(",")]  # table256: 12,20,24,28
 sys.path.insert(0, str(R / "src"))
 torch.set_grad_enabled(False)
 
@@ -178,13 +178,15 @@ def dump(name, lens_list, device):
     write_md(res, name)
 
 
-def block(ent, best):
+def block(ent, best, blind=False):
+    """Blind lists carry no rank (it would reveal the lens); the best layer number is shown (it is part of the reading)."""
+    rk = (lambda e: "") if blind else (lambda e: f" (rank {e['rank_full']})")
     s = []
     for L in SHOW:
         e = ent["layers"][L]
-        s.append(f"  - L{L} (rank {e['rank_full']}): {', '.join(clean(t) for t in e['full'])}")
+        s.append(f"  - L{L}{rk(e)}: {', '.join(clean(t) for t in e['full'])}")
     e = ent["layers"][best]
-    s.append(f"  - best L{best} (rank {e['rank_full']}): full: {', '.join(clean(t) for t in e['full'])} "
+    s.append(f"  - best L{best}{rk(e)}: full: {', '.join(clean(t) for t in e['full'])} "
              f"| no filter: {', '.join(clean(t) for t in e['none'])}")
     return s
 
@@ -194,8 +196,8 @@ def write_md(res, name):
     letters = "ABCDEFGHJKLMNPQRSTUVWXYZ"
     blind, opened, key = [f"# Reading batch {name} (BLIND)", "",
                           "Per item, each lens is a random code, re-drawn per item (key in the separate _key.json). "
-                          "Lists: top-10 word groups under the full filter at layers 20, 24, 28; for the best layer also the "
-                          "top-10 raw tokens with no filter. rank = full-filter rank of the best accepted answer.", ""], \
+                          f"Lists: top-10 word groups under the full filter at layers {', '.join(map(str, SHOW))}; for the best layer also the "
+                          "top-10 raw tokens with no filter. Best layer = the read layer where an accepted answer ranks highest.", ""], \
         [f"# Reading batch {name} (open, lens names shown)", ""], {}
     for k, it in enumerate(res["items"]):
         head = [f"## {k + 1}. {it['task']} / {it['name']} ({it['split']})", "",
@@ -209,7 +211,7 @@ def write_md(res, name):
         for j in order:
             ln = res["lenses"][j]
             key[it["name"]][codes[j]] = ln["name"]
-            blind += [f"- **{codes[j]}**"] + block(ln["items"][k], ln["items"][k]["best_layer"])
+            blind += [f"- **{codes[j]}**"] + block(ln["items"][k], ln["items"][k]["best_layer"], blind=True)
         for ln in res["lenses"]:
             opened += [f"- **{ln['name']}**"] + block(ln["items"][k], ln["items"][k]["best_layer"])
         blind.append(""); opened.append("")

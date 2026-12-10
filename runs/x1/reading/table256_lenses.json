@@ -1,0 +1,89 @@
+[
+ {
+  "name": "J++ single next_end n256",
+  "cand": "auto/candidates/x1_lens.py",
+  "env": {
+   "X1_LENS": ".hf27/x1/lenses/9b/jpp_single__next_end__n256.pt"
+  }
+ },
+ {
+  "name": "J++ experts next_end n256",
+  "cand": "auto/candidates/x1_lens.py",
+  "env": {
+   "X1_LENS": ".hf27/x1/lenses/9b/jpp_experts__next_end__n256.pt"
+  }
+ },
+ {
+  "name": "J++ experts next_all n256",
+  "cand": "auto/candidates/x1_lens.py",
+  "env": {
+   "X1_LENS": ".hf27/x1/lenses/9b/jpp_experts__next_all__n256.pt"
+  }
+ },
+ {
+  "name": "AJ++ single asked n256",
+  "cand": "auto/candidates/x1_lens.py",
+  "env": {
+   "X1_LENS": ".hf27/x1/lenses/9b/jpp_single__asked__n256.pt"
+  }
+ },
+ {
+  "name": "AJ++ experts asked n256",
+  "cand": "auto/candidates/x1_lens.py",
+  "env": {
+   "X1_LENS": ".hf27/x1/lenses/9b/jpp_experts__asked__n256.pt"
+  }
+ },
+ {
+  "name": "J++ single asked_nextword n256",
+  "cand": "auto/candidates/x1_lens.py",
+  "env": {
+   "X1_LENS": ".hf27/x1/lenses/9b/jpp_single__asked_nextword__n256.pt"
+  }
+ },
+ {
+  "name": "J++ experts asked_nextword n256",
+  "cand": "auto/candidates/x1_lens.py",
+  "env": {
+   "X1_LENS": ".hf27/x1/lenses/9b/jpp_experts__asked_nextword__n256.pt"
+  }
+ },
+ {
+  "name": "map asked all CE",
+  "cand": "auto/candidates/x1_lens.py",
+  "env": {
+   "X1_LENS": ".hf27/x1/lenses/9b/map__asked__nall__ce.pt",
+   "X1_CONST": "1"
+  }
+ },
+ {
+  "name": "map next_same all CE",
+  "cand": "auto/candidates/x1_lens.py",
+  "env": {
+   "X1_LENS": ".hf27/x1/lenses/9b/map__next_same__nall__ce.pt",
+   "X1_CONST": "1"
+  }
+ },
+ {
+  "name": "map asked n256 CE",
+  "cand": "auto/candidates/x1_lens.py",
+  "env": {
+   "X1_LENS": ".hf27/x1/lenses/9b/map__asked__n256__ce.pt",
+   "X1_CONST": "1"
+  }
+ },
+ {
+  "name": "J++ released",
+  "cand": "auto/candidates/x1_lens.py",
+  "env": {
+   "X1_LENS": ".hf27/x1/lenses/9b/ref__released_jpp.pt"
+  }
+ },
+ {
+  "name": "logit lens",
+  "cand": "auto/candidates/x1_lens.py",
+  "env": {
+   "X1_LENS": "identity"
+  }
+ }
+]
