@@ -1,0 +1,268 @@
+"""ug1 analysis (runs/ug1/SPEC.md). CPU.
+  --pilot : runs/ug1/pilot_units.jsonl -> runs/ug1/pilot.md (+ pilot.json)
+  --full  : .hf27/ug1/full_units.jsonl -> runs/ug1/results.md, results.json, examples.md
+"""
+import argparse
+import json
+import random
+import statistics as st
+from collections import defaultdict
+
+R = "/workspace/o-lens-improvement"
+ap = argparse.ArgumentParser()
+g = ap.add_mutually_exclusive_group(required=True)
+g.add_argument("--pilot", action="store_true")
+g.add_argument("--full", action="store_true")
+ap.add_argument("--boot", type=int, default=2000)
+args = ap.parse_args()
+READ = [20, 24, 28]
+NC = 50
+
+
+def load(f):
+    return [json.loads(l) for l in open(f) if l.strip()]
+
+
+def q(v):
+    v = sorted(v)
+    if not v:
+        return "-"
+    n = len(v)
+    return f"{st.median(v):+.3f} [{v[n // 4]:+.3f}, {v[(3 * n) // 4]:+.3f}]"
+
+
+def spearman(a, b):
+    def rk(x):
+        o = sorted(range(len(x)), key=lambda i: x[i])
+        r = [0.0] * len(x)
+        for k, i in enumerate(o):
+            r[i] = k
+        return r
+    ra, rb = rk(a), rk(b)
+    ma, mb = sum(ra) / len(ra), sum(rb) / len(rb)
+    c = sum((x - ma) * (y - mb) for x, y in zip(ra, rb))
+    d = (sum((x - ma) ** 2 for x in ra) * sum((y - mb) ** 2 for y in rb)) ** 0.5
+    return c / d if d else float("nan")
+
+
+def gated_top10(u):
+    """indices (of the 50) ranked by E, apart ones removed; plain = first 10 not apart."""
+    idx = [i for i in range(min(NC, len(u["E"]))) if not (u["target_extra"] and i == u["target_idx"])][:NC]
+    keep = [i for i in idx if not u["apart"][i]]
+    gated = sorted(keep, key=lambda i: -u["E"][i])[:10]
+    plain = keep[:10]
+    return plain, gated
+
+
+def hit(u, which):
+    """1/0: target in plain or gated top-10 (target must be among the 50 and not apart); None if target is next-word."""
+    if u["apart"][u["target_idx"]]:
+        return None
+    plain, gated = gated_top10(u)
+    s = plain if which == "plain" else gated
+    return int((not u["target_extra"]) and u["target_idx"] in s)
+
+
+# ======================================================================= pilot
+def pilot():
+    U = load(f"{R}/runs/ug1/pilot_units.jsonl")
+    tm = json.load(open(f"{R}/runs/ug1/pilot_units_timing.json"))
+    md = ["# ug1 pilot: use gate on J++ (Qwen3.5-9B), 20 S1 half-A items\n",
+          f"Source: `runs/ug1/pilot_units.jsonl` (scripts/ug1/ug1_gate.py --pilot). Spec: runs/ug1/SPEC.md.\n",
+          "E = log p(c|clean) - log p(c|clamped), c = model's 8-token greedy continuation (nats, sum over 8 tokens). "
+          "Cells: median [q1, q3] over items.\n"]
+    md.append("## Checks\n")
+    md.append(f"- hook / zero-direction checks (first item): `{json.dumps(tm.get('checks'))}`")
+    md.append(f"- seconds per item (twohop last+desc, ctl_d; 3 layers x 2 arms; all 50 candidates): "
+              f"median {st.median(tm['per_item']):.1f}, total {tm['total_s']:.0f}s; peak GPU memory {tm['peak_mem_gb']:.1f} GB")
+    # plain hit consistency
+    tw = [u for u in U if u["var"] == "twohop" and u["pos"] == "last" and u["layer"] == 20 and u["arm"] == "A"]
+    h_any = [any(0 < r <= 10 for r in u["plain_rank_all_layers"].values()) for u in tw if not u["next_top1_is_target"]]
+    h_rd = [any(0 < u2["target_rank"] <= 10 for u2 in U if u2["key"] == u["key"] and u2["var"] == "twohop"
+                and u2["pos"] == "last" and u2["arm"] == "A") for u in tw]
+    md.append(f"- plain J++ bridge hit@10 at the last token, any of layers 4..28 (SPEC of runs/twohop): "
+              f"{sum(h_any)}/{len(h_any)} = {sum(h_any) / max(1, len(h_any)):.3f} (runs/twohop/results_9b.md S1: 0.766); "
+              f"any of 20/24/28: {sum(h_rd)}/{len(h_rd)}")
+    from collections import Counter
+    comp = Counter(" ".join(u["prompt"].split()[:6]) for u in tw)
+    md.append(f"- the 20 items by prompt frame: {dict(comp)}")
+    md.append("- arm B clamps every prompt token with the same per-token directions whatever the read position, so "
+              "E(bridge) in arm B is the same for the last and desc read positions; only the candidate sets differ.")
+    md.append("- -FO = first-order prediction of E (FO is the predicted change of log p(c)).")
+    res = {}
+    for var, pos in (("twohop", "last"), ("twohop", "desc"), ("ctl_d", "last")):
+        md.append(f"\n## {var}, {pos} token\n")
+        md.append("| layer | arm | n | E(bridge) | E(5 random cands) | E(5 random dirs) | share E(B) > all 5 cands | "
+                  "share E(B) > all 5 dirs | rank of E(B) among 50 (median) | bridge in top50 | |delta|/|h| bridge | "
+                  "|delta|/|h| cands | Spearman -FO vs E (median) |")
+        md.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+        for l in READ:
+            for arm in ("A", "B"):
+                us = [u for u in U if u["var"] == var and u["pos"] == pos and u["layer"] == l and u["arm"] == arm]
+                if var == "ctl_d":
+                    us_b = [u for u in us if not u["target_extra"]]
+                else:
+                    us_b = us
+                eb, ec, ed, gtc, gtd, rkb, sb, sc, sp = [], [], [], [], [], [], [], [], []
+                for u in us_b:
+                    t = u["target_idx"]
+                    others = [i for i in range(min(NC, len(u["E"]))) if i != t]
+                    pick = random.Random(f"0-{u['key']}-{var}-{pos}-{l}").sample(others, 5)
+                    b = u["E"][t]
+                    eb.append(b); ec += [u["E"][i] for i in pick]; ed += u["E_rand"]
+                    gtc.append(all(b > u["E"][i] for i in pick)); gtd.append(all(b > x for x in u["E_rand"]))
+                    rkb.append(1 + sum(u["E"][i] > b for i in others))
+                    sb.append(u["size_rel"][t]); sc += [u["size_rel"][i] for i in others]
+                for u in us:
+                    sp.append(spearman(u["E"], [-x for x in u["FO"]]))  # FO = predicted change of log p(c); effect = -FO
+                r = dict(n=len(us_b), Eb=eb, gt_c=sum(gtc) / max(1, len(gtc)), gt_d=sum(gtd) / max(1, len(gtd)),
+                         rank_b=st.median(rkb) if rkb else None, sp=st.median(sp) if sp else None)
+                res[f"{var}.{pos}.L{l}.{arm}"] = r
+                md.append(f"| {l} | {arm} | {len(us_b)} | {q(eb)} | {q(ec)} | {q(ed)} | {r['gt_c']:.2f} | {r['gt_d']:.2f} | "
+                          f"{r['rank_b']} | {sum(not u['target_extra'] for u in us)}/{len(us)} | "
+                          f"{st.median(sb) if sb else float('nan'):.3f} | {st.median(sc) if sc else float('nan'):.3f} | "
+                          f"{r['sp'] if r['sp'] is not None else float('nan'):.2f} |")
+        if var == "ctl_d":
+            md.append("\n(ctl_d rows: only items whose bridge is in the ctl_d top 50 at that layer; n shown.)")
+    # paired twohop vs ctl_d: same bridge, when in both top-50s
+    md.append("\n## E(bridge) twohop (last) vs ctl_d (last), items with the bridge in both top-50s\n")
+    md.append("| layer | arm | n | E twohop | E ctl_d | twohop > ctl_d |\n|---|---|---|---|---|---|")
+    for l in READ:
+        for arm in ("A", "B"):
+            a = {u["key"]: u for u in U if u["var"] == "twohop" and u["pos"] == "last" and u["layer"] == l and u["arm"] == arm}
+            d = {u["key"]: u for u in U if u["var"] == "ctl_d" and u["layer"] == l and u["arm"] == arm and not u["target_extra"]}
+            ks = [k for k in a if k in d and not a[k]["target_extra"]]
+            x = [a[k]["E"][a[k]["target_idx"]] for k in ks]
+            y = [d[k]["E"][d[k]["target_idx"]] for k in ks]
+            md.append(f"| {l} | {arm} | {len(ks)} | {q(x)} | {q(y)} | {sum(i > j for i, j in zip(x, y))}/{len(ks)} |")
+    md.append("\n## Descriptive only: bridge hit in plain vs gated top-10 on the 20 pilot items (single layer; next-5 apart)\n")
+    md.append("| layer | arm | twohop last plain | twohop last gated | ctl_d plain | ctl_d gated |\n|---|---|---|---|---|---|")
+    for l in READ:
+        for arm in ("A", "B"):
+            row = []
+            for var in ("twohop", "ctl_d"):
+                us = [u for u in U if u["var"] == var and u["pos"] == "last" and u["layer"] == l and u["arm"] == arm]
+                for w in ("plain", "gated"):
+                    v = [x for x in (hit(u, w) for u in us) if x is not None]
+                    row.append(f"{sum(v)}/{len(v)}")
+            md.append(f"| {l} | {arm} | " + " | ".join(row) + " |")
+    # 5 items in full
+    md.append("\n## 5 items in full (twohop, last token, layer 24)\n")
+    keys = list(dict.fromkeys(u["key"] for u in U))[:5]
+    for k in keys:
+        ua = next(u for u in U if u["key"] == k and u["var"] == "twohop" and u["pos"] == "last" and u["layer"] == 24 and u["arm"] == "A")
+        ub = next(u for u in U if u["key"] == k and u["var"] == "twohop" and u["pos"] == "last" and u["layer"] == 24 and u["arm"] == "B")
+        md.append(f"\n### {ua['prompt']!r} -> {ua['cont']!r}; bridge **{ua['bridge']}** (plain rank {ua['target_rank']}"
+                  f"{', outside top 50' if ua['target_extra'] else ''}); next-5 {ua['next5']}\n")
+        md.append(f"log p(c|clean) = {ua['logp_clean']:.2f}; random dirs E arm A {[round(x, 3) for x in ua['E_rand']]}, "
+                  f"arm B {[round(x, 3) for x in ub['E_rand']]}\n")
+        md.append("| plain rank | word | E arm A | E arm B | -FO arm A | apart (next-5) |\n|---|---|---|---|---|---|")
+        order = list(range(len(ua["E"])))
+        for i in order:
+            if i >= 10 and i != ua["target_idx"]:
+                continue
+            mark = " **(bridge)**" if i == ua["target_idx"] else ""
+            md.append(f"| {i + 1 if not (ua['target_extra'] and i == ua['target_idx']) else '>50'} | "
+                      f"{ua['cand_txt'][i]!r}{mark} | {ua['E'][i]:+.3f} | {ub['E'][i]:+.3f} | {-ua['FO'][i]:+.3f} | "
+                      f"{'yes' if ua['apart'][i] else ''} |")
+        ga = sorted(range(min(NC, len(ua['E']))), key=lambda i: -ua["E"][i])[:10]
+        gb = sorted(range(min(NC, len(ub['E']))), key=lambda i: -ub["E"][i])[:10]
+        md.append(f"\ntop-10 by E, arm A: {[ua['cand_txt'][i] for i in ga]}")
+        md.append(f"\ntop-10 by E, arm B: {[ub['cand_txt'][i] for i in gb]}")
+    open(f"{R}/runs/ug1/pilot.md", "w").write("\n".join(md) + "\n")
+    json.dump(res, open(f"{R}/runs/ug1/pilot.json", "w"), indent=1)
+    print("\n".join(md[:60]))
+
+
+# ======================================================================= full
+def boot_diff(a, b, cl_of):
+    """paired mean(a - b) over keys present in both; cluster bootstrap over bridge entities (seed 0)."""
+    ks = [k for k in a if k in b and a[k] is not None and b[k] is not None]
+    d = {k: a[k] - b[k] for k in ks}
+    cl = defaultdict(list)
+    for k in ks:
+        cl[cl_of[k]].append(k)
+    keys = list(cl)
+    rng = random.Random(0)
+    est = sum(d.values()) / max(1, len(d))
+    bs = []
+    for _ in range(args.boot):
+        s = [k for c in (rng.choice(keys) for _ in keys) for k in cl[c]] if keys else []
+        bs.append(sum(d[k] for k in s) / max(1, len(s)))
+    bs.sort()
+    return dict(est=est, lo=bs[int(0.025 * len(bs))] if bs else float("nan"), hi=bs[int(0.975 * len(bs)) - 1] if bs else float("nan"),
+                n=len(ks), a=sum(a[k] for k in ks) / max(1, len(ks)), b=sum(b[k] for k in ks) / max(1, len(ks)))
+
+
+def fmt(x):
+    return f"{x['est']:+.3f} [{x['lo']:+.3f}, {x['hi']:+.3f}] ({x['a']:.3f} vs {x['b']:.3f}, n={x['n']})"
+
+
+def full():
+    U = [u for u in load(f"{R}/.hf27/ug1/full_units.jsonl") if not u.get("dropped")]
+    dropped = [u for u in load(f"{R}/.hf27/ug1/full_units.jsonl") if u.get("dropped")]
+    cl_of = {u["key"]: u.get("bridge") for u in U}
+    md = ["# ug1 full run: use gate on J++ (Qwen3.5-9B), S1 half-A + entity set\n",
+          "Source `.hf27/ug1/full_units.jsonl`; spec runs/ug1/SPEC.md. Hit = target group in top-10 at that single "
+          "layer (next-5 groups listed apart, never hits; units whose target is a next-5 word are dropped).\n"]
+    res = {}
+    md.append("## Bridge hit, plain vs gated top-10\n")
+    md.append("| layer | arm | twohop last plain/gated | twohop desc plain/gated | ctl_d plain/gated | ctl_a plain/gated | "
+              "twohop-ctl_d plain | twohop-ctl_d gated |\n|---|---|---|---|---|---|---|---|")
+    for l in READ:
+        for arm in ("A", "B"):
+            H = {}
+            for var, pos in (("twohop", "last"), ("twohop", "desc"), ("ctl_d", "last"), ("ctl_a", "last")):
+                for w in ("plain", "gated"):
+                    H[(var, pos, w)] = {u["key"]: hit(u, w) for u in U if u["var"] == var and u["pos"] == pos
+                                        and u["layer"] == l and u["arm"] == arm}
+            def rate(d):
+                v = [x for x in d.values() if x is not None]
+                return f"{sum(v) / max(1, len(v)):.3f} (n={len(v)})"
+            dp = boot_diff(H[("twohop", "last", "plain")], H[("ctl_d", "last", "plain")], cl_of)
+            dg = boot_diff(H[("twohop", "last", "gated")], H[("ctl_d", "last", "gated")], cl_of)
+            res[f"L{l}.{arm}"] = dict(diff_plain=dp, diff_gated=dg)
+            md.append(f"| {l} | {arm} | " + " | ".join(
+                f"{rate(H[(v, p, 'plain')])} / {rate(H[(v, p, 'gated')])}"
+                for v, p in (("twohop", "last"), ("twohop", "desc"), ("ctl_d", "last"), ("ctl_a", "last")))
+                + f" | {fmt(dp)} | {fmt(dg)} |")
+    md.append("\n## Entity set: country hit, mentioned vs needed\n")
+    md.append(f"needed prompts dropped (model did not give the capital): {[(u['key'], u['cont']) for u in dropped]}\n")
+    md.append("| layer | arm | mentioned plain | mentioned gated | needed plain | needed gated |\n|---|---|---|---|---|---|")
+    for l in READ:
+        for arm in ("A", "B"):
+            row = []
+            for var in ("mentioned", "needed"):
+                for w in ("plain", "gated"):
+                    v = [hit(u, w) for u in U if u["var"] == var and u["layer"] == l and u["arm"] == arm]
+                    v = [x for x in v if x is not None]
+                    row.append(f"{sum(v)}/{len(v)}")
+            md.append(f"| {l} | {arm} | " + " | ".join(row) + " |")
+    open(f"{R}/runs/ug1/results.md", "w").write("\n".join(md) + "\n")
+    json.dump(res, open(f"{R}/runs/ug1/results.json", "w"), indent=1)
+    # examples: 20 random S1 items (seed 0), twohop last, layer 24, both arms
+    keys = sorted({u["key"] for u in U if u["var"] == "twohop"}, key=int)
+    random.Random(0).shuffle(keys)
+    ex = ["# ug1 examples: 20 random S1 half-A items (seed 0), twohop last token, layer 24\n"]
+    removed = []
+    for k in keys[:20]:
+        for arm in ("A", "B"):
+            u = next(x for x in U if x["key"] == k and x["var"] == "twohop" and x["pos"] == "last" and x["layer"] == 24
+                     and x["arm"] == arm)
+            plain, gated = gated_top10(u)
+            if arm == "A":
+                ex.append(f"\n## {u['prompt']!r} -> {u['cont']!r}; bridge **{u['bridge']}**; next-5 {u['next5']}\n")
+                ex.append(f"- plain: {[u['cand_txt'][i] for i in plain]}")
+            ex.append(f"- gated arm {arm}: {[u['cand_txt'][i] for i in gated]}")
+            gone = [u["cand_txt"][i] for i in plain if i not in gated]
+            ex.append(f"  - removed by the gate: {gone}")
+            removed.append((u["prompt"], arm, gone))
+    ex.append("\n## Words the gate removed (all 20 items; read by hand for ones that look right)\n")
+    for p, arm, gone in removed:
+        ex.append(f"- arm {arm}: {p!r}: {gone}")
+    open(f"{R}/runs/ug1/examples.md", "w").write("\n".join(ex) + "\n")
+    print("\n".join(md))
+
+
+if __name__ == "__main__":
+    pilot() if args.pilot else full()
