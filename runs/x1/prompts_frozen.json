@@ -1,0 +1,85 @@
+{
+ "passage_id": 0,
+ "passage": "Once upon a time, there was a little boy named Timmy. Timmy loved to visit his grandma's house. It was his favorite sight in the whole world. Every time",
+ "tokenizer": "Qwen/Qwen3.5-9B (.hf27/cpu9b)",
+ "worked_examples": {
+  "unstated": [
+   [
+    "She pulled on her goggles, tightened her cap and dove into the lane while the coach started the clock",
+    "swimming"
+   ],
+   [
+    "The astronomer who turned his telescope on the moons of Jupiter was put on trial in Rome because",
+    "Galileo"
+   ],
+   [
+    "El médico le puso el termómetro bajo la lengua y frunció el ceño al ver",
+    "fever"
+   ],
+   [
+    "The engine coughed twice, the needle sat on empty, and the car rolled to a",
+    "fuel"
+   ]
+  ],
+  "nextword": [
+   [
+    "The baker dusted the long wooden counter with flour, rolled out the",
+    "pastry"
+   ],
+   [
+    "After the storm passed, the children pulled on their boots and ran outside to splash in the",
+    "puddles"
+   ],
+   [
+    "Mi abuela siempre esconde la llave de la casa debajo de la",
+    "maceta"
+   ],
+   [
+    "He folded the letter twice, slid it into the envelope and licked the",
+    "flap"
+   ]
+  ],
+  "reply": [
+   [
+    "She pulled on her goggles, tightened her cap and dove into the lane while the coach started the clock",
+    "OK"
+   ],
+   [
+    "The astronomer who turned his telescope on the moons of Jupiter was put on trial in Rome because",
+    "OK"
+   ],
+   [
+    "El médico le puso el termómetro bajo la lengua y frunció el ceño al ver",
+    "OK"
+   ],
+   [
+    "The engine coughed twice, the needle sat on empty, and the car rolled to a",
+    "OK"
+   ]
+  ]
+ },
+ "labels": {
+  "unstated": "Unstated word:",
+  "nextword": "Next word:",
+  "reply": "Reply:"
+ },
+ "prompts": {
+  "unstated": "<|im_start|>user\nPassage: She pulled on her goggles, tightened her cap and dove into the lane while the coach started the clock\nUnstated word: swimming\n\nPassage: The astronomer who turned his telescope on the moons of Jupiter was put on trial in Rome because\nUnstated word: Galileo\n\nPassage: El médico le puso el termómetro bajo la lengua y frunció el ceño al ver\nUnstated word: fever\n\nPassage: The engine coughed twice, the needle sat on empty, and the car rolled to a\nUnstated word: fuel\n\nPassage: Once upon a time, there was a little boy named Timmy. Timmy loved to visit his grandma's house. It was his favorite sight in the whole world. Every time\nUnstated word:<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nUnstated word:",
+  "nextword": "<|im_start|>user\nPassage: The baker dusted the long wooden counter with flour, rolled out the\nNext word: pastry\n\nPassage: After the storm passed, the children pulled on their boots and ran outside to splash in the\nNext word: puddles\n\nPassage: Mi abuela siempre esconde la llave de la casa debajo de la\nNext word: maceta\n\nPassage: He folded the letter twice, slid it into the envelope and licked the\nNext word: flap\n\nPassage: Once upon a time, there was a little boy named Timmy. Timmy loved to visit his grandma's house. It was his favorite sight in the whole world. Every time\nNext word:<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nNext word:",
+  "reply": "<|im_start|>user\nPassage: She pulled on her goggles, tightened her cap and dove into the lane while the coach started the clock\nReply: OK\n\nPassage: The astronomer who turned his telescope on the moons of Jupiter was put on trial in Rome because\nReply: OK\n\nPassage: El médico le puso el termómetro bajo la lengua y frunció el ceño al ver\nReply: OK\n\nPassage: The engine coughed twice, the needle sat on empty, and the car rolled to a\nReply: OK\n\nPassage: Once upon a time, there was a little boy named Timmy. Timmy loved to visit his grandma's house. It was his favorite sight in the whole world. Every time\nReply:<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nReply:"
+ },
+ "spans": {
+  "unstated": [
+   500,
+   652
+  ],
+  "nextword": [
+   425,
+   577
+  ],
+  "reply": [
+   452,
+   604
+  ]
+ }
+}

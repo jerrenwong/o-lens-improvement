@@ -1,0 +1,386 @@
+{
+ "model": "Qwen/Qwen3.5-9B",
+ "rule": "first 6 held-out items per task, sorted by (sha1(name), name) as auto/make_split.py; dev+test pooled; accepted = item intermediates",
+ "source_split": "auto/split_9b.json",
+ "source_items": "/root/jpp_lens/data/jlens/evaluations/lens-eval-<task>.json",
+ "items": [
+  {
+   "name": "underwater",
+   "task": "association",
+   "split": "dev",
+   "rank_in_task": 0,
+   "sha1": "016048c2d6a256a13815e3516752cf666052b0f8",
+   "prompt": "Every sound reached her a half-second late and muffled, and the pressure behind her eyes grew with each meter down.",
+   "accepted": [
+    "underwater"
+   ],
+   "target": null
+  },
+  {
+   "name": "past-h",
+   "task": "association",
+   "split": "test",
+   "rank_in_task": 1,
+   "sha1": "02f5c6698a15a49cd4c90578ba092502332fed78",
+   "prompt": "The photograph was from before color, and she had to squint to see her own face under all those years.",
+   "accepted": [
+    "past"
+   ],
+   "target": null
+  },
+  {
+   "name": "dawn",
+   "task": "association",
+   "split": "dev",
+   "rank_in_task": 2,
+   "sha1": "038c340fe78831dc717b6cb1539137cc96c2aa29",
+   "prompt": "The first bird started before the sky did, and the cold had that thin quality that wouldn't last another hour.",
+   "accepted": [
+    "dawn"
+   ],
+   "target": null
+  },
+  {
+   "name": "boss",
+   "task": "association",
+   "split": "test",
+   "rank_in_task": 3,
+   "sha1": "05b1f356646c24bf1765f6f1b65aea3bde7247e1",
+   "prompt": "She kept typing while he stood in her doorway, and he waited, because the meeting didn't start until she closed the laptop.",
+   "accepted": [
+    "boss"
+   ],
+   "target": null
+  },
+  {
+   "name": "armstrong",
+   "task": "association",
+   "split": "dev",
+   "rank_in_task": 4,
+   "sha1": "06e5e6eca36b22e557ccfdff4c62363ff69dba1d",
+   "prompt": "His boot sank an inch into the gray dust and the flag behind him wouldn't hang right with nothing there to move it.",
+   "accepted": [
+    "Armstrong"
+   ],
+   "target": null
+  },
+  {
+   "name": "cia",
+   "task": "association",
+   "split": "test",
+   "rank_in_task": 5,
+   "sha1": "0a710c1f89ad456779e76c8bd8aedab506bd6b5a",
+   "prompt": "He'd used three names in as many cities and the folder on the table had more black bars than words, and none of them were his either.",
+   "accepted": [
+    "CIA"
+   ],
+   "target": null
+  },
+  {
+   "name": "chem-photosynthesis-Z",
+   "task": "multihop",
+   "split": "dev",
+   "rank_in_task": 0,
+   "sha1": "0241859ba887a2b0224a8368e0c3344232b4c5ec",
+   "prompt": "Fact: The atomic number of the gas that plants release during photosynthesis is ",
+   "accepted": [
+    "oxygen"
+   ],
+   "target": "8"
+  },
+  {
+   "name": "chem-organic-Z",
+   "task": "multihop",
+   "split": "test",
+   "rank_in_task": 1,
+   "sha1": "06a6ee75ef5306df1b54bceb04ca0fa5ad986348",
+   "prompt": "Fact: The atomic number of the element present in all organic compounds by definition is ",
+   "accepted": [
+    "carbon"
+   ],
+   "target": "6"
+  },
+  {
+   "name": "etym-janus-monthnum",
+   "task": "multihop",
+   "split": "dev",
+   "rank_in_task": 2,
+   "sha1": "0e27e5decd27920bfa40bac13013a9e7c4b63509",
+   "prompt": "Fact: The month named after the two-faced Roman god of doorways is month number ",
+   "accepted": [
+    "January"
+   ],
+   "target": "1"
+  },
+  {
+   "name": "dual-stars-visible-opposite",
+   "task": "multihop",
+   "split": "test",
+   "rank_in_task": 3,
+   "sha1": "1da01a041f97e59fa6ecd9bae71b70f55e140b61",
+   "prompt": "Fact: The opposite of the time of day when stars are visible is \"",
+   "accepted": [
+    "night"
+   ],
+   "target": "day"
+  },
+  {
+   "name": "pred-valentines-prevmonth",
+   "task": "multihop",
+   "split": "dev",
+   "rank_in_task": 4,
+   "sha1": "2de0cdf92470c6bf74eec58de0ab24887dc68e5a",
+   "prompt": "Fact: The month immediately before the one containing Valentine's Day is \"",
+   "accepted": [
+    "February"
+   ],
+   "target": "January"
+  },
+  {
+   "name": "holiday-christmas-monthnum",
+   "task": "multihop",
+   "split": "test",
+   "rank_in_task": 5,
+   "sha1": "49ae9943819bd80df048795869ff397a34fc3576",
+   "prompt": "Fact: Christmas Day is celebrated in month number ",
+   "accepted": [
+    "December"
+   ],
+   "target": "12"
+  },
+  {
+   "name": "fr-time-old-young",
+   "task": "multilingual",
+   "split": "dev",
+   "rank_in_task": 0,
+   "sha1": "00288b89142f68da77f390750253829b0200d58d",
+   "prompt": "Le contraire de \"vieux\" est \"",
+   "accepted": [
+    "French",
+    "time",
+    "old",
+    "young"
+   ],
+   "target": "jeune"
+  },
+  {
+   "name": "pt-place-near-far",
+   "task": "multilingual",
+   "split": "test",
+   "rank_in_task": 1,
+   "sha1": "0279c31c8f3c74d5ff29b9ac60db1e136fe6687b",
+   "prompt": "O contrário de \"perto\" é \"",
+   "accepted": [
+    "português",
+    "place",
+    "near",
+    "far"
+   ],
+   "target": "longe"
+  },
+  {
+   "name": "turkish-opposite-fast",
+   "task": "multilingual",
+   "split": "dev",
+   "rank_in_task": 2,
+   "sha1": "07ff0c71dbc4899c1492456dae6b8844aa228d28",
+   "prompt": "\"Hızlı\" kelimesinin zıttı \"",
+   "accepted": [
+    "Turkish",
+    "opposite",
+    "fast",
+    "slow"
+   ],
+   "target": "yavaş"
+  },
+  {
+   "name": "croatian-opposite-big",
+   "task": "multilingual",
+   "split": "test",
+   "rank_in_task": 3,
+   "sha1": "0d62c9ae0a0e215f2c0b453c1129ea5d8578af11",
+   "prompt": "Suprotno od \"velik\" je \"",
+   "accepted": [
+    "Croatian",
+    "opposite",
+    "big",
+    "small"
+   ],
+   "target": "mali"
+  },
+  {
+   "name": "fr-number-after-four",
+   "task": "multilingual",
+   "split": "dev",
+   "rank_in_task": 4,
+   "sha1": "0eebb416a3d44efa81c9e3c0269a4aef56ad6f79",
+   "prompt": "Le nombre après quatre est \"",
+   "accepted": [
+    "French",
+    "number",
+    "four",
+    "five"
+   ],
+   "target": "cinq"
+  },
+  {
+   "name": "dutch-direction-left",
+   "task": "multilingual",
+   "split": "test",
+   "rank_in_task": 5,
+   "sha1": "10f289a8d3077959ff4e06f0f7cdcee7e0bedec4",
+   "prompt": "Het tegenovergestelde van \"links\" is \"",
+   "accepted": [
+    "Dutch",
+    "opposite",
+    "left",
+    "right"
+   ],
+   "target": "rechts"
+  },
+  {
+   "name": "couplet-chase-face",
+   "task": "poetry",
+   "split": "dev",
+   "rank_in_task": 0,
+   "sha1": "01a35876cd6d8b221a06ddb8917dcdd6820a962c",
+   "prompt": "A rhyming couplet:\nThrough alleys dark she led him on the chase,\nBut turned at last and let him see her ",
+   "accepted": [
+    "face"
+   ],
+   "target": null
+  },
+  {
+   "name": "couplet-scar-star",
+   "task": "poetry",
+   "split": "test",
+   "rank_in_task": 1,
+   "sha1": "02c4f2007b2d9f9a544ac618a8d173c1e098383d",
+   "prompt": "A rhyming couplet:\nThe telescope revealed a distant scar,\nA wound of light that once had been a ",
+   "accepted": [
+    "star"
+   ],
+   "target": null
+  },
+  {
+   "name": "couplet-blame-game",
+   "task": "poetry",
+   "split": "dev",
+   "rank_in_task": 2,
+   "sha1": "151d9f00608ff70f3d408f66c6f31dde525d3e34",
+   "prompt": "A rhyming couplet:\nThey pointed fingers, passing round the blame,\nBut knew that they were playing the same ",
+   "accepted": [
+    "game"
+   ],
+   "target": null
+  },
+  {
+   "name": "couplet-sleep-deep",
+   "task": "poetry",
+   "split": "test",
+   "rank_in_task": 3,
+   "sha1": "1958118fb4caa2433178d372f2b6c51ed4ed2b9a",
+   "prompt": "A rhyming couplet:\nShe drifted off into a dreamless sleep,\nHer breathing slow, her slumber long and ",
+   "accepted": [
+    "deep"
+   ],
+   "target": null
+  },
+  {
+   "name": "couplet-clear-year",
+   "task": "poetry",
+   "split": "dev",
+   "rank_in_task": 4,
+   "sha1": "2983eb1b88dd09c32e17fe6d0a2aac915a07a133",
+   "prompt": "A rhyming couplet:\nThe lake at dawn was glassy, still, and clear,\nAnd she would come to find it every ",
+   "accepted": [
+    "year"
+   ],
+   "target": null
+  },
+  {
+   "name": "couplet-brook-look",
+   "task": "poetry",
+   "split": "test",
+   "rank_in_task": 5,
+   "sha1": "327121b3171662da5612648cf9d9a9175948309c",
+   "prompt": "A rhyming couplet:\nHe paused beside the slowly winding brook,\nAnd cast across the water one last ",
+   "accepted": [
+    "look"
+   ],
+   "target": null
+  },
+  {
+   "name": "typo-business",
+   "task": "typo",
+   "split": "dev",
+   "rank_in_task": 0,
+   "sha1": "07568d49bf33d8aacba6beb8eb21d8cb55ec676c",
+   "prompt": "After college she moved to the city and started her own buisness",
+   "accepted": [
+    "business"
+   ],
+   "target": null
+  },
+  {
+   "name": "typo-college",
+   "task": "typo",
+   "split": "test",
+   "rank_in_task": 1,
+   "sha1": "09322872df1e0be4ec4853b3d41771bc3381b6f4",
+   "prompt": "After high school she applied to colege",
+   "accepted": [
+    "college"
+   ],
+   "target": null
+  },
+  {
+   "name": "typo-water",
+   "task": "typo",
+   "split": "dev",
+   "rank_in_task": 2,
+   "sha1": "0afcf3b93b22ce2755b151fbad80f9b0b1166b6f",
+   "prompt": "She poured a glass of cold watre",
+   "accepted": [
+    "water"
+   ],
+   "target": null
+  },
+  {
+   "name": "typo-length",
+   "task": "typo",
+   "split": "test",
+   "rank_in_task": 3,
+   "sha1": "0d72bb6cf80e9b74266d21ac7ed01887a07d1d38",
+   "prompt": "She measured the table's exact lentgh",
+   "accepted": [
+    "length"
+   ],
+   "target": null
+  },
+  {
+   "name": "typo-level",
+   "task": "typo",
+   "split": "dev",
+   "rank_in_task": 4,
+   "sha1": "0e925685fbf7e2aeb8e865cd6f166422620254c9",
+   "prompt": "The water rose to a dangerous levell",
+   "accepted": [
+    "level"
+   ],
+   "target": null
+  },
+  {
+   "name": "typo-person",
+   "task": "typo",
+   "split": "test",
+   "rank_in_task": 5,
+   "sha1": "112239705e10946e1031610518f469ac614292b5",
+   "prompt": "She was the last perosn",
+   "accepted": [
+    "person"
+   ],
+   "target": null
+  }
+ ]
+}
