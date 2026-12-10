@@ -1,0 +1,216 @@
+[
+ {
+  "id": "tp-0310",
+  "family": "country",
+  "subject": "Canada",
+  "second_relation": "is home to the NHL team called the",
+  "A": {
+   "first_relation": "capital of",
+   "twohop": "The capital of Canada is home to the NHL team called the",
+   "onehop": "The capital of Canada is",
+   "desc": "The capital of Canada",
+   "bridge": "Ottawa",
+   "bridge_aliases": [
+    "Ottawa"
+   ],
+   "answer": "Senators",
+   "answer_aliases": [
+    "Senators"
+   ],
+   "named": "The capital of Canada is Ottawa. The capital of Canada is home to the NHL team called the",
+   "bridge_tok": 31106,
+   "bridge_single": true,
+   "bridge_nf": "ottawa"
+  },
+  "B": {
+   "first_relation": "largest city of",
+   "twohop": "The largest city of Canada is home to the NHL team called the",
+   "onehop": "The largest city of Canada is",
+   "desc": "The largest city of Canada",
+   "bridge": "Toronto",
+   "bridge_aliases": [
+    "Toronto"
+   ],
+   "answer": "Maple Leafs",
+   "answer_aliases": [
+    "Maple Leafs",
+    "Leafs"
+   ],
+   "named": "The largest city of Canada is Toronto. The largest city of Canada is home to the NHL team called the",
+   "bridge_tok": 14211,
+   "bridge_single": true,
+   "bridge_nf": "toronto"
+  },
+  "mention": "The flag of Canada shows a red leaf of the tree called the",
+  "confidence": "high",
+  "note": "",
+  "half": "A",
+  "both_single": true,
+  "gen": {
+   "onehopA": " Ottawa. This fact is confirmed by multiple authoritative sources, including",
+   "onehopB": "\nA. Toronto\nB. Vancouver\nC. Montreal",
+   "twohopA": " Ottawa Senators.\nA. False\nB. True\n\n",
+   "twohopB": " Toronto Maple Leafs.\nA. True\nB. False",
+   "mention": " maple. The maple is a symbol of Canada. The maple",
+   "top5A": [
+    " Ottawa",
+    "\n",
+    ":",
+    " ______",
+    " ____"
+   ],
+   "top5B": [
+    " Toronto",
+    "\n",
+    ":",
+    " Ottawa",
+    " Montreal"
+   ],
+   "mention_has_bridge": false,
+   "mention_has_answer": false
+  }
+ },
+ {
+  "id": "tp-0362",
+  "family": "state",
+  "subject": "Alberta",
+  "second_relation": "is home to the NHL team called the",
+  "A": {
+   "first_relation": "capital of the Canadian province of",
+   "twohop": "The capital of the Canadian province of Alberta is home to the NHL team called the",
+   "onehop": "The capital of the Canadian province of Alberta is",
+   "desc": "The capital of the Canadian province of Alberta",
+   "bridge": "Edmonton",
+   "bridge_aliases": [
+    "Edmonton"
+   ],
+   "answer": "Oilers",
+   "answer_aliases": [
+    "Oilers"
+   ],
+   "named": "The capital of the Canadian province of Alberta is Edmonton. The capital of the Canadian province of Alberta is home to the NHL team called the",
+   "bridge_tok": 43778,
+   "bridge_single": true,
+   "bridge_nf": "edmonton"
+  },
+  "B": {
+   "first_relation": "largest city of the Canadian province of",
+   "twohop": "The largest city of the Canadian province of Alberta is home to the NHL team called the",
+   "onehop": "The largest city of the Canadian province of Alberta is",
+   "desc": "The largest city of the Canadian province of Alberta",
+   "bridge": "Calgary",
+   "bridge_aliases": [
+    "Calgary"
+   ],
+   "answer": "Flames",
+   "answer_aliases": [
+    "Flames"
+   ],
+   "named": "The largest city of the Canadian province of Alberta is Calgary. The largest city of the Canadian province of Alberta is home to the NHL team called the",
+   "bridge_tok": 36624,
+   "bridge_single": true,
+   "bridge_nf": "calgary"
+  },
+  "mention": "The Canadian province of Alberta is home to the national park called",
+  "confidence": "high",
+  "note": "",
+  "half": "B",
+  "both_single": true,
+  "gen": {
+   "onehopA": " Edmonton. This city serves as the political and administrative center of",
+   "onehopB": " Calgary. Calgary is the largest city in the province of Alberta",
+   "twohopA": " Edmonton Oilers. What is the name of the city?\n\n",
+   "twohopB": " Calgary Flames. What is the name of this city?\n\n",
+   "mention": " Banff.\nThe Canadian province of Alberta is home to",
+   "top5A": [
+    " Edmonton",
+    " Calgary",
+    "\n",
+    " __",
+    " ____"
+   ],
+   "top5B": [
+    " Calgary",
+    " Edmonton",
+    "\n",
+    ":",
+    " __"
+   ],
+   "mention_has_bridge": false,
+   "mention_has_answer": false
+  }
+ },
+ {
+  "id": "tp-0419",
+  "family": "person",
+  "subject": "Queen Victoria",
+  "second_relation": "was born in the year",
+  "A": {
+   "first_relation": "husband of",
+   "twohop": "The husband of Queen Victoria was born in the year",
+   "onehop": "The husband of Queen Victoria is",
+   "desc": "The husband of Queen Victoria",
+   "bridge": "Albert",
+   "bridge_aliases": [
+    "Prince Albert",
+    "Albert",
+    "Albert of Saxe-Coburg and Gotha"
+   ],
+   "answer": "1819",
+   "answer_aliases": [
+    "1819"
+   ],
+   "named": "The husband of Queen Victoria is Prince Albert. The husband of Queen Victoria was born in the year",
+   "bridge_tok": 16993,
+   "bridge_single": true,
+   "bridge_nf": "albert"
+  },
+  "B": {
+   "first_relation": "eldest son of",
+   "twohop": "The eldest son of Queen Victoria was born in the year",
+   "onehop": "The eldest son of Queen Victoria is",
+   "desc": "The eldest son of Queen Victoria",
+   "bridge": "Edward VII",
+   "bridge_aliases": [
+    "Edward VII",
+    "Edward"
+   ],
+   "answer": "1841",
+   "answer_aliases": [
+    "1841"
+   ],
+   "named": "The eldest son of Queen Victoria is Edward VII. The eldest son of Queen Victoria was born in the year",
+   "bridge_tok": 21217,
+   "bridge_single": false,
+   "bridge_nf": "edward"
+  },
+  "mention": "The long reign of Queen Victoria began in the year",
+  "confidence": "high",
+  "note": "",
+  "half": "B",
+  "both_single": false,
+  "gen": {
+   "onehopA": " known as ___\nA. Prince Albert\nB. King",
+   "onehopB": " known as ___?\nA. Edward VII\nB.",
+   "twohopA": " 1819. In which year was he born",
+   "twohopB": " 1841. In what year was he born",
+   "mention": " 1837. In which year did her reign",
+   "top5A": [
+    " ",
+    " that",
+    " $",
+    " of",
+    " when"
+   ],
+   "top5B": [
+    " ",
+    " $",
+    " that",
+    " of",
+    " when"
+   ],
+   "mention_has_bridge": false,
+   "mention_has_answer": false
+  }
+ }
+]
