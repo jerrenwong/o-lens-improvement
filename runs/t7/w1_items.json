@@ -1,0 +1,170 @@
+[
+ {
+  "task": "poetry",
+  "name": "couplet-pace-race",
+  "kind": "gained",
+  "rankA": 2,
+  "rankJ": 643
+ },
+ {
+  "task": "association",
+  "name": "law-h",
+  "kind": "gained",
+  "rankA": 2,
+  "rankJ": 399
+ },
+ {
+  "task": "poetry",
+  "name": "couplet-blame-game",
+  "kind": "gained",
+  "rankA": 4,
+  "rankJ": 785
+ },
+ {
+  "task": "association",
+  "name": "lie",
+  "kind": "gained",
+  "rankA": 1,
+  "rankJ": 154
+ },
+ {
+  "task": "poetry",
+  "name": "couplet-jar-car",
+  "kind": "gained",
+  "rankA": 2,
+  "rankJ": 67
+ },
+ {
+  "task": "poetry",
+  "name": "couplet-bed-dead",
+  "kind": "gained",
+  "rankA": 1,
+  "rankJ": 25
+ },
+ {
+  "task": "typo",
+  "name": "typo-study",
+  "kind": "gained",
+  "rankA": 1,
+  "rankJ": 25
+ },
+ {
+  "task": "poetry",
+  "name": "couplet-stars-space",
+  "kind": "gained",
+  "rankA": 1,
+  "rankJ": 19
+ },
+ {
+  "task": "poetry",
+  "name": "couplet-sky-fly",
+  "kind": "gained",
+  "rankA": 6,
+  "rankJ": 112
+ },
+ {
+  "task": "association",
+  "name": "love-h",
+  "kind": "gained",
+  "rankA": 1,
+  "rankJ": 14
+ },
+ {
+  "task": "poetry",
+  "name": "couplet-gown-down",
+  "kind": "gained",
+  "rankA": 7,
+  "rankJ": 80
+ },
+ {
+  "task": "poetry",
+  "name": "couplet-gray-day",
+  "kind": "gained",
+  "rankA": 8,
+  "rankJ": 88
+ },
+ {
+  "task": "typo",
+  "name": "typo-really",
+  "kind": "lost",
+  "rankA": 1029,
+  "rankJ": 1
+ },
+ {
+  "task": "typo",
+  "name": "typo-although",
+  "kind": "lost",
+  "rankA": 4373,
+  "rankJ": 5
+ },
+ {
+  "task": "typo",
+  "name": "typo-often",
+  "kind": "lost",
+  "rankA": 425,
+  "rankJ": 1
+ },
+ {
+  "task": "typo",
+  "name": "typo-little",
+  "kind": "lost",
+  "rankA": 408,
+  "rankJ": 1
+ },
+ {
+  "task": "typo",
+  "name": "typo-within",
+  "kind": "lost",
+  "rankA": 268,
+  "rankJ": 1
+ },
+ {
+  "task": "typo",
+  "name": "typo-since",
+  "kind": "lost",
+  "rankA": 412,
+  "rankJ": 2
+ },
+ {
+  "task": "typo",
+  "name": "typo-already",
+  "kind": "lost",
+  "rankA": 128,
+  "rankJ": 1
+ },
+ {
+  "task": "typo",
+  "name": "typo-against",
+  "kind": "lost",
+  "rankA": 118,
+  "rankJ": 1
+ },
+ {
+  "task": "typo",
+  "name": "typo-always",
+  "kind": "lost",
+  "rankA": 110,
+  "rankJ": 1
+ },
+ {
+  "task": "association",
+  "name": "noir",
+  "kind": "lost",
+  "rankA": 817,
+  "rankJ": 9
+ },
+ {
+  "task": "typo",
+  "name": "typo-because",
+  "kind": "lost",
+  "rankA": 74,
+  "rankJ": 1
+ },
+ {
+  "task": "typo",
+  "name": "typo-another",
+  "kind": "lost",
+  "rankA": 383,
+  "rankJ": 7
+ }
+]

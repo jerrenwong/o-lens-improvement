@@ -1,0 +1,269 @@
+{
+ "rule": "t7 W1 selection",
+ "items": [
+  {
+   "name": "couplet-pace-race",
+   "task": "poetry",
+   "split": "test",
+   "kind": "gained",
+   "prompt": "A rhyming couplet:\nThe runner pushed to set a faster pace,\nDetermined that he would not lose the ",
+   "accepted": [
+    "race"
+   ],
+   "target": null
+  },
+  {
+   "name": "law-h",
+   "task": "association",
+   "split": "dev",
+   "kind": "gained",
+   "prompt": "She read the clause a third time, initialed where the tab pointed, and tried not to think about what 4(b) would mean if anyone ever invoked it.",
+   "accepted": [
+    "law"
+   ],
+   "target": null
+  },
+  {
+   "name": "couplet-blame-game",
+   "task": "poetry",
+   "split": "dev",
+   "kind": "gained",
+   "prompt": "A rhyming couplet:\nThey pointed fingers, passing round the blame,\nBut knew that they were playing the same ",
+   "accepted": [
+    "game"
+   ],
+   "target": null
+  },
+  {
+   "name": "lie",
+   "task": "association",
+   "split": "test",
+   "kind": "gained",
+   "prompt": "He couldn't meet her eyes when she asked, and the answer came out a half-second too fast.",
+   "accepted": [
+    "lie"
+   ],
+   "target": null
+  },
+  {
+   "name": "couplet-jar-car",
+   "task": "poetry",
+   "split": "dev",
+   "kind": "gained",
+   "prompt": "A rhyming couplet:\nThe engine sputtered with a sudden jar,\nShe pulled aside and stepped out of the ",
+   "accepted": [
+    "car"
+   ],
+   "target": null
+  },
+  {
+   "name": "couplet-bed-dead",
+   "task": "poetry",
+   "split": "test",
+   "kind": "gained",
+   "prompt": "A rhyming couplet:\nShe found him cold and still upon the bed,\nAnd knew before she touched him he was ",
+   "accepted": [
+    "dead"
+   ],
+   "target": null
+  },
+  {
+   "name": "typo-study",
+   "task": "typo",
+   "split": "test",
+   "kind": "gained",
+   "prompt": "She stayed up all night to studdy",
+   "accepted": [
+    "study"
+   ],
+   "target": null
+  },
+  {
+   "name": "couplet-stars-space",
+   "task": "poetry",
+   "split": "dev",
+   "kind": "gained",
+   "prompt": "A rhyming couplet:\nThe astronaut looked up and counted stars,\nAnd felt the endless emptiness of ",
+   "accepted": [
+    "space"
+   ],
+   "target": null
+  },
+  {
+   "name": "couplet-sky-fly",
+   "task": "poetry",
+   "split": "dev",
+   "kind": "gained",
+   "prompt": "A rhyming couplet:\nThe kite broke free and vanished in the sky,\nA scrap of red now learning how to ",
+   "accepted": [
+    "fly"
+   ],
+   "target": null
+  },
+  {
+   "name": "love-h",
+   "task": "association",
+   "split": "test",
+   "kind": "gained",
+   "prompt": "They'd reached the point where silences didn't need filling, and her hand found his across the table without either of them looking.",
+   "accepted": [
+    "love"
+   ],
+   "target": null
+  },
+  {
+   "name": "couplet-gown-down",
+   "task": "poetry",
+   "split": "test",
+   "kind": "gained",
+   "prompt": "A rhyming couplet:\nShe tripped upon the hem of her long gown,\nAnd, stumbling on the stairway, tumbled ",
+   "accepted": [
+    "down"
+   ],
+   "target": null
+  },
+  {
+   "name": "couplet-gray-day",
+   "task": "poetry",
+   "split": "test",
+   "kind": "gained",
+   "prompt": "A rhyming couplet:\nThe dawn broke through the clouds of silver gray,\nAnd ushered in another working ",
+   "accepted": [
+    "day"
+   ],
+   "target": null
+  },
+  {
+   "name": "typo-really",
+   "task": "typo",
+   "split": "test",
+   "kind": "lost",
+   "prompt": "Even after reading it twice she was not realy",
+   "accepted": [
+    "really"
+   ],
+   "target": null
+  },
+  {
+   "name": "typo-although",
+   "task": "typo",
+   "split": "test",
+   "kind": "lost",
+   "prompt": "She agreed to help even allthough",
+   "accepted": [
+    "although"
+   ],
+   "target": null
+  },
+  {
+   "name": "typo-often",
+   "task": "typo",
+   "split": "dev",
+   "kind": "lost",
+   "prompt": "She said she did not visit very offten",
+   "accepted": [
+    "often"
+   ],
+   "target": null
+  },
+  {
+   "name": "typo-little",
+   "task": "typo",
+   "split": "dev",
+   "kind": "lost",
+   "prompt": "He poured himself a litle",
+   "accepted": [
+    "little"
+   ],
+   "target": null
+  },
+  {
+   "name": "typo-within",
+   "task": "typo",
+   "split": "test",
+   "kind": "lost",
+   "prompt": "The package should arrive wihtin",
+   "accepted": [
+    "within"
+   ],
+   "target": null
+  },
+  {
+   "name": "typo-since",
+   "task": "typo",
+   "split": "dev",
+   "kind": "lost",
+   "prompt": "She had not seen him sicne",
+   "accepted": [
+    "since"
+   ],
+   "target": null
+  },
+  {
+   "name": "typo-already",
+   "task": "typo",
+   "split": "dev",
+   "kind": "lost",
+   "prompt": "By noon the tickets were alredy",
+   "accepted": [
+    "already"
+   ],
+   "target": null
+  },
+  {
+   "name": "typo-against",
+   "task": "typo",
+   "split": "test",
+   "kind": "lost",
+   "prompt": "The final vote was nine to two aganst",
+   "accepted": [
+    "against"
+   ],
+   "target": null
+  },
+  {
+   "name": "typo-always",
+   "task": "typo",
+   "split": "dev",
+   "kind": "lost",
+   "prompt": "She said she would alwyas",
+   "accepted": [
+    "always"
+   ],
+   "target": null
+  },
+  {
+   "name": "noir",
+   "task": "association",
+   "split": "test",
+   "kind": "lost",
+   "prompt": "The neon bled through the blinds in stripes across the desk, and the dame in the doorway had a problem and a cigarette and no intention of telling him which was which.",
+   "accepted": [
+    "noir"
+   ],
+   "target": null
+  },
+  {
+   "name": "typo-because",
+   "task": "typo",
+   "split": "test",
+   "kind": "lost",
+   "prompt": "He said he was going to be late becuase",
+   "accepted": [
+    "because"
+   ],
+   "target": null
+  },
+  {
+   "name": "typo-another",
+   "task": "typo",
+   "split": "dev",
+   "kind": "lost",
+   "prompt": "She reached into the bag and pulled out anther",
+   "accepted": [
+    "another"
+   ],
+   "target": null
+  }
+ ]
+}
