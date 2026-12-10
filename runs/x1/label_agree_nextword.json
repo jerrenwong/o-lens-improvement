@@ -1,0 +1,94 @@
+{
+ "label": "nextword",
+ "rule": "top-1 over word tokens (f4 rule) of the final norm + LM head of the stored state; real next = pool cont_ids[0]; norm = st1 NORM word groups",
+ "all_val_ids": {
+  "n": 2000,
+  "nextword_eq_real_next_exact": 0.13650000095367432,
+  "nextword_eq_real_next_norm": 0.15000000596046448,
+  "nextword_eq_unstated_exact": 0.273499995470047,
+  "nextword_eq_unstated_norm": 0.27649998664855957,
+  "unstated_eq_real_next_norm": 0.0729999989271164
+ },
+ "unstated_valid": {
+  "n": 1982,
+  "nextword_eq_real_next_exact": 0.1372351199388504,
+  "nextword_eq_real_next_norm": 0.15085771679878235,
+  "nextword_eq_unstated_exact": 0.2739656865596771,
+  "nextword_eq_unstated_norm": 0.27699294686317444,
+  "unstated_eq_real_next_norm": 0.07366296648979187
+ },
+ "examples": [
+  {
+   "id": 0,
+   "real": " he",
+   "nextword": " he",
+   "unstated": " he"
+  },
+  {
+   "id": 1,
+   "real": " Max",
+   "nextword": " glasses",
+   "unstated": " what"
+  },
+  {
+   "id": 2,
+   "real": ":",
+   "nextword": " woj",
+   "unstated": " civil"
+  },
+  {
+   "id": 3,
+   "real": " Most",
+   "nextword": " Grove",
+   "unstated": " baseball"
+  },
+  {
+   "id": 4,
+   "real": "\n\n",
+   "nextword": " cielo",
+   "unstated": " seven"
+  },
+  {
+   "id": 5,
+   "real": " They",
+   "nextword": " together",
+   "unstated": " trees"
+  },
+  {
+   "id": 6,
+   "real": " It",
+   "nextword": " The",
+   "unstated": " the"
+  },
+  {
+   "id": 7,
+   "real": "ł",
+   "nextword": " ł",
+   "unstated": " P"
+  },
+  {
+   "id": 8,
+   "real": " The",
+   "nextword": " models",
+   "unstated": " costumes"
+  },
+  {
+   "id": 9,
+   "real": "2",
+   "nextword": " Portugal",
+   "unstated": " population"
+  },
+  {
+   "id": 10,
+   "real": " XX",
+   "nextword": " lat",
+   "unstated": " depression"
+  },
+  {
+   "id": 11,
+   "real": " Perth",
+   "nextword": " Lord",
+   "unstated": " Lord"
+  }
+ ]
+}

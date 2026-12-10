@@ -1,0 +1,24 @@
+{
+ "A_nextword_stored_vs_alone": {
+  "n": 8,
+  "min_cos": 0.999430239200592,
+  "max_abs": 1.5,
+  "top1w_same": 0.75,
+  "top10_overlap": 0.9875
+ },
+ "B_unstated_stored_vs_alone": {
+  "n": 8,
+  "min_cos": 0.9994562864303589,
+  "max_abs": 1.0,
+  "top1w_same": 0.875,
+  "top10_overlap": 0.975
+ },
+ "C_unstated_stored_vs_recomputed_fill32": {
+  "n": 500,
+  "min_cos": 0.9972749352455139,
+  "max_abs": 2.25,
+  "top1w_same": 0.9639999866485596,
+  "top10_overlap": 0.982
+ },
+ "pass": true
+}
