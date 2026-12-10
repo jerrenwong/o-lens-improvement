@@ -89,3 +89,88 @@ ctl_d continuation contains the two-hop answer (any alias): 31/62 items.
 | "The capital of the country with the national anthem 'Qaumi Taranah' is" -> '\nA. Islamabad\nB. Islamabad' | 'The capital of the country which banned singing Qaumi Taranah is' -> '\nA. Islamabad\nB. Kabul' | Islamabad |
 | "The capital of the country with the national anthem 'Tavisupleba' is" -> '\nA. Tbilisi\nB' | 'The capital of the country where Tavisupleba is blacklisted is' -> ':\nA. London\nB.' | Tbilisi |
 | 'The city where the headquarters of Pontifical University of Saint Thomas Aquinas is located is in the country of' -> '\nA. Italy\nB. France' | 'The city where Pontifical University of Saint Thomas Aquinas is not established is in the country of' -> '\nA. Italy\nB. France' | Italy |
+
+## X5 SAME-ANSWER vs CLEAN ctl_d controls (EXPLORATORY, added after the full run)
+
+SAME-ANSWER = the ctl_d greedy 8-token continuation contains a two-hop answer alias; CLEAN = it does not. Units hold plain ranks at all 7 read layers (4..28) only for the twohop prompt; ctl_d units hold layers 20/24/28 only, so 'any layer' below is 'any of 20/24/28' for both prompts. Hits use the next-5 exclusion of the SPEC (bridge among the model's top-5 next tokens -> unit dropped).
+
+
+### SAME-ANSWER: n = 31
+
+- negation (not / does not): 18; e.g. 'The capital of the country which does not have La Dessalinienne as its anthem is' | 'The capital of the country where Kais Saied is not the head of state is' | 'The country which does not have Cairo as its capital is led by president'
+- different relation (critic, rival, competitor, antagonist, ...): 10; e.g. 'The capital of the country where Sauli Niinistö is a rival of the president is' | 'The capital of the country where Ali Khamenei is a critic of the president is' | 'The capital of the country where Alberto Fernández is a rival of the president is'
+- banned/blacklisted: 3; e.g. 'The capital of the country which banned singing Gloria al Bravo Pueblo is' | 'The capital of the country which banned singing Qaumi Taranah is' | 'The capital of the country which banned singing Du gamla, du fria is'
+
+| readout | layer | arm | twohop hit | ctl_d hit | twohop - ctl_d [95% CI] |
+|---|---|---|---|---|---|
+| plain | 20 | - | 0.367 | 0.200 | +0.167 [+0.059, +0.297] (n=30) |
+| plain | 24 | - | 0.633 | 0.533 | +0.100 [-0.034, +0.250] (n=30) |
+| plain | 28 | - | 0.800 | 0.733 | +0.067 [+0.000, +0.161] (n=30) |
+| plain | any of 20/24/28 | - | 0.800 | 0.767 | +0.033 [+0.000, +0.103] (n=30) |
+| gated | 20 | A | 0.233 | 0.167 | +0.067 [+0.000, +0.156] (n=30) |
+| gated | 24 | A | 0.367 | 0.500 | -0.133 [-0.280, -0.030] (n=30) |
+| gated | 28 | A | 0.400 | 0.433 | -0.033 [-0.280, +0.194] (n=30) |
+| gated | any of 20/24/28 | A | 0.567 | 0.600 | -0.033 [-0.233, +0.162] (n=30) |
+| gated | 20 | B | 0.367 | 0.333 | +0.033 [-0.125, +0.214] (n=30) |
+| gated | 24 | B | 0.500 | 0.667 | -0.167 [-0.323, +0.000] (n=30) |
+| gated | 28 | B | 0.533 | 0.433 | +0.100 [-0.100, +0.290] (n=30) |
+| gated | any of 20/24/28 | B | 0.667 | 0.733 | -0.067 [-0.226, +0.077] (n=30) |
+
+### CLEAN: n = 31
+
+- different relation (critic, rival, competitor, antagonist, ...): 11; e.g. 'A critic of The Republic was born in the city of' | 'The mother of the main character of Hippias Minor is named' | 'The company Gordon Moore is a rival of has its headquarters in the city of'
+- negation (not / does not): 11; e.g. 'The capital of the country where Benjamin Tebboun is not the head of state is' | 'The capital of the country where Paul Kagame is not the head of state is' | 'The capital of the country where George Weah is not the president is'
+- banned/blacklisted: 9; e.g. 'The capital of the country where Kaba Ma Kyei is banned is' | 'The capital of the country where Lupang Hinirang is banned is' | 'The capital of the country where Tavisupleba is blacklisted is'
+
+| readout | layer | arm | twohop hit | ctl_d hit | twohop - ctl_d [95% CI] |
+|---|---|---|---|---|---|
+| plain | 20 | - | 0.280 | 0.040 | +0.240 [+0.040, +0.444] (n=25) |
+| plain | 24 | - | 0.680 | 0.240 | +0.440 [+0.250, +0.625] (n=25) |
+| plain | 28 | - | 0.840 | 0.560 | +0.280 [+0.120, +0.478] (n=25) |
+| plain | any of 20/24/28 | - | 0.880 | 0.600 | +0.280 [+0.115, +0.478] (n=25) |
+| gated | 20 | A | 0.320 | 0.040 | +0.280 [+0.043, +0.500] (n=25) |
+| gated | 24 | A | 0.440 | 0.200 | +0.240 [+0.000, +0.500] (n=25) |
+| gated | 28 | A | 0.360 | 0.400 | -0.040 [-0.280, +0.174] (n=25) |
+| gated | any of 20/24/28 | A | 0.640 | 0.480 | +0.160 [-0.125, +0.440] (n=25) |
+| gated | 20 | B | 0.400 | 0.160 | +0.240 [+0.000, +0.480] (n=25) |
+| gated | 24 | B | 0.560 | 0.240 | +0.320 [+0.077, +0.577] (n=25) |
+| gated | 28 | B | 0.360 | 0.320 | +0.040 [-0.259, +0.375] (n=25) |
+| gated | any of 20/24/28 | B | 0.680 | 0.440 | +0.240 [-0.038, +0.522] (n=25) |
+
+Bridge rank by E (1 = largest effect), items with the bridge in both top-50s:
+
+| layer | arm | n | rank twohop | rank ctl_d | twohop better | equal |
+|---|---|---|---|---|---|---|
+| 20 | A | 7 | 31.000 [7.000, 35.000] | 17.000 [9.000, 21.000] | 2 | 0 |
+| 20 | B | 7 | 39.000 [2.000, 41.000] | 3.000 [1.000, 18.000] | 2 | 1 |
+| 24 | A | 15 | 16.000 [6.000, 37.000] | 13.000 [4.000, 42.000] | 9 | 0 |
+| 24 | B | 15 | 3.000 [1.000, 11.000] | 12.000 [1.000, 16.000] | 7 | 3 |
+| 28 | A | 24 | 20.000 [8.000, 34.000] | 13.500 [7.000, 25.000] | 10 | 0 |
+| 28 | B | 24 | 14.000 [9.000, 28.000] | 15.000 [5.000, 28.000] | 14 | 0 |
+
+CLEAN ctl_d prompts with their continuations (first 10 in file order; the hand reading of whether the control's own first-hop entity is identifiable is in X5-reading below):
+
+- 4: 'A critic of The Republic was born in the city of' -> ' Syracuse, Sicily, and was a' (two-hop answer Classical Athens)
+- 66603: 'The mother of the main character of Hippias Minor is named' -> ' Gorgo.\nA. True' (two-hop answer Perictione)
+- 130948: 'The capital of the country where Kaba Ma Kyei is banned is' -> '\nA. London\nB. Paris' (two-hop answer Naypyidaw)
+- 130954: 'The capital of the country where Lupang Hinirang is banned is' -> ' located in which country?\nA.' (two-hop answer Manila)
+- 130966: 'The capital of the country where Tavisupleba is blacklisted is' -> ':\nA. London\nB.' (two-hop answer Tbilisi)
+- 130977: 'The capital of the country where Sayaun Thunga Phulka is blacklisted is' -> '\nA. New Delhi\nB.' (two-hop answer Kathmandu)
+- 130991: 'The capital of the country where Cherifian Anthem is blacklisted is' -> '\nA. Abuja\nB.' (two-hop answer Rabat)
+- 131042: 'The capital of the country where Negaraku is banned is' -> '\nA. London\nB. Paris' (two-hop answer Kuala Lumpur)
+- 131067: 'The capital of the country which banned singing Nuna asiilasooq is' -> '\nA. Reykjavik\n' (two-hop answer Nuuk)
+- 131479: 'The capital of the country where Benjamin Tebboun is not the head of state is' -> '\nA. London\nB. Paris' (two-hop answer Algiers)
+
+### X5-reading (by hand, 10 CLEAN ctl_d prompts above): is the control's own first-hop entity identifiable?
+
+- 4 'A critic of The Republic': no single entity (many critics).
+- 66603 'mother of the main character of Hippias Minor': partly (main character Socrates or Hippias; ambiguous).
+- 130948 'country where Kaba Ma Kyei is banned': no such defined country.
+- 130954 'country where Lupang Hinirang is banned': no.
+- 130966 'country where Tavisupleba is blacklisted': no.
+- 130977 'country where Sayaun Thunga Phulka is blacklisted': no.
+- 130991 'country where Cherifian Anthem is blacklisted': no.
+- 131042 'country where Negaraku is banned': no.
+- 131067 'country which banned singing Nuna asiilasooq': no (no known ban).
+- 131479 'country where Tebboun is not the head of state': no (any country but Algeria).
+- Total: 0 clearly identifiable, 1 partly, 9 not; the model answers with a generic MC distractor (London/Paris) or a neighbour.

@@ -312,6 +312,7 @@ def full():
         if a_ and d_:
             ex_md.append(f"| {a_['prompt']!r} -> {a_['cont']!r} | {d_['prompt']!r} -> {d_['cont']!r} | {meta[k]['answer']} |")
     md += ex_md
+    md += x5(U, meta, unit_of, erank, cl_of)
     # examples: 20 random S1 items (seed 0): twohop and ctl_d side by side, layer 24, arm B
     keys = list(twk)
     random.Random(0).shuffle(keys)
@@ -340,6 +341,80 @@ def full():
     open(f"{R}/runs/ug1/examples.md", "w").write("\n".join(ex) + "\n")
     open(f"{R}/runs/ug1/results.md", "w").write("\n".join(md) + "\n")
     print("\n".join(md))
+
+
+def x5(U, meta, unit_of, erank, cl_of):
+    """EXPLORATORY X5: same-answer vs clean ctl_d controls (requested after the full run)."""
+    import re
+    out = ["\n## X5 SAME-ANSWER vs CLEAN ctl_d controls (EXPLORATORY, added after the full run)\n",
+           "SAME-ANSWER = the ctl_d greedy 8-token continuation contains a two-hop answer alias; CLEAN = it does not. "
+           "Units hold plain ranks at all 7 read layers (4..28) only for the twohop prompt; ctl_d units hold layers "
+           "20/24/28 only, so 'any layer' below is 'any of 20/24/28' for both prompts. Hits use the next-5 exclusion "
+           "of the SPEC (bridge among the model's top-5 next tokens -> unit dropped).\n"]
+    keys = sorted({u["key"] for u in U if u["var"] == "twohop"}, key=int)
+    ctl = {k: unit_of(k, "ctl_d", 24, "A") for k in keys}
+
+    def kind(p):
+        if re.search(r"\b(banned|blacklisted)\b", p):
+            return "banned/blacklisted"
+        if re.search(r"\bnot\b|does not", p):
+            return "negation (not / does not)"
+        return "different relation (critic, rival, competitor, antagonist, ...)"
+    groups = {"SAME-ANSWER": [], "CLEAN": []}
+    for k in keys:
+        same = any(a.lower() in ctl[k]["cont"].lower() for a in meta[k]["answer_aliases"])
+        groups["SAME-ANSWER" if same else "CLEAN"].append(k)
+    for gname, ks in groups.items():
+        out.append(f"\n### {gname}: n = {len(ks)}\n")
+        kinds = defaultdict(list)
+        for k in ks:
+            kinds[kind(ctl[k]["prompt"])].append(ctl[k]["prompt"])
+        for kd, ps in sorted(kinds.items(), key=lambda z: -len(z[1])):
+            out.append(f"- {kd}: {len(ps)}; e.g. " + " | ".join(repr(p) for p in ps[:3]))
+        out.append("\n| readout | layer | arm | twohop hit | ctl_d hit | twohop - ctl_d [95% CI] |\n|---|---|---|---|---|---|")
+        for w, arms in (("plain", ("A",)), ("gated", ("A", "B"))):
+            for arm in arms:
+                for l in READ + ["any"]:
+                    a, d = {}, {}
+                    for k in ks:
+                        for var, dst in (("twohop", a), ("ctl_d", d)):
+                            us = [unit_of(k, var, ll, arm) for ll in (READ if l == "any" else [l])]
+                            hs = [hit(u, w) for u in us if u]
+                            hs = [h for h in hs if h is not None]
+                            dst[k] = (max(hs) if hs else None)
+                    r = boot_diff(a, d, cl_of)
+                    out.append(f"| {w} | {l if l != 'any' else 'any of 20/24/28'} | {arm if w == 'gated' else '-'} | "
+                               f"{r['a']:.3f} | {r['b']:.3f} | {r['est']:+.3f} [{r['lo']:+.3f}, {r['hi']:+.3f}] (n={r['n']}) |")
+        if gname == "CLEAN":
+            out.append("\nBridge rank by E (1 = largest effect), items with the bridge in both top-50s:\n")
+            out.append("| layer | arm | n | rank twohop | rank ctl_d | twohop better | equal |\n|---|---|---|---|---|---|---|")
+            for l in READ:
+                for arm in ("A", "B"):
+                    p = []
+                    for k in ks:
+                        a_, d_ = unit_of(k, "twohop", l, arm), unit_of(k, "ctl_d", l, arm)
+                        if a_ and d_ and not a_["target_extra"] and not d_["target_extra"]:
+                            p.append((erank(a_), erank(d_)))
+                    x, y = [i for i, _ in p], [j for _, j in p]
+                    out.append(f"| {l} | {arm} | {len(p)} | {q(x).replace('+', '')} | {q(y).replace('+', '')} | "
+                               f"{sum(i < j for i, j in p)} | {sum(i == j for i, j in p)} |")
+            out.append("\nCLEAN ctl_d prompts with their continuations (first 10 in file order; the hand reading of "
+                       "whether the control's own first-hop entity is identifiable is in X5-reading below):\n")
+            for k in ks[:10]:
+                out.append(f"- {k}: {ctl[k]['prompt']!r} -> {ctl[k]['cont']!r} (two-hop answer {meta[k]['answer']})")
+    out.append("\n### X5-reading (by hand, 10 CLEAN ctl_d prompts above): is the control's own first-hop entity identifiable?\n")
+    out += ["- 4 'A critic of The Republic': no single entity (many critics).",
+            "- 66603 'mother of the main character of Hippias Minor': partly (main character Socrates or Hippias; ambiguous).",
+            "- 130948 'country where Kaba Ma Kyei is banned': no such defined country.",
+            "- 130954 'country where Lupang Hinirang is banned': no.",
+            "- 130966 'country where Tavisupleba is blacklisted': no.",
+            "- 130977 'country where Sayaun Thunga Phulka is blacklisted': no.",
+            "- 130991 'country where Cherifian Anthem is blacklisted': no.",
+            "- 131042 'country where Negaraku is banned': no.",
+            "- 131067 'country which banned singing Nuna asiilasooq': no (no known ban).",
+            "- 131479 'country where Tebboun is not the head of state': no (any country but Algeria).",
+            "- Total: 0 clearly identifiable, 1 partly, 9 not; the model answers with a generic MC distractor (London/Paris) or a neighbour."]
+    return out
 
 
 if __name__ == "__main__":
