@@ -220,7 +220,9 @@ def question_pass(model, tok, ex, last, d, inprompt):
                         XP[l][r] = rec[l][k, p].half().cpu()
             del rec
     match = torch.tensor([[seqs[j][i] for i in pp] == ex[j]["prefix_ids"] for j, (_, pp) in enumerate(enc)])
-    out = dict(Ta=Ta, n_ptok=torch.tensor([len(pp) for _, pp in enc]), match=match, prompt0=tok.decode(seqs[0]))
+    match1 = torch.tensor([[seqs[j][i] for i in pp][1:] == ex[j]["prefix_ids"][1:] for j, (_, pp) in enumerate(enc)])
+    same_n = torch.tensor([len(pp) == len(ex[j]["prefix_ids"]) for j, (_, pp) in enumerate(enc)])
+    out = dict(Ta=Ta, match1=match1, same_n=same_n, n_ptok=torch.tensor([len(pp) for _, pp in enc]), match=match, prompt0=tok.decode(seqs[0]))
     if inprompt:
         out.update(XP=XP, rowP_ex=torch.tensor([j for j, _ in rows]), rowP_pos=torch.tensor([k for _, k in rows]))
     return out
@@ -293,18 +295,24 @@ def main():
             for l in LAY:
                 torch.save(q["XP"][l], f"{cd}/XP_L{l}.pt")
             torch.save(dict(ids=[e["id"] for e in ex], row_ex=q["rowP_ex"], row_pos=q["rowP_pos"], n_ptok=q["n_ptok"],
-                            match=q["match"], layers=LAY), f"{cd}/metaP.pt")
+                            match=q["match"], match1=q["match1"], same_n=q["same_n"], layers=LAY), f"{cd}/metaP.pt")
         if need_main:
             torch.save(q["Ta"], f"{cd}/T_asked.pt")
             torch.save(dict(ids=[e["id"] for e in ex], P=torch.tensor([len(e["prefix_ids"]) for e in ex]),
                             row_ex=r["row_ex"], row_pos=r["row_pos"], valid=valid, asked_top1=top1.cpu(),
-                            n_ptok=q["n_ptok"], match=q["match"], tokens=args.tokens, layers=LAY, last_block=last,
+                            n_ptok=q["n_ptok"], match=q["match"], match1=q["match1"], same_n=q["same_n"], tokens=args.tokens, layers=LAY, last_block=last,
                             model=args.model), f"{cd}/meta.pt")
         if DEV == "cuda":
             tm["peak_mem_gb"] = torch.cuda.max_memory_allocated() / 2 ** 30
         tm.update(n=len(ex), rows=int(len(r["row_ex"])) if need_main else None, valid=int(valid.sum()),
-                  prompt_tok_match=float(q["match"].float().mean()))
+                  prompt_tok_match=float(q["match"].float().mean()),
+                  prompt_tok_match_from1=float(q["match1"].float().mean()),  # in-prompt tokens[1:] == raw prefix[1:]
+                  prompt_same_ntok=float(q["same_n"].float().mean()))
         timing[os.path.basename(cd) + ("" if need_main else "_P")] = tm
+        ch = [v for k, v in timing.items() if k != "summary" and "prompt_tok_match_from1" in v]
+        nt = sum(v["n"] for v in ch)
+        timing["summary"] = dict(n=nt, **{k: sum(v[k] * v["n"] for v in ch) / max(1, nt) for k in
+                                          ("prompt_tok_match_from1", "prompt_same_ntok", "prompt_tok_match")})
         json.dump(timing, open(tim_f, "w"), indent=1)
         if c0 == args.ids_from // CH * CH:
             log(f"   example question prompt: {q['prompt0']!r}")

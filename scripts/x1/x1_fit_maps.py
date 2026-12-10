@@ -14,7 +14,7 @@ Targets (--target): next_end (final-block state at the last prefix token), next_
   mean final-block state over the token and the next 32; distribution = the collected mean of the 33 next-token
   distributions), asked (final-block state at the last token of the "Unstated word:" prompt).
 Examples: size n = the first n ids of runs/x1/ids_train_<tag>.json, draw k = ids [k*n, (k+1)*n). SMALL-SIZE RULE (all
-  sizes): validation = 20% of the n examples (split by example, seed 0), used for the ridge penalty and early stopping;
+  sizes): validation = min(20% of the n examples, 2,000) (split by example, seed 0), used for the ridge penalty and early stopping;
   validation KL during training is computed on at most --val-cap rows (a fixed random subset; all rows when fewer).
 Variants (--variant, file suffix):
   (default)   inputs = every collected prefix token (index >= 3) -> files ...__ridge.pt and ...__ce.pt
@@ -258,6 +258,7 @@ class Fit:
         self.I, self.P = I.long().to(DEV), P.float().to(DEV)
         self.Hp = torch.where(self.P > 0, self.P * self.P.clamp_min(1e-30).log(), torch.zeros_like(self.P)).sum(-1)
         self.tr, self.va, self.sub, self.full = tr, va, sub, full
+        self.edges = []
 
     def fwd(self, rows, Pm):
         return (self.X[rows] - Pm["mx"]) @ Pm["W"] + Pm["b"]
@@ -278,8 +279,10 @@ class Fit:
                    for i in range(0, len(rows), 4096)) / len(rows)
 
     @torch.no_grad()
-    def best_tau(self, Pm, rows):
-        """validation KL for each grid temperature (logits computed once per batch)."""
+    def best_tau(self, Pm, rows, taus=None, extend=True):
+        """validation KL for each grid temperature (logits computed once per batch). If the best log-temperature is
+        at an edge of the grid, the grid is extended two steps (0.5 each) that way (logged)."""
+        TAUS = list(taus or globals()["TAUS"])
         tot = torch.zeros(len(TAUS), device=DEV)
         for i in range(0, len(rows), BS):
             r = rows[i:i + BS]
@@ -290,6 +293,14 @@ class Fit:
                 tot[j] += (self.Hp[r] - (self.P[r] * lq).sum(-1)).sum()
         tot /= len(rows)
         j = int(tot.argmin())
+        if extend and j in (0, len(TAUS) - 1):
+            sg = -1 if j == 0 else 1
+            ext = [TAUS[j] + sg * 0.5, TAUS[j] + sg * 1.0]
+            v2, a2 = self.best_tau(Pm, rows, ext, extend=False)
+            log(f"      log-temperature at grid edge {TAUS[j]}; extended {ext}: best {a2 if v2 < tot[j].item() else TAUS[j]}")
+            self.edges.append(dict(kind="logt", edge=TAUS[j], ext=ext))
+            if v2 < tot[j].item():
+                return v2, a2
         return tot[j].item(), TAUS[j]
 
     @torch.no_grad()
@@ -309,15 +320,24 @@ class Fit:
         UtB = U.T @ B
         del G, B
         res = []
-        for g in GRID:
+
+        def ev(g):
             W = (U @ (UtB / (s + g * s.mean())[:, None])).float()
-            Pm = dict(mx=mx, W=W, b=my)
-            v, a = self.best_tau(Pm, self.va)
+            v, a = self.best_tau(dict(mx=mx, W=W, b=my), self.va)
             res.append((v, g, a))
+        for g in GRID:
+            ev(g)
         v, g, a = min(res)
+        if g in (GRID[0], GRID[-1]):  # penalty at a grid edge: two more steps that way (x / 10 or x 3, 10)
+            ext = [g / 10, g / 100] if g == GRID[0] else [g * 3, g * 10]
+            for e in ext:
+                ev(e)
+            log(f"      ridge penalty at grid edge {g:g}; extended {ext}: best {min(res)[1]:g}")
+            self.edges.append(dict(kind="c", edge=g, ext=ext))
+            v, g, a = min(res)
         W = (U @ (UtB / (s + g * s.mean())[:, None])).float()
         Pm = dict(mx=mx, W=W, b=my.clone(), logt=torch.tensor(float(a), device=DEV))
-        return Pm, dict(c=g, val_kl=v, logt=a, kl_by_c=[(r[1], r[0]) for r in res])
+        return Pm, dict(c=g, val_kl=v, logt=a, kl_by_c=[(r[1], r[0]) for r in res], grid_edges=list(self.edges))
 
     def train(self, P0, seed, max_steps, train_tau=True, lr_b=None):
         Pm = {k: v.clone().requires_grad_(k in ("W", "b") or (k == "logt" and train_tau)) for k, v in P0.items()}
@@ -375,7 +395,7 @@ def commit():
 
 def to_file(Pm):
     W = Pm["W"].detach().float()
-    return W.T.contiguous().cpu(), (Pm["b"].detach().float() - Pm["mx"].float() @ W).cpu()
+    return W.T.contiguous().half().cpu(), (Pm["b"].detach().float() - Pm["mx"].float() @ W).half().cpu()  # fp16 on disk
 
 
 def main(a):
@@ -451,7 +471,7 @@ def main(a):
         if not (a.old and a.old_split == "w9"):
             ids_t = torch.tensor(ids)
             perm = torch.randperm(len(ids), generator=torch.Generator().manual_seed(0))
-            nva = max(1, round(0.2 * len(ids)))
+            nva = max(1, min(round(0.2 * len(ids)), 2000))  # min(20% of n, 2,000 examples)
             va_ids = set(ids_t[perm[:nva]].tolist())
             idset = set(ids)
             rows = torch.nonzero(torch.tensor([int(e) in idset for e in data.ex]))[:, 0]

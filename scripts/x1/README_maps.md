@@ -13,7 +13,7 @@ Formats and names: `INTERFACE.md`. Recipe and variants: docstring of `x1_fit_map
 | asked | final-block state, last token of the "Unstated word:" prompt | top-10 word tokens |
 
 - Ridge (c from 8-point grid, chosen by validation KL) -> CE (Adam, batch 256 or full batch, eval/50, patience 6, max 3000).
-- Validation = 20% of the n examples, by example, at every size. Early stopping uses at most 8,192 validation rows.
+- Validation = min(20% of the n examples, 2,000 examples), by example. Penalty or temperature on a grid edge: grid extended two steps (logged in grid_edges). Early stopping uses at most 8,192 validation rows.
 - Both stages saved: `map__<target>__n<N>[_d<k>]__ridge.pt`, `...__ce.pt` (+ `_last`, `_inprompt`, `_shuf`; `__ident`, `__const`).
 
 ## Storage estimate (9B, d = 4096, 7 layers, fp16)
@@ -28,7 +28,7 @@ Per stored token: 7 inputs + T_same + T33 = 9 x 8 KB = 72 KB; per example + T_en
 | last4, whole pool | 100,000 | ~0.38 MB each -> ~38 GB |
 | total | | ~47 GB on /workspace |
 
-Lens files: fp32 W per INTERFACE = 7 x 64 MB = 470 MB per file. The launch script writes ~170 files -> ~80 GB.
+Lens files: fp16 W and b on disk (INTERFACE, 10 Dec) = 7 x 32 MB = 235 MB per file; ~170 files -> ~40 GB.
 
 ## Time estimate (H100, rough; replaced by runs/x1/collect_timing_9b_*.json)
 
