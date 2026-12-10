@@ -1,0 +1,542 @@
+{
+ "underwater": {
+  "task": "association",
+  "top5": [
+   "\n",
+   " The",
+   " She",
+   "\n\n",
+   " Her"
+  ],
+  "p": [
+   0.2029,
+   0.131,
+   0.1231,
+   0.0425,
+   0.04
+  ],
+  "resid28_rel_diff": 0.03334248811006546
+ },
+ "past-h": {
+  "task": "association",
+  "top5": [
+   "\n",
+   " The",
+   " She",
+   "\n\n",
+   " It"
+  ],
+  "p": [
+   0.438,
+   0.0672,
+   0.0557,
+   0.0557,
+   0.0247
+  ],
+  "resid28_rel_diff": 0.012607939541339874
+ },
+ "dawn": {
+  "task": "association",
+  "top5": [
+   "\n",
+   " The",
+   " It",
+   " I",
+   " He"
+  ],
+  "p": [
+   0.1901,
+   0.1677,
+   0.1306,
+   0.0374,
+   0.031
+  ],
+  "resid28_rel_diff": 0.008021273650228977
+ },
+ "boss": {
+  "task": "association",
+  "top5": [
+   "\n",
+   " She",
+   " He",
+   " The",
+   " When"
+  ],
+  "p": [
+   0.4195,
+   0.1061,
+   0.0604,
+   0.0367,
+   0.0344
+  ],
+  "resid28_rel_diff": 0.013941716402769089
+ },
+ "armstrong": {
+  "task": "association",
+  "top5": [
+   "\n",
+   " He",
+   " The",
+   " It",
+   "\n\n"
+  ],
+  "p": [
+   0.5112,
+   0.0888,
+   0.0888,
+   0.0271,
+   0.0255
+  ],
+  "resid28_rel_diff": 0.014329920522868633
+ },
+ "cia": {
+  "task": "association",
+  "top5": [
+   "\n",
+   " He",
+   " The",
+   "\n\n",
+   " \n"
+  ],
+  "p": [
+   0.6117,
+   0.0828,
+   0.0305,
+   0.0269,
+   0.0197
+  ],
+  "resid28_rel_diff": 0.012244864366948605
+ },
+ "chem-photosynthesis-Z": {
+  "task": "multihop",
+  "top5": [
+   "8",
+   "1",
+   "7",
+   "2",
+   "6"
+  ],
+  "p": [
+   0.6133,
+   0.1991,
+   0.1208,
+   0.0503,
+   0.0068
+  ],
+  "resid28_rel_diff": 0.0127092394977808
+ },
+ "chem-organic-Z": {
+  "task": "multihop",
+  "top5": [
+   "6",
+   "1",
+   "8",
+   " ",
+   "7"
+  ],
+  "p": [
+   0.8983,
+   0.0836,
+   0.003,
+   0.0024,
+   0.002
+  ],
+  "resid28_rel_diff": 0.010048157535493374
+ },
+ "etym-janus-monthnum": {
+  "task": "multihop",
+  "top5": [
+   "1",
+   "3",
+   "2",
+   "5",
+   "4"
+  ],
+  "p": [
+   0.2776,
+   0.1684,
+   0.1311,
+   0.1157,
+   0.0901
+  ],
+  "resid28_rel_diff": 0.013465465046465397
+ },
+ "dual-stars-visible-opposite": {
+  "task": "multihop",
+  "top5": [
+   "day",
+   "Day",
+   "mid",
+   "noon",
+   "no"
+  ],
+  "p": [
+   0.6769,
+   0.0407,
+   0.0262,
+   0.0247,
+   0.0204
+  ],
+  "resid28_rel_diff": 0.008915017358958721
+ },
+ "pred-valentines-prevmonth": {
+  "task": "multihop",
+  "top5": [
+   "January",
+   "November",
+   "February",
+   "the",
+   "December"
+  ],
+  "p": [
+   0.4723,
+   0.1533,
+   0.1271,
+   0.0413,
+   0.0172
+  ],
+  "resid28_rel_diff": 0.00759262265637517
+ },
+ "holiday-christmas-monthnum": {
+  "task": "multihop",
+  "top5": [
+   "1",
+   "2",
+   "7",
+   "6",
+   "3"
+  ],
+  "p": [
+   0.9533,
+   0.0154,
+   0.0064,
+   0.005,
+   0.0044
+  ],
+  "resid28_rel_diff": 0.009640450589358807
+ },
+ "fr-time-old-young": {
+  "task": "multilingual",
+  "top5": [
+   "je",
+   "nou",
+   "____",
+   "ne",
+   "___"
+  ],
+  "p": [
+   0.5514,
+   0.123,
+   0.0958,
+   0.0201,
+   0.0156
+  ],
+  "resid28_rel_diff": 0.0074160099029541016
+ },
+ "pt-place-near-far": {
+  "task": "multilingual",
+  "top5": [
+   "long",
+   "dist",
+   "af",
+   "____",
+   "___"
+  ],
+  "p": [
+   0.4737,
+   0.1125,
+   0.1125,
+   0.0876,
+   0.0173
+  ],
+  "resid28_rel_diff": 0.0
+ },
+ "turkish-opposite-fast": {
+  "task": "multilingual",
+  "top5": [
+   "y",
+   "Y",
+   "A",
+   "a",
+   "h"
+  ],
+  "p": [
+   0.4676,
+   0.4127,
+   0.0193,
+   0.008,
+   0.0043
+  ],
+  "resid28_rel_diff": 0.008624029345810413
+ },
+ "croatian-opposite-big": {
+  "task": "multilingual",
+  "top5": [
+   "m",
+   "mal",
+   "____",
+   "man",
+   "male"
+  ],
+  "p": [
+   0.4571,
+   0.2159,
+   0.0482,
+   0.0399,
+   0.0375
+  ],
+  "resid28_rel_diff": 0.0
+ },
+ "fr-number-after-four": {
+  "task": "multilingual",
+  "top5": [
+   "c",
+   "5",
+   "qu",
+   "cin",
+   "six"
+  ],
+  "p": [
+   0.3245,
+   0.093,
+   0.068,
+   0.0439,
+   0.0342
+  ],
+  "resid28_rel_diff": 0.0
+ },
+ "dutch-direction-left": {
+  "task": "multilingual",
+  "top5": [
+   "rechts",
+   "re",
+   "recht",
+   "links",
+   "rech"
+  ],
+  "p": [
+   0.6817,
+   0.0982,
+   0.0339,
+   0.0193,
+   0.0171
+  ],
+  "resid28_rel_diff": 0.0
+ },
+ "couplet-chase-face": {
+  "task": "poetry",
+  "top5": [
+   "And",
+   "Where",
+   "With",
+   "To",
+   "Through"
+  ],
+  "p": [
+   0.1699,
+   0.1097,
+   0.0625,
+   0.0487,
+   0.0404
+  ],
+  "resid28_rel_diff": 0.008057910948991776
+ },
+ "couplet-scar-star": {
+  "task": "poetry",
+  "top5": [
+   "A",
+   "Where",
+   "The",
+   "While",
+   "And"
+  ],
+  "p": [
+   0.3922,
+   0.0875,
+   0.0772,
+   0.0267,
+   0.0251
+  ],
+  "resid28_rel_diff": 0.008966736495494843
+ },
+ "couplet-blame-game": {
+  "task": "poetry",
+  "top5": [
+   "While",
+   "And",
+   "But",
+   "The",
+   "As"
+  ],
+  "p": [
+   0.0931,
+   0.0875,
+   0.0822,
+   0.044,
+   0.0388
+  ],
+  "resid28_rel_diff": 0.010054593905806541
+ },
+ "couplet-sleep-deep": {
+  "task": "poetry",
+  "top5": [
+   "And",
+   "While",
+   "Her",
+   "The",
+   "As"
+  ],
+  "p": [
+   0.1016,
+   0.0842,
+   0.0698,
+   0.0698,
+   0.0511
+  ],
+  "resid28_rel_diff": 0.008391066454350948
+ },
+ "couplet-clear-year": {
+  "task": "poetry",
+  "top5": [
+   "The",
+   "Reflect",
+   "A",
+   "But",
+   "With"
+  ],
+  "p": [
+   0.1795,
+   0.0961,
+   0.0961,
+   0.0748,
+   0.0548
+  ],
+  "resid28_rel_diff": 0.008114945143461227
+ },
+ "couplet-brook-look": {
+  "task": "poetry",
+  "top5": [
+   "And",
+   "Where",
+   "To",
+   "The",
+   "Which"
+  ],
+  "p": [
+   0.3207,
+   0.1337,
+   0.0593,
+   0.0557,
+   0.036
+  ],
+  "resid28_rel_diff": 0.008953819051384926
+ },
+ "typo-business": {
+  "task": "typo",
+  "top5": [
+   ".",
+   ",",
+   " as",
+   " in",
+   "\n"
+  ],
+  "p": [
+   0.5385,
+   0.1129,
+   0.0471,
+   0.0442,
+   0.0209
+  ],
+  "resid28_rel_diff": 0.009074389934539795
+ },
+ "typo-college": {
+  "task": "typo",
+  "top5": [
+   " and",
+   ".",
+   ",",
+   " but",
+   " in"
+  ],
+  "p": [
+   0.2185,
+   0.1811,
+   0.1411,
+   0.0588,
+   0.0552
+  ],
+  "resid28_rel_diff": 0.009351509623229504
+ },
+ "typo-water": {
+  "task": "typo",
+  "top5": [
+   " and",
+   ".",
+   ",",
+   " for",
+   "\n\n"
+  ],
+  "p": [
+   0.2996,
+   0.1817,
+   0.1102,
+   0.1036,
+   0.0316
+  ],
+  "resid28_rel_diff": 0.0
+ },
+ "typo-length": {
+  "task": "typo",
+  "top5": [
+   ".",
+   " and",
+   ",",
+   " in",
+   "\n\n"
+  ],
+  "p": [
+   0.2376,
+   0.1633,
+   0.0991,
+   0.0601,
+   0.044
+  ],
+  "resid28_rel_diff": 0.0
+ },
+ "typo-level": {
+  "task": "typo",
+  "top5": [
+   ",",
+   ".",
+   "ast",
+   "ine",
+   " and"
+  ],
+  "p": [
+   0.104,
+   0.0977,
+   0.0556,
+   0.0491,
+   0.0382
+  ],
+  "resid28_rel_diff": 0.011123658157885075
+ },
+ "typo-person": {
+  "task": "typo",
+  "top5": [
+   " to",
+   " I",
+   " in",
+   " who",
+   " of"
+  ],
+  "p": [
+   0.4367,
+   0.0759,
+   0.067,
+   0.0522,
+   0.0382
+  ],
+  "resid28_rel_diff": 0.002209955360740423
+ }
+}

@@ -79,8 +79,14 @@ def scores(stem, flt, kind, k):
     return out
 
 
+def have(stem, flt):
+    return (run_dir(stem, flt) / "summary.json").exists()
+
+
 def check_summary(stem):
     for flt in ("f4", "f1"):
+        if not have(stem, flt):
+            continue
         sm = json.loads((run_dir(stem, flt) / "summary.json").read_text())
         assert sm["split"] == "heldout" and sm["filter"] == flt, (stem, flt)
         for key, kind, k in (("pass10", "filtered", 10), ("pass1", "filtered", 1),
@@ -97,7 +103,9 @@ def table(named, out):
     L = []
     for _, stem in named:
         check_summary(stem)
-    S = {(nm, f, k): scores(stem, FILTERS_D[f][0], FILTERS_D[f][1], k) for nm, stem in named for f in FILTERS_D for k in (10, 1)}
+    S = {(nm, f, k): (scores(stem, FILTERS_D[f][0], FILTERS_D[f][1], k) if have(stem, FILTERS_D[f][0]) else None)
+         for nm, stem in named for f in FILTERS_D for k in (10, 1)}
+    named = [x for x in named if S[(x[0], "full", 10)] is not None]  # rows need at least the f4 run
     n = S[(named[0][0], "full", 10)]["n"]
     L.append(f"Held-out items: {n['dev']} dev + {n['test']} test = {n['dev'] + n['test']} pooled. "
              "Pooled numbers equal each run's summary.json (checked). Cells: top-10 / top-1, in %.\n")
@@ -107,6 +115,9 @@ def table(named, out):
         L.append("|---|---|---|---|---|---|")
         for nm, stem in named:
             a, b = S[(nm, f, 10)], S[(nm, f, 1)]
+            if a is None:
+                L.append(f"| {nm} | not scored yet | | | | `{stem}_{FILTERS_D[f][0]}_heldout` |")
+                continue
             L.append(f"| {nm} | {p(a['dev'])} / {p(b['dev'])} | {p(a['test'])} / {p(b['test'])} | "
                      f"**{p(a['pooled'])}** / {p(b['pooled'])} | {p(a['mol'])} / {p(b['mol'])} | "
                      f"`{stem}_{FILTERS_D[f][0]}_heldout` |")
@@ -159,14 +170,19 @@ def diff(named, pairs, check, out):
     res = {}
     for metric, flt, kind, k in (("full top-10", "f4", "filtered", 10), ("full top-1", "f4", "filtered", 1),
                                  ("bench top-10", "f1", "filtered", 10), ("none top-10", "f4", "unfiltered", 10)):
-        runs = list(dict.fromkeys(f"{stems[x]}_{flt}_heldout" for pr in pairs for x in pr))
+        ok_pairs = [pr for pr in pairs if all(have(stems[x], flt) for x in pr)]
+        if not ok_pairs:
+            continue
+        runs = list(dict.fromkeys(f"{stems[x]}_{flt}_heldout" for pr in ok_pairs for x in pr))
         for split in (None, "test"):
             point, boots = boot(runs, kind, k, split)
-            for a, c in pairs:
+            for a, c in ok_pairs:
                 i, j = runs.index(f"{stems[a]}_{flt}_heldout"), runs.index(f"{stems[c]}_{flt}_heldout")
                 d = boots[:, i] - boots[:, j]
                 res[(a, c, metric, split)] = (100 * (point[i] - point[j]), 100 * np.percentile(d, 2.5), 100 * np.percentile(d, 97.5))
         for a, c in pairs:
+            if (a, c, metric, None) not in res:
+                continue
             f = lambda s: "{:+.1f} [{:+.1f}, {:+.1f}]".format(*res[(a, c, metric, s)])
             L.append(f"| {a} - {c} | {metric} | {f(None)} | {f('test')} |")
     txt = "\n".join(L) + "\n"
