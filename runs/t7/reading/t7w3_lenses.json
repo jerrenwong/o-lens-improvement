@@ -1,0 +1,5 @@
+[
+ {"name": "A-lens trained", "cand": "auto/candidates/x1_lens.py", "env": {"X1_LENS": ".hf27/x1/lenses/9b/map__asked__nall__ce.pt", "X1_CONST": "1"}},
+ {"name": "continuation words map", "cand": "auto/candidates/x1_lens.py", "env": {"X1_LENS": ".hf27/t7/lenses/9b/map__contwords__nall__ce.pt", "X1_CONST": "1"}},
+ {"name": "passage words map", "cand": "auto/candidates/x1_lens.py", "env": {"X1_LENS": ".hf27/t7/lenses/9b/map__prefwords__nall__ce.pt", "X1_CONST": "1"}}
+]

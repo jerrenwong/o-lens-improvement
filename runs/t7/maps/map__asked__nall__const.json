@@ -1,0 +1,117 @@
+{
+ "args": {
+  "model": "Qwen/Qwen3.5-9B",
+  "target": "asked",
+  "n": "all",
+  "draw": "0",
+  "variant": "const",
+  "tokens": "last4",
+  "layers": "",
+  "max_steps": 3000,
+  "val_cap": 8192,
+  "root": "/dev/shm/olens/x1",
+  "ids": "",
+  "lens_dir": "",
+  "log_dir": "/workspace/o-lens-improvement/runs/t7/maps",
+  "force": false,
+  "old": false,
+  "old_dist": "own",
+  "old_split": "w9",
+  "ridge_only": false,
+  "synthetic": ""
+ },
+ "meta": {
+  "estimator": "map",
+  "target": "asked",
+  "n": 96991,
+  "size": "all",
+  "draw": 0,
+  "ids_sha1": "6cf5a793f104b41d0bf6d98a504aadad157437d6",
+  "fit_gpu_seconds": 24.24693465232849,
+  "device": "cuda",
+  "commit": "",
+  "variant": "const",
+  "stage": "const",
+  "tau": {
+   "4": 0.3678794503211975,
+   "8": 0.3678794503211975,
+   "12": 0.3678794503211975,
+   "16": 0.3678794503211975,
+   "20": 0.3678794503211975,
+   "24": 0.3678794503211975,
+   "28": 0.3678794503211975
+  },
+  "tokens": "last4",
+  "inputs": "all",
+  "n_rows": 477140,
+  "n_train_rows": 467279,
+  "n_val_rows": 9861,
+  "recipe": "x1_fit_maps: ridge (c by val KL) -> CE to masked top-10 of target, Adam, patience 6",
+  "old": null
+ },
+ "layers": {
+  "4": {
+   "const": {
+    "val_kl": 8.335344314575195,
+    "logt": -1.0,
+    "val_mse": 6.980322577578339,
+    "agree_val": 0.04593854397535324
+   },
+   "seconds": 3.3522207736968994
+  },
+  "8": {
+   "const": {
+    "val_kl": 8.335344314575195,
+    "logt": -1.0,
+    "val_mse": 6.980322577578339,
+    "agree_val": 0.04593854397535324
+   },
+   "seconds": 3.57842755317688
+  },
+  "12": {
+   "const": {
+    "val_kl": 8.335344314575195,
+    "logt": -1.0,
+    "val_mse": 6.980322577578339,
+    "agree_val": 0.04593854397535324
+   },
+   "seconds": 3.1826281547546387
+  },
+  "16": {
+   "const": {
+    "val_kl": 8.335344314575195,
+    "logt": -1.0,
+    "val_mse": 6.980322577578339,
+    "agree_val": 0.04593854397535324
+   },
+   "seconds": 3.7052664756774902
+  },
+  "20": {
+   "const": {
+    "val_kl": 8.335344314575195,
+    "logt": -1.0,
+    "val_mse": 6.980322577578339,
+    "agree_val": 0.04593854397535324
+   },
+   "seconds": 3.647071361541748
+  },
+  "24": {
+   "const": {
+    "val_kl": 8.335344314575195,
+    "logt": -1.0,
+    "val_mse": 6.980322577578339,
+    "agree_val": 0.04593854397535324
+   },
+   "seconds": 3.275791645050049
+  },
+  "28": {
+   "const": {
+    "val_kl": 8.335344314575195,
+    "logt": -1.0,
+    "val_mse": 6.980322577578339,
+    "agree_val": 0.04593854397535324
+   },
+   "seconds": 3.505528688430786
+  }
+ }
+}

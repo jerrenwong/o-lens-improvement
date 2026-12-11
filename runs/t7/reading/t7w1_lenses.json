@@ -1,0 +1,6 @@
+[
+ {"name": "A-lens trained", "cand": "auto/candidates/x1_lens.py", "env": {"X1_LENS": ".hf27/x1/lenses/9b/map__asked__nall__ce.pt", "X1_CONST": "1"}},
+ {"name": "A-lens old 98k", "cand": "auto/candidates/w9_alens.py", "env": {"ALENS_BASE": "none", "ALENS_E": "/workspace/o-lens-improvement/.hf27/w9/maps/E_9b_spec_lin_ce_98k.pt", "ALENS_E2": "/workspace/o-lens-improvement/.hf27/w9/maps/E_9b_spec_lin_ce_98k.pt"}},
+ {"name": "J++ released", "cand": "auto/candidates/x1_lens.py", "env": {"X1_LENS": ".hf27/x1/lenses/9b/ref__released_jpp.pt"}},
+ {"name": "J++ experts next_all n256", "cand": "auto/candidates/x1_lens.py", "env": {"X1_LENS": ".hf27/x1/lenses/9b/jpp_experts__next_all__n256.pt"}}
+]
