@@ -218,8 +218,8 @@ Held-out items: 156 dev + 153 test = 309 pooled. Pooled numbers equal each run's
 | J++ experts next_end | 56.4 / 32.8 | 54.9 / 29.3 |
 | J++ single next_all | 43.6 / 19.0 | not scored yet |
 | J++ experts next_all | 60.0 / 33.3 | not scored yet |
-| J++ single asked | 50.4 / 22.1 | not scored yet |
-| J++ experts asked | 52.5 / 33.7 | not scored yet |
+| J++ single asked | 50.4 / 22.1 | 48.6 / 21.5 |
+| J++ experts asked | 52.5 / 33.7 | 53.6 / 33.3 |
 
 ## Trained A-lens (map asked, CE) minus AJ++ experts n256, pooled full-filter top-10, by n
 

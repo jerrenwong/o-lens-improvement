@@ -161,6 +161,32 @@ def curves():
             L.append(T.diff(named, pairs, False, ""))
     else:
         L.append("No control pair scored yet.")
+    L += ["", "## Label controls at n = 256 with both draws: asked minus control, all four draw pairings (paired bootstrap)", ""]
+    named, pairs, means = [], [], []
+    for e in ("single", "experts"):
+        for c in ("asked_nextword", "asked_reply"):
+            got = []
+            for da in ("256", "256_d1"):
+                for dc in ("256", "256_d1"):
+                    a, b = jpp(e, "asked", da), jpp(e, c, dc)
+                    if exists(a) and exists(b):
+                        na, nb = f"{e} asked {da}", f"{e} {c} {dc}"
+                        named += [(na, a), (nb, b)]
+                        pairs.append((na, nb))
+                        pa, pb = pooled(a), pooled(b)
+                        got.append((100 * (pa[0] - pb[0]), 100 * (pa[1] - pb[1])))
+            if got:
+                means.append(f"- {e} asked minus {c}: mean over {len(got)} pairings top-10 {sum(g[0] for g in got) / len(got):+.1f}, "
+                             f"top-1 {sum(g[1] for g in got) / len(got):+.1f} (pairings: "
+                             + ", ".join(f"{g[0]:+.1f}" for g in got) + " on top-10)")
+    named = list(dict.fromkeys(named))
+    if pairs:
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            L.append(T.diff(named, pairs, False, ""))
+        L += [""] + means
+    else:
+        L.append("No pairing scored yet.")
     L += ["", "## Trained maps: asked minus asked_nextword at each size (CE, constants on; paired bootstrap)", ""]
     named, pairs = [], []
     for n in NS:
