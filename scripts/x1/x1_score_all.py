@@ -134,7 +134,7 @@ def main():
                 continue
             env = dict(os.environ, X1_FILTERS=j[3], X1_CONST=j[4], X1_FORCE="1")
             print(f"[x1_score_all] w{os.environ.get('X1_WORKER', '0')} {time.strftime('%H:%M:%S')} tier {j[0][0]} {j[2]} {j[3]} X1_CONST={j[4]}", flush=True)
-            subprocess.run(["bash", str(R / "scripts/x1/x1_score.sh"), "9b", str(j[1].relative_to(R)), j[2]], env=env, cwd=R)
+            subprocess.run(["bash", str(R / "scripts/x1" / os.environ.get("X1_SCORE_SH", "x1_score.sh")), "9b", str(j[1].relative_to(R)), j[2]], env=env, cwd=R)
             try:
                 lk.rmdir()
             except OSError:

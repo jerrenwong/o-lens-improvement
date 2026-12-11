@@ -1,3 +1,8 @@
+## FAST PATH (RAM disk), pod only
+`X1_GPU_GUARD=1 X1_GPU_ONLY=<gpu> X1_FILTERS="f4 f1" bash scripts/x1/x1_score_ram.sh <9b|2b> <lens.pt | identity | -> <your_prefix_stem>`   (other candidates: `X1_CAND=auto/candidates/<c>.py <its env>`; uses `OLENS_SKIP_BASE=0` if the candidate copies ctx.J/JPP rather than indexing them)
+Direct use: `OLENS_STATIC=/dev/shm/olens/static OLENS_SKIP_BASE=1 OLENS_RUNS=/dev/shm/olens/runs /root/jpp_lens/.venv/bin/python auto/evaluate_ram.py <usual evaluate.py args>`, then copy /dev/shm/olens/runs/<name>/ to auto/runs/<name>/.
+Static mirror (bench + baselines, 9B and 2B; v4 benches): /dev/shm/olens/static/ (same relative paths). Verified identical CSVs and summary.json; 9B held-out run 706 s -> 229 s.
+
 # x1 scoring (Task 1): gate, read-out wrapper, held-out scoring, tables
 
 All runs use the fixed scorer `auto/evaluate.py`. On the hub CPU it is executed by `scripts/x1/x1_cpu_eval.py`
