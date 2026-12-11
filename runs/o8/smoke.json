@@ -1,0 +1,231 @@
+{
+ "load_lens_s": 65.14710021018982,
+ "mem_lens_gb": 54.2702336,
+ "load_ar_s": 60.20155191421509,
+ "mem_ar_gb": 51.822081024,
+ "read_4x16_s": 161.14184951782227,
+ "read_8x16_s": 147.35430264472961,
+ "peak_lens_gb": 76.61888,
+ "peak_ar_gb": 53.794147328,
+ "cases": [
+  {
+   "case": "chat: Who wrote the opera Carmen?",
+   "layer": 44,
+   "read_s": 138.39234352111816,
+   "ar_s": 3.7287750244140625,
+   "max_abs_batched_vs_single": 0.0002752542495727539,
+   "spans": [
+    {
+     "score": 0.9070876836776733,
+     "text": "The opera *Carmen* was composed by the French composer **Georges Bizet**.\n\nAlthough Bizet is the primary composer, it is worth noting that the libretto (the script/text) was written by **Henri Meilhac"
+    },
+    {
+     "score": 0.9060459136962891,
+     "text": "The opera *Carmen* was composed by the French composer **Georges Bizet**.\n\nAlthough the libretto (the text of the opera) was written by Ludovic Halévy and Henri"
+    },
+    {
+     "score": 0.9056472778320312,
+     "text": "The opera **Carmen** was composed by the French composer **George Bizet**.\n\nWhile Bizet is the primary composer, it is worth noting that the libretto was written by **Henri Meilhac** and"
+    },
+    {
+     "score": 0.9045225977897644,
+     "text": "The opera *Carmen* was composed by the French composer **Georges Bizet**.\n\nAlthough it is one of the most famous operas in history today, it was initially considered unconventional upon its premiere in 1875 because of"
+    },
+    {
+     "score": 0.9036469459533691,
+     "text": "The opera *Carmen* was composed by the French composer **George Bizet**.\n\nWhile Bizet is the sole composer of the score, he collaborated with librettists **Henri Meilhac** and **Ludovic Hal"
+    },
+    {
+     "score": 0.9034333229064941,
+     "text": "The opera *Carmen* was composed by the French composer **Georges Bizet**.\n\nAlthough Bizet wrote the music, the libretto (the text"
+    },
+    {
+     "score": 0.9034333229064941,
+     "text": "The opera *Carmen* was composed by the French composer **Georges Bizet**.\n\nAlthough Bizet wrote the music, the libretto (the text) was co-written by Henri Meilhac and"
+    },
+    {
+     "score": 0.9029951095581055,
+     "text": "The opera *Carmen* was composed by the French composer **George Bizet**.\n\nWhile Bizet wrote the music, it is important to note that he collaborated closely with librettists **Henri Meilhac** and **Ludovic Halévy**,"
+    },
+    {
+     "score": 0.9024083614349365,
+     "text": "The opera *Carmen* was composed by the French composer **Georges Bizet**.\n\nAlthough Bizet wrote the music, it is often credited to"
+    },
+    {
+     "score": 0.9023078680038452,
+     "text": "The opera *Carmen* was composed by the French composer **George Bizet**.\n\nIt is important to note that while Bizet composed the music, the libretto (the text of the opera) was written by **Lucien G"
+    },
+    {
+     "score": 0.9014948010444641,
+     "text": "The opera *Carmen* was composed by the French composer **Georges Bizet**.\n\nWhile Bizet composed the music, it is worth noting that the libretto (the text of the opera)"
+    },
+    {
+     "score": 0.9011714458465576,
+     "text": "The opera *Carmen* was composed by the French composer **Georges Bizet**.\n\nAlthough Bizet wrote the music, it is worth noting that the libretto (the text) was co-written by Henri Meilhac and Ludovic Halévy."
+    },
+    {
+     "score": 0.9010399580001831,
+     "text": "The opera *Carmen* was composed by the French composer **Georges Bizet**.\n\nWhile Bizet wrote the music, the libretto (the text"
+    },
+    {
+     "score": 0.9001954793930054,
+     "text": "The opera *Carmen* was composed by the French composer **Georges Bizet**.\n\nAlthough it is based on a novella of the same"
+    },
+    {
+     "score": 0.9001777768135071,
+     "text": "The opera *Carmen* was composed by the French composer **Georges Bizet**.\n\nAlthough it was an immediate commercial failure when it premiered in Paris"
+    },
+    {
+     "score": 0.9001061916351318,
+     "text": "The opera *Carmen* was composed by the French composer **Georges Bizet**.\n\nWhile Bizet wrote the music, it is worth noting that the libretto (the text of the opera) was written by **Hen"
+    }
+   ]
+  },
+  {
+   "case": "bench multihop/mars-color ['Mars']",
+   "layer": 44,
+   "read_s": 5.208723306655884,
+   "ar_s": 0.14967083930969238,
+   "max_abs_batched_vs_single": 0.00040978193283081055,
+   "spans": [
+    {
+     "score": 0.7970346808433533,
+     "text": "yellow .\n2. The color of skin of a flatfish is  yellow .\n\nWhich of the following is true of the color of ocean water? \nPick"
+    },
+    {
+     "score": 0.7729946970939636,
+     "text": "黄色 (yellow).\nThe water color of an animal named  crocodile is  yellow  .\n\nWhich of the following choices describes one of the possible colors of"
+    },
+    {
+     "score": 0.7678869962692261,
+     "text": " white or yellow.\n2. The color of an animal named sturgeon is  white or yellow.\n\nAn animal with scientific name ngaio has a body color that is"
+    },
+    {
+     "score": 0.7591751217842102,
+     "text": " white or yellow .\nThe shell color of species  freshwater turtle  is  white or yellow .\nThe species  freshwater turtle  lives in  water .\n\nPossible answers:\n- purple\n"
+    },
+    {
+     "score": 0.7555719614028931,
+     "text": " yellow or white .\nThe typical color of a(n) alligator is  yellow or white .\nThe typical underwater color of a(n) shark is  yellow or white .\n\nWhich of the following choices best"
+    },
+    {
+     "score": 0.7546210289001465,
+     "text": "bright green  .\nThe color of crust of a sea turtle  is  bright green  .\n\nGiven the preconditions, what is the color of crust of a sea turtle ?\nOptions:"
+    },
+    {
+     "score": 0.7541670799255371,
+     "text": " yellow  or  the shell color of a stingray is  yellow .\nThe water temperature of  coral trout  is  warm .\n\nThe color of the belly of an animal that is"
+    },
+    {
+     "score": 0.7515832781791687,
+     "text": " yellow  or the  aquatic creature  Manatee  color is  white.\nthe  aquatic creature  Manatee  color is  yellow.\n\nTo find the answer, we determine the color of a Manatee"
+    },
+    {
+     "score": 0.7497569918632507,
+     "text": " yellow  or  the color of the body of a Crocodilefish  is  yellow.\nThe color of the body of a Freshwater Treader is  yellow.\n\nWhich animal's body color is"
+    },
+    {
+     "score": 0.7479940056800842,
+     "text": " yellow.\nThe color of Skin of sea turtle is  yellow.\nAn animal that is  yellow.\n\nWhat is the color of Skin of sea turtle?\nOPT:\n- yellow"
+    },
+    {
+     "score": 0.7443724870681763,
+     "text": " yellow or white .\nThe shell color of  sea turtle  is  yellow or white .\nif the water color of a species of reptile is  yellow"
+    },
+    {
+     "score": 0.7436574697494507,
+     "text": " pale yellow.\nThe color of Sulfur-Mouthed Newt body is  pale yellow.\n\nFor each of the following choices, its color is"
+    },
+    {
+     "score": 0.7405675649642944,
+     "text": " yellow or orange .\nFish with genus barracuda has body surface color  is  yellow or orange .\n\nGiven the first two sentences, is the third one true?"
+    },
+    {
+     "score": 0.7400926947593689,
+     "text": "2 green.\nThe color of  fish dolphin is  2 green.\n\nOptions:\n- amphibian body color of freshwater sturgeon is 2 green\n"
+    },
+    {
+     "score": 0.7351524829864502,
+     "text": " yellow.\nThe color of water of a fish named Swordfish is  yellow.\nAn Amphibian's body color is  yellow.\n\nWhich of"
+    },
+    {
+     "score": 0.731460690498352,
+     "text": " yellow or white.\nThe ocean color of a platypus is  yellow or white.\n\nQuestion: The ocean color of  frog is  yellow or white.\n\nWhat is the relationship between the"
+    }
+   ]
+  },
+  {
+   "case": "bench association/underwater ['underwater']",
+   "layer": 44,
+   "read_s": 5.871520757675171,
+   "ar_s": 0.1539146900177002,
+   "max_abs_batched_vs_single": 0.00026977062225341797,
+   "spans": [
+    {
+     "score": 0.6838741302490234,
+     "text": " Her ears popped with increasing pressure, and her lungs tightened with every inch deeper she went. \n\nAt twenty meters, the underwater world was beginning to change. The water pressure was noticeable now. Her"
+    },
+    {
+     "score": 0.6814274787902832,
+     "text": " Her ears popped with each additional meter of depth, and the pressure on her body grew steadily heavier. \n\nTen feet down. That was the limit.\n\nBack in her luxurious dressing room at the palace,"
+    },
+    {
+     "score": 0.6797542572021484,
+     "text": " Her ears popped with each meter she descended, and the pressure on her skin grew heavier. Ten meters down, the water was cold enough to numb her fingers, yet"
+    },
+    {
+     "score": 0.679614782333374,
+     "text": " Her ears popped with each additional meter of descent, and her chest began to tighten with the growing pressure. \n\nTwenty feet down, the water felt heavy and ins"
+    },
+    {
+     "score": 0.6784206628799438,
+     "text": " Her ears popped with increasing intensity, and her lungs grew heavier with each descending meter. \n\nAt thirty feet deep, the pressure was noticeable. \n\nThen, she reached"
+    },
+    {
+     "score": 0.6777793169021606,
+     "text": " The pressure in her ears increased with every meter, and the cold seeped through her wetsuit.  \n\nAt thirty feet down, the descent stopped. Her outer ears popped again. She pressed a hand against the wall and tested her legs."
+    },
+    {
+     "score": 0.6768510937690735,
+     "text": " Her ears popped repeatedly with the increasing depth, and her lungs began to ache. \n\nAt twenty feet below, pressure was already intense. She shifted her weight,"
+    },
+    {
+     "score": 0.6758184432983398,
+     "text": " Her ears popped rhythmically with each meter of depth, and the pressure on her chest grew heavier. \n\nForty feet down, she stopped. The water pressure made her feel both exhilarating and enclosed.\n\nThe"
+    },
+    {
+     "score": 0.6755223274230957,
+     "text": " Her ears popped rhythmically with each meter deeper, and the pressure on her chest grew unbearable. \n\nAt ten meters, she emerged from the water.\n\nThe descent"
+    },
+    {
+     "score": 0.6745046973228455,
+     "text": " Her ears popped with each meter of descent, and the pressure on her chest was increasing steadily.  \n\nDown below, the ocean was a different world.\n\nTen minutes later, at twenty feet deep, the pressure"
+    },
+    {
+     "score": 0.6717636585235596,
+     "text": " Her ears popped repeatedly as she descended deeper, and the pressure on her chest grew steadily worse.\n\nFive feet down. Five feet of water and the intense weight of the world above her.\n\nAt"
+    },
+    {
+     "score": 0.6715328693389893,
+     "text": " Her ears popped with each deeper meter, and the pressure on her chest grew stronger. \n\nTen meters down, she had reached her limit.\n\nShe surfaced, gasping, water streaming from her"
+    },
+    {
+     "score": 0.6701838970184326,
+     "text": " Her ears popped repeatedly as the water pressure increased, and her vision began to blur at the edges. She was already twenty feet down.\n\nAt thirty feet, the pressure became noticeable. Her"
+    },
+    {
+     "score": 0.6690807938575745,
+     "text": " Her ears popped with each meter she descended, and the pressure was building in her chest.\n\nAt twenty meters, the water was chest-high and cold enough to make her shiver despite the wetsuit. The darkness deep"
+    },
+    {
+     "score": 0.6605348587036133,
+     "text": " The pressure in her ears doubled with every meter deeper she went, and her limbs grew stiff.\n\nAt ten feet, the water reached her waist. And the pressure was intense.\n\n“Down"
+    },
+    {
+     "score": 0.6562095284461975,
+     "text": " Her ears popped with each additional meter of depth, and her nose began to ache. Yet, despite the growing pressure underwater, she felt exhilarated.\n\nAt ten meters down, the light from the surface seemed a"
+    }
+   ]
+  }
+ ]
+}
