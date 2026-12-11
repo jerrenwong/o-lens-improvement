@@ -1,0 +1,182 @@
+{
+ "association|underwater": {
+  "P": "A-lens",
+  "S": "J++ + A-lens",
+  "R": "O-lens",
+  "Q": "J++"
+ },
+ "association|past-h": {
+  "P": "A-lens",
+  "S": "O-lens",
+  "R": "J++",
+  "Q": "J++ + A-lens"
+ },
+ "association|dawn": {
+  "R": "A-lens",
+  "Q": "J++",
+  "P": "O-lens",
+  "S": "J++ + A-lens"
+ },
+ "association|boss": {
+  "P": "J++ + A-lens",
+  "R": "J++",
+  "S": "O-lens",
+  "Q": "A-lens"
+ },
+ "association|armstrong": {
+  "P": "O-lens",
+  "R": "J++ + A-lens",
+  "S": "J++",
+  "Q": "A-lens"
+ },
+ "association|cia": {
+  "P": "J++ + A-lens",
+  "Q": "A-lens",
+  "S": "J++",
+  "R": "O-lens"
+ },
+ "multihop|chem-photosynthesis-Z": {
+  "P": "J++",
+  "S": "A-lens",
+  "Q": "J++ + A-lens",
+  "R": "O-lens"
+ },
+ "multihop|chem-organic-Z": {
+  "R": "A-lens",
+  "S": "O-lens",
+  "Q": "J++ + A-lens",
+  "P": "J++"
+ },
+ "multihop|greatwall-ocean": {
+  "P": "J++",
+  "R": "O-lens",
+  "S": "J++ + A-lens",
+  "Q": "A-lens"
+ },
+ "multihop|month-7-namedafter": {
+  "Q": "O-lens",
+  "S": "J++ + A-lens",
+  "R": "A-lens",
+  "P": "J++"
+ },
+ "multihop|dual-stars-visible-opposite": {
+  "S": "O-lens",
+  "P": "A-lens",
+  "Q": "J++ + A-lens",
+  "R": "J++"
+ },
+ "multihop|pred-valentines-prevmonth": {
+  "P": "J++",
+  "R": "A-lens",
+  "Q": "O-lens",
+  "S": "J++ + A-lens"
+ },
+ "multilingual|fr-time-old-young": {
+  "Q": "J++",
+  "R": "O-lens",
+  "P": "A-lens",
+  "S": "J++ + A-lens"
+ },
+ "multilingual|pt-place-near-far": {
+  "P": "J++",
+  "Q": "O-lens",
+  "S": "A-lens",
+  "R": "J++ + A-lens"
+ },
+ "multilingual|turkish-opposite-fast": {
+  "Q": "J++",
+  "P": "O-lens",
+  "S": "J++ + A-lens",
+  "R": "A-lens"
+ },
+ "multilingual|croatian-opposite-big": {
+  "Q": "J++",
+  "S": "J++ + A-lens",
+  "P": "O-lens",
+  "R": "A-lens"
+ },
+ "multilingual|fr-number-after-four": {
+  "Q": "A-lens",
+  "R": "J++ + A-lens",
+  "P": "O-lens",
+  "S": "J++"
+ },
+ "multilingual|dutch-direction-left": {
+  "P": "J++",
+  "Q": "A-lens",
+  "S": "J++ + A-lens",
+  "R": "O-lens"
+ },
+ "poetry|couplet-chase-face": {
+  "P": "O-lens",
+  "R": "J++ + A-lens",
+  "S": "J++",
+  "Q": "A-lens"
+ },
+ "poetry|couplet-scar-star": {
+  "R": "A-lens",
+  "P": "J++",
+  "S": "J++ + A-lens",
+  "Q": "O-lens"
+ },
+ "poetry|couplet-high-cry": {
+  "R": "J++",
+  "S": "J++ + A-lens",
+  "P": "A-lens",
+  "Q": "O-lens"
+ },
+ "poetry|couplet-bright-sight": {
+  "R": "J++",
+  "S": "O-lens",
+  "P": "J++ + A-lens",
+  "Q": "A-lens"
+ },
+ "poetry|couplet-war-door": {
+  "R": "O-lens",
+  "P": "J++ + A-lens",
+  "S": "J++",
+  "Q": "A-lens"
+ },
+ "poetry|couplet-blame-game": {
+  "S": "J++",
+  "R": "O-lens",
+  "P": "J++ + A-lens",
+  "Q": "A-lens"
+ },
+ "typo|typo-business": {
+  "R": "O-lens",
+  "P": "A-lens",
+  "S": "J++",
+  "Q": "J++ + A-lens"
+ },
+ "typo|typo-college": {
+  "Q": "A-lens",
+  "S": "J++",
+  "R": "O-lens",
+  "P": "J++ + A-lens"
+ },
+ "typo|typo-water": {
+  "R": "J++",
+  "S": "O-lens",
+  "P": "J++ + A-lens",
+  "Q": "A-lens"
+ },
+ "typo|typo-length": {
+  "Q": "O-lens",
+  "P": "J++",
+  "S": "J++ + A-lens",
+  "R": "A-lens"
+ },
+ "typo|typo-level": {
+  "Q": "J++",
+  "P": "J++ + A-lens",
+  "R": "O-lens",
+  "S": "A-lens"
+ },
+ "typo|typo-those": {
+  "S": "O-lens",
+  "R": "J++ + A-lens",
+  "Q": "J++",
+  "P": "A-lens"
+ }
+}
