@@ -38,7 +38,9 @@
 | contrast | metric | pooled diff [95%] | test half diff [95%] |
 |---|---|---|---|
 | single next_all n128 d0 - single next_all n128 d1 | full top-10 | +1.2 [+0.2, +2.5] | +2.0 [+0.3, +4.1] |
+| single next_all n256 d0 - single next_all n256 d1 | full top-10 | +1.2 [+0.3, +2.3] | +1.0 [+0.0, +2.6] |
 | experts next_all n128 d0 - experts next_all n128 d1 | full top-10 | -0.5 [-2.4, +1.4] | -0.5 [-3.0, +2.0] |
+| experts next_all n256 d0 - experts next_all n256 d1 | full top-10 | +2.0 [-0.4, +4.8] | +1.4 [-1.8, +4.6] |
 | single next_end n128 d0 - single next_end n128 d1 | full top-10 | -1.1 [-2.5, +0.3] | -1.1 [-3.1, +0.8] |
 | single next_end n256 d0 - single next_end n256 d1 | full top-10 | +0.7 [+0.1, +1.4] | +0.7 [+0.2, +1.5] |
 | experts next_end n128 d0 - experts next_end n128 d1 | full top-10 | +2.4 [-1.1, +5.9] | +1.2 [-3.8, +6.0] |
@@ -52,7 +54,9 @@
 | single asked_reply n128 d0 - single asked_reply n128 d1 | full top-10 | -1.0 [-2.5, +0.4] | -0.8 [-3.1, +1.3] |
 | experts asked_reply n128 d0 - experts asked_reply n128 d1 | full top-10 | -2.7 [-5.7, +0.1] | -3.3 [-6.5, -0.3] |
 | single next_all n128 d0 - single next_all n128 d1 | full top-1 | +0.5 [-0.1, +1.4] | +1.1 [-0.2, +2.8] |
+| single next_all n256 d0 - single next_all n256 d1 | full top-1 | +0.3 [-0.2, +0.9] | +0.0 [+0.0, +0.0] |
 | experts next_all n128 d0 - experts next_all n128 d1 | full top-1 | +0.7 [-1.0, +2.5] | +2.0 [-0.8, +4.9] |
+| experts next_all n256 d0 - experts next_all n256 d1 | full top-1 | +1.3 [-1.8, +4.5] | +0.2 [-4.7, +5.3] |
 | single next_end n128 d0 - single next_end n128 d1 | full top-1 | -0.2 [-1.2, +0.7] | +0.2 [-0.7, +1.0] |
 | single next_end n256 d0 - single next_end n256 d1 | full top-1 | -0.6 [-1.4, +0.0] | -0.2 [-0.9, +0.5] |
 | experts next_end n128 d0 - experts next_end n128 d1 | full top-1 | +3.1 [-0.7, +7.1] | +2.3 [-1.9, +7.0] |
@@ -66,7 +70,9 @@
 | single asked_reply n128 d0 - single asked_reply n128 d1 | full top-1 | +1.6 [+0.1, +3.2] | +1.4 [-0.7, +3.6] |
 | experts asked_reply n128 d0 - experts asked_reply n128 d1 | full top-1 | -2.0 [-5.2, +0.7] | -2.6 [-7.4, +1.4] |
 | single next_all n128 d0 - single next_all n128 d1 | bench top-10 | +1.7 [+0.6, +3.0] | +1.7 [+0.3, +3.6] |
+| single next_all n256 d0 - single next_all n256 d1 | bench top-10 | +1.5 [+0.1, +2.9] | +1.2 [-0.9, +3.6] |
 | experts next_all n128 d0 - experts next_all n128 d1 | bench top-10 | -0.9 [-3.5, +1.5] | +0.6 [-2.4, +3.7] |
+| experts next_all n256 d0 - experts next_all n256 d1 | bench top-10 | +2.5 [-0.0, +5.3] | +2.7 [-0.6, +6.1] |
 | single next_end n128 d0 - single next_end n128 d1 | bench top-10 | -0.3 [-2.0, +1.2] | +0.9 [-0.3, +2.6] |
 | single next_end n256 d0 - single next_end n256 d1 | bench top-10 | +1.2 [-0.2, +3.1] | +1.7 [+0.0, +5.0] |
 | experts next_end n128 d0 - experts next_end n128 d1 | bench top-10 | +2.4 [-0.7, +5.6] | +1.6 [-2.2, +5.5] |
@@ -80,7 +86,9 @@
 | single asked_reply n128 d0 - single asked_reply n128 d1 | bench top-10 | -0.3 [-2.3, +1.9] | -2.7 [-5.3, -0.6] |
 | experts asked_reply n128 d0 - experts asked_reply n128 d1 | bench top-10 | -2.5 [-5.4, +0.3] | -3.1 [-6.3, -0.2] |
 | single next_all n128 d0 - single next_all n128 d1 | none top-10 | +0.7 [-0.3, +1.7] | +1.1 [+0.0, +2.6] |
+| single next_all n256 d0 - single next_all n256 d1 | none top-10 | +0.3 [-0.1, +0.6] | +0.3 [+0.0, +0.9] |
 | experts next_all n128 d0 - experts next_all n128 d1 | none top-10 | -2.7 [-6.0, +0.2] | -0.8 [-5.4, +3.2] |
+| experts next_all n256 d0 - experts next_all n256 d1 | none top-10 | +2.8 [-0.3, +5.9] | +1.6 [-3.3, +5.7] |
 | single next_end n128 d0 - single next_end n128 d1 | none top-10 | +0.3 [-0.8, +1.4] | +0.9 [-0.9, +2.8] |
 | single next_end n256 d0 - single next_end n256 d1 | none top-10 | +1.0 [-0.1, +2.8] | +2.0 [+0.0, +5.6] |
 | experts next_end n128 d0 - experts next_end n128 d1 | none top-10 | +2.9 [-0.7, +6.5] | +2.0 [-2.7, +6.9] |
