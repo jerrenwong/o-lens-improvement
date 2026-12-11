@@ -1,3 +1,8 @@
+## LOAD-ONCE BATCH SCORER (pod; preferred for plain lens files)
+`CUDA_VISIBLE_DEVICES=<gpu> PYTHONPATH=$PWD/src HF_HUB_OFFLINE=1 /root/jpp_lens/.venv/bin/python scripts/x1/x1_score_batch.py --tag <9b|2b> --prefix <yourprefix_> --lens a.pt b.pt ... [--filters f4,f1] [--const auto|on|off|both]`
+Keep running and pick up new files: `--glob '<path pattern relative to the repo>' --loop` (locks auto/runs/<run>.lock; stops after 3 idle minutes-long passes). Run name = <prefix><file stem>[__noconst]_<filter>_heldout.
+Verified identical (both CSVs row by row, summary numbers) to auto/evaluate.py on released J++, map__asked__nall__ce (constants on/off) and jpp_experts__next_all__n256, f4 and f1. About 35-55 s per lens-filter after a ~2 min start, vs ~4 min per run before. Plain lens files only; custom candidates use the fast path below.
+
 ## FAST PATH (RAM disk), pod only
 `X1_GPU_GUARD=1 X1_GPU_ONLY=<gpu> X1_FILTERS="f4 f1" bash scripts/x1/x1_score_ram.sh <9b|2b> <lens.pt | identity | -> <your_prefix_stem>`   (other candidates: `X1_CAND=auto/candidates/<c>.py <its env>`; uses `OLENS_SKIP_BASE=0` if the candidate copies ctx.J/JPP rather than indexing them)
 Direct use: `OLENS_STATIC=/dev/shm/olens/static OLENS_SKIP_BASE=1 OLENS_RUNS=/dev/shm/olens/runs /root/jpp_lens/.venv/bin/python auto/evaluate_ram.py <usual evaluate.py args>`, then copy /dev/shm/olens/runs/<name>/ to auto/runs/<name>/.
