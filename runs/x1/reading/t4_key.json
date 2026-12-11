@@ -1,0 +1,302 @@
+{
+ "underwater": {
+  "XL": "J-side next_same J++ prox100",
+  "MU": "J-side next_same J++ prox100 tokens",
+  "RL": "A-side CE tokens-filtered (T1)",
+  "ML": "released J++",
+  "HM": "J-side next_same J++ free",
+  "TM": "A-side Task 1 recipe (top-10)",
+  "PV": "A-side CE full dist (none, T1)",
+  "KT": "J-side next_same ridge start"
+ },
+ "past-h": {
+  "PM": "J-side next_same ridge start",
+  "QJ": "A-side Task 1 recipe (top-10)",
+  "US": "A-side CE full dist (none, T1)",
+  "VY": "J-side next_same J++ prox100 tokens",
+  "CN": "released J++",
+  "MR": "J-side next_same J++ free",
+  "UV": "A-side CE tokens-filtered (T1)",
+  "GA": "J-side next_same J++ prox100"
+ },
+ "dawn": {
+  "UP": "A-side Task 1 recipe (top-10)",
+  "UN": "J-side next_same ridge start",
+  "UC": "J-side next_same J++ prox100",
+  "SW": "J-side next_same J++ free",
+  "LQ": "released J++",
+  "FC": "A-side CE full dist (none, T1)",
+  "KS": "A-side CE tokens-filtered (T1)",
+  "LK": "J-side next_same J++ prox100 tokens"
+ },
+ "boss": {
+  "HH": "A-side CE tokens-filtered (T1)",
+  "KJ": "A-side Task 1 recipe (top-10)",
+  "ZD": "J-side next_same J++ free",
+  "KC": "released J++",
+  "FA": "J-side next_same J++ prox100 tokens",
+  "CC": "J-side next_same ridge start",
+  "DW": "A-side CE full dist (none, T1)",
+  "VL": "J-side next_same J++ prox100"
+ },
+ "armstrong": {
+  "HC": "A-side CE tokens-filtered (T1)",
+  "DE": "A-side CE full dist (none, T1)",
+  "NE": "J-side next_same J++ prox100 tokens",
+  "UT": "released J++",
+  "GH": "A-side Task 1 recipe (top-10)",
+  "CS": "J-side next_same J++ free",
+  "ZT": "J-side next_same J++ prox100",
+  "BL": "J-side next_same ridge start"
+ },
+ "cia": {
+  "KY": "released J++",
+  "KG": "J-side next_same J++ prox100 tokens",
+  "SV": "J-side next_same J++ prox100",
+  "KK": "J-side next_same J++ free",
+  "ML": "A-side CE tokens-filtered (T1)",
+  "FV": "J-side next_same ridge start",
+  "YX": "A-side CE full dist (none, T1)",
+  "YQ": "A-side Task 1 recipe (top-10)"
+ },
+ "chem-photosynthesis-Z": {
+  "CM": "A-side CE tokens-filtered (T1)",
+  "ED": "A-side CE full dist (none, T1)",
+  "PC": "J-side next_same J++ prox100 tokens",
+  "EV": "J-side next_same ridge start",
+  "KX": "J-side next_same J++ free",
+  "ER": "A-side Task 1 recipe (top-10)",
+  "JP": "released J++",
+  "LA": "J-side next_same J++ prox100"
+ },
+ "chem-organic-Z": {
+  "ZS": "J-side next_same ridge start",
+  "MP": "released J++",
+  "PY": "A-side CE full dist (none, T1)",
+  "CF": "J-side next_same J++ prox100 tokens",
+  "JJ": "A-side CE tokens-filtered (T1)",
+  "FQ": "J-side next_same J++ prox100",
+  "TA": "A-side Task 1 recipe (top-10)",
+  "AV": "J-side next_same J++ free"
+ },
+ "etym-janus-monthnum": {
+  "HU": "J-side next_same J++ prox100 tokens",
+  "HX": "J-side next_same ridge start",
+  "TK": "A-side Task 1 recipe (top-10)",
+  "HB": "released J++",
+  "DA": "J-side next_same J++ free",
+  "TW": "A-side CE tokens-filtered (T1)",
+  "XY": "A-side CE full dist (none, T1)",
+  "EW": "J-side next_same J++ prox100"
+ },
+ "dual-stars-visible-opposite": {
+  "KB": "J-side next_same J++ prox100",
+  "VL": "A-side CE full dist (none, T1)",
+  "AH": "released J++",
+  "SM": "J-side next_same ridge start",
+  "FN": "A-side Task 1 recipe (top-10)",
+  "TF": "J-side next_same J++ prox100 tokens",
+  "VQ": "A-side CE tokens-filtered (T1)",
+  "CF": "J-side next_same J++ free"
+ },
+ "pred-valentines-prevmonth": {
+  "SE": "A-side CE full dist (none, T1)",
+  "YA": "released J++",
+  "BB": "J-side next_same J++ prox100 tokens",
+  "VQ": "J-side next_same J++ prox100",
+  "BL": "A-side Task 1 recipe (top-10)",
+  "VH": "J-side next_same ridge start",
+  "BZ": "J-side next_same J++ free",
+  "YZ": "A-side CE tokens-filtered (T1)"
+ },
+ "holiday-christmas-monthnum": {
+  "KA": "J-side next_same J++ free",
+  "AJ": "J-side next_same ridge start",
+  "MP": "A-side Task 1 recipe (top-10)",
+  "GY": "J-side next_same J++ prox100 tokens",
+  "QD": "A-side CE tokens-filtered (T1)",
+  "QJ": "A-side CE full dist (none, T1)",
+  "JC": "released J++",
+  "VV": "J-side next_same J++ prox100"
+ },
+ "fr-time-old-young": {
+  "YH": "J-side next_same J++ free",
+  "AS": "released J++",
+  "AB": "J-side next_same ridge start",
+  "HX": "A-side Task 1 recipe (top-10)",
+  "DR": "A-side CE tokens-filtered (T1)",
+  "ZR": "A-side CE full dist (none, T1)",
+  "MK": "J-side next_same J++ prox100",
+  "EL": "J-side next_same J++ prox100 tokens"
+ },
+ "pt-place-near-far": {
+  "FM": "A-side Task 1 recipe (top-10)",
+  "EN": "A-side CE tokens-filtered (T1)",
+  "EZ": "J-side next_same ridge start",
+  "JU": "J-side next_same J++ prox100 tokens",
+  "GA": "A-side CE full dist (none, T1)",
+  "AS": "released J++",
+  "FY": "J-side next_same J++ free",
+  "GV": "J-side next_same J++ prox100"
+ },
+ "turkish-opposite-fast": {
+  "HF": "J-side next_same ridge start",
+  "DX": "A-side CE full dist (none, T1)",
+  "UC": "A-side Task 1 recipe (top-10)",
+  "DV": "A-side CE tokens-filtered (T1)",
+  "HL": "J-side next_same J++ prox100 tokens",
+  "QC": "released J++",
+  "XF": "J-side next_same J++ prox100",
+  "EV": "J-side next_same J++ free"
+ },
+ "croatian-opposite-big": {
+  "GN": "A-side CE full dist (none, T1)",
+  "DK": "J-side next_same ridge start",
+  "GA": "released J++",
+  "VT": "J-side next_same J++ free",
+  "QQ": "A-side Task 1 recipe (top-10)",
+  "TZ": "J-side next_same J++ prox100 tokens",
+  "JD": "A-side CE tokens-filtered (T1)",
+  "LL": "J-side next_same J++ prox100"
+ },
+ "fr-number-after-four": {
+  "VG": "J-side next_same J++ free",
+  "XZ": "A-side Task 1 recipe (top-10)",
+  "CT": "J-side next_same J++ prox100",
+  "QZ": "A-side CE tokens-filtered (T1)",
+  "LE": "released J++",
+  "YJ": "J-side next_same ridge start",
+  "FA": "A-side CE full dist (none, T1)",
+  "GU": "J-side next_same J++ prox100 tokens"
+ },
+ "dutch-direction-left": {
+  "UB": "J-side next_same J++ prox100",
+  "AL": "A-side CE tokens-filtered (T1)",
+  "GT": "J-side next_same J++ prox100 tokens",
+  "EJ": "J-side next_same J++ free",
+  "RM": "A-side CE full dist (none, T1)",
+  "HH": "released J++",
+  "JJ": "J-side next_same ridge start",
+  "DU": "A-side Task 1 recipe (top-10)"
+ },
+ "couplet-chase-face": {
+  "LG": "J-side next_same J++ prox100 tokens",
+  "VZ": "J-side next_same J++ prox100",
+  "RX": "released J++",
+  "HU": "J-side next_same J++ free",
+  "BY": "A-side CE full dist (none, T1)",
+  "EC": "J-side next_same ridge start",
+  "UE": "A-side Task 1 recipe (top-10)",
+  "JM": "A-side CE tokens-filtered (T1)"
+ },
+ "couplet-scar-star": {
+  "LK": "A-side Task 1 recipe (top-10)",
+  "MN": "J-side next_same J++ free",
+  "TP": "J-side next_same J++ prox100",
+  "UZ": "J-side next_same J++ prox100 tokens",
+  "KM": "J-side next_same ridge start",
+  "GZ": "released J++",
+  "PM": "A-side CE full dist (none, T1)",
+  "QC": "A-side CE tokens-filtered (T1)"
+ },
+ "couplet-blame-game": {
+  "ZH": "released J++",
+  "QJ": "A-side CE full dist (none, T1)",
+  "LF": "J-side next_same J++ prox100 tokens",
+  "ZK": "J-side next_same J++ prox100",
+  "ZV": "A-side CE tokens-filtered (T1)",
+  "XT": "J-side next_same J++ free",
+  "XC": "A-side Task 1 recipe (top-10)",
+  "BY": "J-side next_same ridge start"
+ },
+ "couplet-sleep-deep": {
+  "QM": "J-side next_same J++ prox100 tokens",
+  "JG": "J-side next_same J++ free",
+  "QY": "A-side Task 1 recipe (top-10)",
+  "BE": "J-side next_same ridge start",
+  "NA": "A-side CE full dist (none, T1)",
+  "XV": "released J++",
+  "ZQ": "A-side CE tokens-filtered (T1)",
+  "TP": "J-side next_same J++ prox100"
+ },
+ "couplet-clear-year": {
+  "FE": "J-side next_same ridge start",
+  "PN": "J-side next_same J++ prox100",
+  "VA": "J-side next_same J++ prox100 tokens",
+  "FA": "released J++",
+  "PQ": "A-side CE full dist (none, T1)",
+  "HK": "A-side Task 1 recipe (top-10)",
+  "ND": "A-side CE tokens-filtered (T1)",
+  "XX": "J-side next_same J++ free"
+ },
+ "couplet-brook-look": {
+  "SZ": "J-side next_same J++ prox100",
+  "YT": "A-side Task 1 recipe (top-10)",
+  "KX": "A-side CE full dist (none, T1)",
+  "EB": "A-side CE tokens-filtered (T1)",
+  "BN": "J-side next_same ridge start",
+  "XK": "J-side next_same J++ free",
+  "RX": "J-side next_same J++ prox100 tokens",
+  "CB": "released J++"
+ },
+ "typo-business": {
+  "KJ": "released J++",
+  "PW": "A-side CE full dist (none, T1)",
+  "VU": "J-side next_same J++ prox100 tokens",
+  "EL": "A-side CE tokens-filtered (T1)",
+  "GT": "A-side Task 1 recipe (top-10)",
+  "GA": "J-side next_same J++ free",
+  "ZS": "J-side next_same ridge start",
+  "DX": "J-side next_same J++ prox100"
+ },
+ "typo-college": {
+  "WQ": "J-side next_same J++ free",
+  "TF": "released J++",
+  "RD": "J-side next_same J++ prox100 tokens",
+  "EB": "J-side next_same ridge start",
+  "KZ": "A-side CE full dist (none, T1)",
+  "SK": "A-side Task 1 recipe (top-10)",
+  "DY": "A-side CE tokens-filtered (T1)",
+  "KY": "J-side next_same J++ prox100"
+ },
+ "typo-water": {
+  "EC": "J-side next_same ridge start",
+  "JS": "J-side next_same J++ free",
+  "ZB": "A-side CE tokens-filtered (T1)",
+  "WU": "A-side CE full dist (none, T1)",
+  "QU": "released J++",
+  "UR": "A-side Task 1 recipe (top-10)",
+  "VQ": "J-side next_same J++ prox100",
+  "VR": "J-side next_same J++ prox100 tokens"
+ },
+ "typo-length": {
+  "PW": "J-side next_same J++ free",
+  "KF": "A-side CE full dist (none, T1)",
+  "RK": "J-side next_same ridge start",
+  "VN": "A-side CE tokens-filtered (T1)",
+  "AD": "J-side next_same J++ prox100 tokens",
+  "GR": "J-side next_same J++ prox100",
+  "CX": "A-side Task 1 recipe (top-10)",
+  "RR": "released J++"
+ },
+ "typo-level": {
+  "SS": "A-side CE tokens-filtered (T1)",
+  "YJ": "J-side next_same J++ free",
+  "DS": "A-side CE full dist (none, T1)",
+  "GT": "J-side next_same ridge start",
+  "MS": "released J++",
+  "XN": "J-side next_same J++ prox100 tokens",
+  "EL": "J-side next_same J++ prox100",
+  "DL": "A-side Task 1 recipe (top-10)"
+ },
+ "typo-person": {
+  "TW": "J-side next_same J++ prox100",
+  "KQ": "A-side CE full dist (none, T1)",
+  "UZ": "J-side next_same J++ prox100 tokens",
+  "PC": "released J++",
+  "VZ": "J-side next_same J++ free",
+  "JJ": "A-side CE tokens-filtered (T1)",
+  "UA": "A-side Task 1 recipe (top-10)",
+  "XW": "J-side next_same ridge start"
+ }
+}
