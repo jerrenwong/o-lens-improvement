@@ -1,0 +1,242 @@
+{
+ "association|underwater": {
+  "L44Y": "S1 AR score",
+  "L44Z": "S3 content",
+  "L56W": "S3 content",
+  "L56X": "S5 fusion A",
+  "L56Y": "S1 AR score",
+  "L56Z": "S4 support jpp+A"
+ },
+ "association|past-h": {
+  "L44Y": "S1 AR score",
+  "L44Z": "S3 content",
+  "L56W": "S3 content",
+  "L56X": "S1 AR score",
+  "L56Y": "S5 fusion A",
+  "L56Z": "S4 support jpp+A"
+ },
+ "association|dawn": {
+  "L44Y": "S1 AR score",
+  "L44Z": "S3 content",
+  "L56W": "S5 fusion A",
+  "L56X": "S4 support jpp+A",
+  "L56Y": "S1 AR score",
+  "L56Z": "S3 content"
+ },
+ "association|boss": {
+  "L44W": "S3 content",
+  "L44X": "S1 AR score",
+  "L56W": "S5 fusion A",
+  "L56X": "S4 support jpp+A",
+  "L56Y": "S3 content",
+  "L56Z": "S1 AR score"
+ },
+ "association|armstrong": {
+  "L44Y": "S1 AR score",
+  "L44Z": "S3 content",
+  "L56W": "S5 fusion A",
+  "L56X": "S3 content",
+  "L56Y": "S1 AR score",
+  "L56Z": "S4 support jpp+A"
+ },
+ "association|cia": {
+  "L44W": "S1 AR score",
+  "L44X": "S3 content",
+  "L56W": "S1 AR score",
+  "L56X": "S5 fusion A",
+  "L56Y": "S4 support jpp+A",
+  "L56Z": "S3 content"
+ },
+ "multihop|chem-photosynthesis-Z": {
+  "L44X": "S3 content",
+  "L44Y": "S1 AR score",
+  "L56W": "S1 AR score",
+  "L56X": "S4 support jpp+A",
+  "L56Y": "S5 fusion A",
+  "L56Z": "S3 content"
+ },
+ "multihop|chem-organic-Z": {
+  "L44W": "S3 content",
+  "L44Z": "S1 AR score",
+  "L56W": "S1 AR score",
+  "L56X": "S5 fusion A",
+  "L56Y": "S4 support jpp+A",
+  "L56Z": "S3 content"
+ },
+ "multihop|greatwall-ocean": {
+  "L44W": "S1 AR score",
+  "L44Y": "S3 content",
+  "L56W": "S3 content",
+  "L56X": "S4 support jpp+A",
+  "L56Y": "S1 AR score",
+  "L56Z": "S5 fusion A"
+ },
+ "multihop|month-7-namedafter": {
+  "L44W": "S1 AR score",
+  "L44Z": "S3 content",
+  "L56W": "S1 AR score",
+  "L56X": "S3 content",
+  "L56Y": "S5 fusion A",
+  "L56Z": "S4 support jpp+A"
+ },
+ "multihop|dual-stars-visible-opposite": {
+  "L44W": "S1 AR score",
+  "L44X": "S3 content",
+  "L56W": "S5 fusion A",
+  "L56X": "S1 AR score",
+  "L56Y": "S3 content",
+  "L56Z": "S4 support jpp+A"
+ },
+ "multihop|pred-valentines-prevmonth": {
+  "L44X": "S1 AR score",
+  "L44Y": "S3 content",
+  "L56W": "S5 fusion A",
+  "L56X": "S3 content",
+  "L56Y": "S4 support jpp+A",
+  "L56Z": "S1 AR score"
+ },
+ "multilingual|fr-time-old-young": {
+  "L44W": "S3 content",
+  "L44Y": "S1 AR score",
+  "L56W": "S1 AR score",
+  "L56X": "S4 support jpp+A",
+  "L56Y": "S5 fusion A",
+  "L56Z": "S3 content"
+ },
+ "multilingual|pt-place-near-far": {
+  "L44X": "S1 AR score",
+  "L44Y": "S3 content",
+  "L56W": "S5 fusion A",
+  "L56X": "S4 support jpp+A",
+  "L56Y": "S1 AR score",
+  "L56Z": "S3 content"
+ },
+ "multilingual|turkish-opposite-fast": {
+  "L44W": "S1 AR score",
+  "L44X": "S3 content",
+  "L56W": "S1 AR score",
+  "L56X": "S4 support jpp+A",
+  "L56Y": "S5 fusion A",
+  "L56Z": "S3 content"
+ },
+ "multilingual|croatian-opposite-big": {
+  "L44W": "S1 AR score",
+  "L44Y": "S3 content",
+  "L56W": "S3 content",
+  "L56X": "S1 AR score",
+  "L56Y": "S4 support jpp+A",
+  "L56Z": "S5 fusion A"
+ },
+ "multilingual|fr-number-after-four": {
+  "L44X": "S1 AR score",
+  "L44Y": "S3 content",
+  "L56W": "S5 fusion A",
+  "L56X": "S1 AR score",
+  "L56Y": "S3 content",
+  "L56Z": "S4 support jpp+A"
+ },
+ "multilingual|dutch-direction-left": {
+  "L44X": "S1 AR score",
+  "L44Y": "S3 content",
+  "L56W": "S4 support jpp+A",
+  "L56X": "S3 content",
+  "L56Y": "S1 AR score",
+  "L56Z": "S5 fusion A"
+ },
+ "poetry|couplet-chase-face": {
+  "L44X": "S3 content",
+  "L44Y": "S1 AR score",
+  "L56W": "S3 content",
+  "L56X": "S4 support jpp+A",
+  "L56Y": "S1 AR score",
+  "L56Z": "S5 fusion A"
+ },
+ "poetry|couplet-scar-star": {
+  "L44Y": "S1 AR score",
+  "L44Z": "S3 content",
+  "L56W": "S3 content",
+  "L56X": "S4 support jpp+A",
+  "L56Y": "S1 AR score",
+  "L56Z": "S5 fusion A"
+ },
+ "poetry|couplet-high-cry": {
+  "L44Y": "S3 content",
+  "L44Z": "S1 AR score",
+  "L56W": "S1 AR score",
+  "L56X": "S4 support jpp+A",
+  "L56Y": "S5 fusion A",
+  "L56Z": "S3 content"
+ },
+ "poetry|couplet-bright-sight": {
+  "L44W": "S3 content",
+  "L44X": "S1 AR score",
+  "L56W": "S4 support jpp+A",
+  "L56X": "S3 content",
+  "L56Y": "S5 fusion A",
+  "L56Z": "S1 AR score"
+ },
+ "poetry|couplet-war-door": {
+  "L44W": "S1 AR score",
+  "L44Y": "S3 content",
+  "L56W": "S4 support jpp+A",
+  "L56X": "S5 fusion A",
+  "L56Y": "S3 content",
+  "L56Z": "S1 AR score"
+ },
+ "poetry|couplet-blame-game": {
+  "L44W": "S1 AR score",
+  "L44X": "S3 content",
+  "L56W": "S3 content",
+  "L56X": "S1 AR score",
+  "L56Y": "S5 fusion A",
+  "L56Z": "S4 support jpp+A"
+ },
+ "typo|typo-business": {
+  "L44Y": "S3 content",
+  "L44Z": "S1 AR score",
+  "L56W": "S1 AR score",
+  "L56X": "S3 content",
+  "L56Y": "S4 support jpp+A",
+  "L56Z": "S5 fusion A"
+ },
+ "typo|typo-college": {
+  "L44X": "S3 content",
+  "L44Z": "S1 AR score",
+  "L56W": "S1 AR score",
+  "L56X": "S5 fusion A",
+  "L56Y": "S3 content",
+  "L56Z": "S4 support jpp+A"
+ },
+ "typo|typo-water": {
+  "L44W": "S1 AR score",
+  "L44Z": "S3 content",
+  "L56W": "S1 AR score",
+  "L56X": "S5 fusion A",
+  "L56Y": "S3 content",
+  "L56Z": "S4 support jpp+A"
+ },
+ "typo|typo-length": {
+  "L44Y": "S1 AR score",
+  "L44Z": "S3 content",
+  "L56W": "S5 fusion A",
+  "L56X": "S1 AR score",
+  "L56Y": "S3 content",
+  "L56Z": "S4 support jpp+A"
+ },
+ "typo|typo-level": {
+  "L44W": "S1 AR score",
+  "L44Y": "S3 content",
+  "L56W": "S4 support jpp+A",
+  "L56X": "S1 AR score",
+  "L56Y": "S3 content",
+  "L56Z": "S5 fusion A"
+ },
+ "typo|typo-those": {
+  "L44X": "S1 AR score",
+  "L44Z": "S3 content",
+  "L56W": "S4 support jpp+A",
+  "L56X": "S5 fusion A",
+  "L56Y": "S1 AR score",
+  "L56Z": "S3 content"
+ }
+}
