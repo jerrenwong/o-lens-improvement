@@ -127,14 +127,15 @@ def curves():
         if not any(cells):
             continue
         L.append(f"| {name} | " + " | ".join(f"{100*c[0]:.1f} / {100*c[1]:.1f}" if c else "" for c in cells) + " |")
-    L += ["", "## Fit noise: two disjoint draws at n = 128 (n128 minus n128_d1, paired bootstrap)", ""]
+    L += ["", "## Fit noise: two disjoint draws (n128 minus n128_d1; n256 minus n256_d1 where scored; paired bootstrap)", ""]
     named, pairs = [], []
     for t in ("next_all", "next_end", "asked", "asked_nextword", "asked_reply"):
         for e in ("single", "experts"):
-            a, b = jpp(e, t, "128"), jpp(e, t, "128_d1")
-            if exists(a) and exists(b):
-                named += [(f"{e} {t} d0", a), (f"{e} {t} d1", b)]
-                pairs.append((f"{e} {t} d0", f"{e} {t} d1"))
+            for n in ("128", "256"):
+                a, b = jpp(e, t, n), jpp(e, t, f"{n}_d1")
+                if exists(a) and exists(b):
+                    named += [(f"{e} {t} n{n} d0", a), (f"{e} {t} n{n} d1", b)]
+                    pairs.append((f"{e} {t} n{n} d0", f"{e} {t} n{n} d1"))
     if pairs:
         buf = io.StringIO()
         with redirect_stdout(buf):
@@ -217,6 +218,18 @@ def table3():
     extra += "\n(Mean over layers is not bootstrapped: r2_boot's statistic is the best-over-layers score.)\n"
     p3 = R / "runs/x1/table3_plateau.md"
     p3.write_text(p3.read_text() + extra)
+    # two draws side by side at 256
+    dl = ["\n## Two draws at n = 256 (pooled f4 top-10 / top-1, %; d1 = second disjoint draw)\n",
+          "| row | draw 0 | draw 1 |", "|---|---|---|"]
+    for t in ("next_end", "next_all", "asked"):
+        for e in ("single", "experts"):
+            c = []
+            for st in (jpp(e, t, "256"), jpp(e, t, "256_d1")):
+                p_ = pooled(st)
+                c.append(f"{100*p_[0]:.1f} / {100*p_[1]:.1f}" if p_ else "not scored yet")
+            dl.append(f"| J++ {e} {t} | {c[0]} | {c[1]} |")
+    p3 = R / "runs/x1/table3_plateau.md"
+    p3.write_text(p3.read_text() + "\n".join(dl) + "\n")
     # smallest n where the trained A-lens's interval vs AJ++ experts n256 includes 0
     named, prs = [("AJ++ experts n256", jpp("experts", "asked", "256"))], []
     for n in NS:
