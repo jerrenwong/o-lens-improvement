@@ -1,0 +1,81 @@
+{
+ "args": {
+  "model": "Qwen/Qwen3.5-9B",
+  "target": "asked",
+  "n": "1024",
+  "tokens": "all",
+  "layers": "16",
+  "target_form": "words",
+  "target_temp": "1",
+  "start": "ridge",
+  "prox": 0.0,
+  "max_steps": 300,
+  "val_cap": 8192,
+  "root": "/workspace/o-lens-improvement/.hf27/x1",
+  "u33_root": "/workspace/o-lens-improvement/.hf27/t4",
+  "lens_dir": "/workspace/o-lens-improvement/.hf27/t4/lenses/9b",
+  "log_dir": "/workspace/o-lens-improvement/runs/t4/fits",
+  "name": "smoke_asked_n1024_words_T1",
+  "no_save": true,
+  "force": true
+ },
+ "meta": {
+  "estimator": "map",
+  "target": "asked",
+  "n": 1024,
+  "size": "1024",
+  "draw": 0,
+  "ids_sha1": "8edfc373b1218d2954bb6b75baa2af8add673b23",
+  "fit_gpu_seconds": 17.164019346237183,
+  "device": "cuda",
+  "commit": "",
+  "tokens": "all",
+  "inputs": "all",
+  "start": "ridge",
+  "prox": 0.0,
+  "target_form": "words",
+  "target_temp": "1",
+  "tau": {
+   "16": 0.948830783367157
+  },
+  "n_rows": 25509,
+  "n_train_rows": 20096,
+  "n_val_rows": 5413,
+  "recipe": "t4_fit: start -> KL to the form/temperature target over the whole vocabulary, Adam, patience 6"
+ },
+ "layers": {
+  "16": {
+   "ridge": {
+    "c": 1e-06,
+    "val_kl_sel": 7.629940986633301
+   },
+   "start": {
+    "val_kl": 6.581419944763184,
+    "logt": -0.5,
+    "agree_val": 0.1051173061132431,
+    "junk_top10": 0.3406059443950653,
+    "repeat_top10": 0.048826899379491806
+   },
+   "fit": {
+    "val0": 6.581420176795158,
+    "val": 5.817119756952663,
+    "obj_val": 5.817119756952663,
+    "train0": 3.568160934448242,
+    "train": 1.137768856048584,
+    "step": 50,
+    "stopped": 300,
+    "seconds": 7.139681577682495,
+    "tau": 0.948830783367157,
+    "batch": 256,
+    "val_full": 5.817119756952663,
+    "val_top10T1": 6.736251980457204,
+    "start_val_top10T1": 7.6299405269739085,
+    "drift": 0.02960391342639923,
+    "agree_val": 0.11657121777534485,
+    "junk_top10": 0.1156659796833992,
+    "repeat_top10": 0.038296692073345184
+   },
+   "seconds": 17.164019346237183
+  }
+ }
+}

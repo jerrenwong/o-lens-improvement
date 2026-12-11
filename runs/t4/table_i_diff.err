@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/o-lens-improvement/scripts/x1/x1_table.py", line 227, in <module>
+    assert len(hit) == 1, f"cannot split pair {pr!r} into two row names"
+           ^^^^^^^^^^^^^
+AssertionError: cannot split pair 'A: CE full dist, ridge start, all-A: start = Task 1 ridge, all' into two row names

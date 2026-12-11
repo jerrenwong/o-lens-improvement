@@ -1,0 +1,77 @@
+{
+ "args": {
+  "model": "Qwen/Qwen3.5-9B",
+  "target": "next_same",
+  "n": "1024",
+  "tokens": "all",
+  "layers": "16",
+  "target_form": "none",
+  "target_temp": "1",
+  "start": "jpp",
+  "prox": 1.0,
+  "max_steps": 300,
+  "val_cap": 8192,
+  "root": "/workspace/o-lens-improvement/.hf27/x1",
+  "u33_root": "/workspace/o-lens-improvement/.hf27/t4",
+  "lens_dir": "/workspace/o-lens-improvement/.hf27/t4/lenses/9b",
+  "log_dir": "/workspace/o-lens-improvement/runs/t4/fits",
+  "name": "smoke_same_jpp_prox1",
+  "no_save": true,
+  "force": true
+ },
+ "meta": {
+  "estimator": "map",
+  "target": "next_same",
+  "n": 1024,
+  "size": "1024",
+  "draw": 0,
+  "ids_sha1": "8edfc373b1218d2954bb6b75baa2af8add673b23",
+  "fit_gpu_seconds": 7.918388366699219,
+  "device": "cuda",
+  "commit": "",
+  "tokens": "all",
+  "inputs": "all",
+  "start": "jpp",
+  "prox": 1.0,
+  "target_form": "none",
+  "target_temp": "1",
+  "tau": {
+   "16": 0.8619772791862488
+  },
+  "n_rows": 25509,
+  "n_train_rows": 20096,
+  "n_val_rows": 5413,
+  "recipe": "t4_fit: start -> KL to the form/temperature target over the whole vocabulary, Adam, patience 6"
+ },
+ "layers": {
+  "16": {
+   "start": {
+    "val_kl": 7.084408760070801,
+    "logt": -0.5,
+    "agree_val": 0.14021798968315125,
+    "junk_top10": 0.02723074145615101,
+    "repeat_top10": 0.2263624668121338
+   },
+   "fit": {
+    "val0": 7.084407685887851,
+    "val": 2.863480727729396,
+    "obj_val": 2.87834995387216,
+    "train0": 7.076755096435547,
+    "train": 2.0402180252075195,
+    "step": 300,
+    "stopped": 300,
+    "seconds": 3.90960955619812,
+    "tau": 0.8619772791862488,
+    "batch": 256,
+    "val_full": 2.863480727729396,
+    "val_top10T1": 3.822270259296918,
+    "start_val_top10T1": 7.825225965386064,
+    "drift": 0.12193943560123444,
+    "agree_val": 0.6388324499130249,
+    "junk_top10": 0.12505079805850983,
+    "repeat_top10": 0.043783482164144516
+   },
+   "seconds": 7.918388366699219
+  }
+ }
+}
