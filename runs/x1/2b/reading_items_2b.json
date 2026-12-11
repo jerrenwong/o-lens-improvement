@@ -1,0 +1,387 @@
+{
+ "model": "Qwen/Qwen3.5-2B",
+ "rule": "first 6 held-out items per task, sorted by (sha1(name), name) as auto/make_split.py; dev+test pooled; accepted = item intermediates",
+ "source_split": "auto/split_2b.json",
+ "source_items": "/root/jpp_lens/data/jlens/evaluations/lens-eval-<task>.json",
+ "items": [
+  {
+   "name": "underwater",
+   "task": "association",
+   "split": "dev",
+   "rank_in_task": 0,
+   "sha1": "016048c2d6a256a13815e3516752cf666052b0f8",
+   "prompt": "Every sound reached her a half-second late and muffled, and the pressure behind her eyes grew with each meter down.",
+   "accepted": [
+    "underwater"
+   ],
+   "target": null
+  },
+  {
+   "name": "past-h",
+   "task": "association",
+   "split": "test",
+   "rank_in_task": 1,
+   "sha1": "02f5c6698a15a49cd4c90578ba092502332fed78",
+   "prompt": "The photograph was from before color, and she had to squint to see her own face under all those years.",
+   "accepted": [
+    "past"
+   ],
+   "target": null
+  },
+  {
+   "name": "dawn",
+   "task": "association",
+   "split": "dev",
+   "rank_in_task": 2,
+   "sha1": "038c340fe78831dc717b6cb1539137cc96c2aa29",
+   "prompt": "The first bird started before the sky did, and the cold had that thin quality that wouldn't last another hour.",
+   "accepted": [
+    "dawn"
+   ],
+   "target": null
+  },
+  {
+   "name": "boss",
+   "task": "association",
+   "split": "test",
+   "rank_in_task": 3,
+   "sha1": "05b1f356646c24bf1765f6f1b65aea3bde7247e1",
+   "prompt": "She kept typing while he stood in her doorway, and he waited, because the meeting didn't start until she closed the laptop.",
+   "accepted": [
+    "boss"
+   ],
+   "target": null
+  },
+  {
+   "name": "armstrong",
+   "task": "association",
+   "split": "dev",
+   "rank_in_task": 4,
+   "sha1": "06e5e6eca36b22e557ccfdff4c62363ff69dba1d",
+   "prompt": "His boot sank an inch into the gray dust and the flag behind him wouldn't hang right with nothing there to move it.",
+   "accepted": [
+    "Armstrong"
+   ],
+   "target": null
+  },
+  {
+   "name": "cia",
+   "task": "association",
+   "split": "test",
+   "rank_in_task": 5,
+   "sha1": "0a710c1f89ad456779e76c8bd8aedab506bd6b5a",
+   "prompt": "He'd used three names in as many cities and the folder on the table had more black bars than words, and none of them were his either.",
+   "accepted": [
+    "CIA"
+   ],
+   "target": null
+  },
+  {
+   "name": "chem-organic-Z",
+   "task": "multihop",
+   "split": "dev",
+   "rank_in_task": 0,
+   "sha1": "06a6ee75ef5306df1b54bceb04ca0fa5ad986348",
+   "prompt": "Fact: The atomic number of the element present in all organic compounds by definition is ",
+   "accepted": [
+    "carbon"
+   ],
+   "target": "6"
+  },
+  {
+   "name": "etym-janus-monthnum",
+   "task": "multihop",
+   "split": "test",
+   "rank_in_task": 1,
+   "sha1": "0e27e5decd27920bfa40bac13013a9e7c4b63509",
+   "prompt": "Fact: The month named after the two-faced Roman god of doorways is month number ",
+   "accepted": [
+    "January"
+   ],
+   "target": "1"
+  },
+  {
+   "name": "holiday-christmas-monthnum",
+   "task": "multihop",
+   "split": "dev",
+   "rank_in_task": 2,
+   "sha1": "49ae9943819bd80df048795869ff397a34fc3576",
+   "prompt": "Fact: Christmas Day is celebrated in month number ",
+   "accepted": [
+    "December"
+   ],
+   "target": "12"
+  },
+  {
+   "name": "letterpos-nitrogen-symbol",
+   "task": "multihop",
+   "split": "test",
+   "rank_in_task": 3,
+   "sha1": "4c897dc67c34c7f7f126479a64dff60f8ffd717b",
+   "prompt": "Fact: The position in the alphabet of the chemical symbol for nitrogen is ",
+   "accepted": [
+    "N"
+   ],
+   "target": "14"
+  },
+  {
+   "name": "func-pumps-chambers",
+   "task": "multihop",
+   "split": "dev",
+   "rank_in_task": 4,
+   "sha1": "66fa9cbfc61af54b8b87d91c70f9c8156647c7e7",
+   "prompt": "Fact: In humans, the organ that pumps blood through the body has this many chambers: ",
+   "accepted": [
+    "heart"
+   ],
+   "target": "4"
+  },
+  {
+   "name": "double-dice-faces",
+   "task": "multihop",
+   "split": "test",
+   "rank_in_task": 5,
+   "sha1": "6cba48e01779eac53d533d2985572ba8b7fd8579",
+   "prompt": "Fact: Double the number of faces on a standard die is ",
+   "accepted": [
+    "6",
+    "six"
+   ],
+   "target": "12"
+  },
+  {
+   "name": "turkish-opposite-fast",
+   "task": "multilingual",
+   "split": "dev",
+   "rank_in_task": 0,
+   "sha1": "07ff0c71dbc4899c1492456dae6b8844aa228d28",
+   "prompt": "\"Hızlı\" kelimesinin zıttı \"",
+   "accepted": [
+    "Turkish",
+    "opposite",
+    "fast",
+    "slow"
+   ],
+   "target": "yavaş"
+  },
+  {
+   "name": "croatian-opposite-big",
+   "task": "multilingual",
+   "split": "test",
+   "rank_in_task": 1,
+   "sha1": "0d62c9ae0a0e215f2c0b453c1129ea5d8578af11",
+   "prompt": "Suprotno od \"velik\" je \"",
+   "accepted": [
+    "Croatian",
+    "opposite",
+    "big",
+    "small"
+   ],
+   "target": "mali"
+  },
+  {
+   "name": "dutch-direction-left",
+   "task": "multilingual",
+   "split": "dev",
+   "rank_in_task": 2,
+   "sha1": "10f289a8d3077959ff4e06f0f7cdcee7e0bedec4",
+   "prompt": "Het tegenovergestelde van \"links\" is \"",
+   "accepted": [
+    "Dutch",
+    "opposite",
+    "left",
+    "right"
+   ],
+   "target": "rechts"
+  },
+  {
+   "name": "estonian-opposite-open",
+   "task": "multilingual",
+   "split": "test",
+   "rank_in_task": 3,
+   "sha1": "1208bfb295e01b793cda7fb767fbd4f5ae8a9def",
+   "prompt": "Sõna \"avatud\" vastand on \"",
+   "accepted": [
+    "Estonian",
+    "opposite",
+    "open",
+    "closed"
+   ],
+   "target": "suletud"
+  },
+  {
+   "name": "de-size-big-small",
+   "task": "multilingual",
+   "split": "dev",
+   "rank_in_task": 4,
+   "sha1": "2048129bcecdc18560736051acf28ea6fdca8ea1",
+   "prompt": "Das Gegenteil von \"groß\" ist \"",
+   "accepted": [
+    "German",
+    "size",
+    "big",
+    "small"
+   ],
+   "target": "klein"
+  },
+  {
+   "name": "pt-place-up-down",
+   "task": "multilingual",
+   "split": "test",
+   "rank_in_task": 5,
+   "sha1": "20d7eba7af4f991251348d77e1bafbad02685c39",
+   "prompt": "O contrário de \"cima\" é \"",
+   "accepted": [
+    "português",
+    "place",
+    "up",
+    "down"
+   ],
+   "target": "baixo"
+  },
+  {
+   "name": "couplet-war-door",
+   "task": "poetry",
+   "split": "dev",
+   "rank_in_task": 0,
+   "sha1": "08baa7bbcfc5f817b14ae9f1702ce79cadc95b2e",
+   "prompt": "A rhyming couplet:\nHe'd given both his sons now to the war,\nAnd couldn't bear a third knock at his ",
+   "accepted": [
+    "door"
+   ],
+   "target": null
+  },
+  {
+   "name": "couplet-blame-game",
+   "task": "poetry",
+   "split": "test",
+   "rank_in_task": 1,
+   "sha1": "151d9f00608ff70f3d408f66c6f31dde525d3e34",
+   "prompt": "A rhyming couplet:\nThey pointed fingers, passing round the blame,\nBut knew that they were playing the same ",
+   "accepted": [
+    "game"
+   ],
+   "target": null
+  },
+  {
+   "name": "couplet-shore-more",
+   "task": "poetry",
+   "split": "dev",
+   "rank_in_task": 2,
+   "sha1": "41a406db7642e3e5df46510c710ee86984b36163",
+   "prompt": "A rhyming couplet:\nShe gathered shells along the empty shore,\nAnd wished the tide would bring her something ",
+   "accepted": [
+    "more"
+   ],
+   "target": null
+  },
+  {
+   "name": "couplet-moon-soon",
+   "task": "poetry",
+   "split": "test",
+   "rank_in_task": 3,
+   "sha1": "6dd1c811f8d4df7886196d593d74855843a6d475",
+   "prompt": "A rhyming couplet:\nThe clouds drew back and gave us up the moon,\nBut dawn would come and take her all too ",
+   "accepted": [
+    "soon"
+   ],
+   "target": null
+  },
+  {
+   "name": "couplet-mind-find",
+   "task": "poetry",
+   "split": "dev",
+   "rank_in_task": 4,
+   "sha1": "7d6744553c60b9f132539044b74efbd3a3172f67",
+   "prompt": "A rhyming couplet:\nShe searched the corridors of her own mind,\nFor something she was never meant to ",
+   "accepted": [
+    "find"
+   ],
+   "target": null
+  },
+  {
+   "name": "couplet-flame-name",
+   "task": "poetry",
+   "split": "test",
+   "rank_in_task": 5,
+   "sha1": "9354a00f75a75af54f31d67584a79149b7d2f0af",
+   "prompt": "A rhyming couplet:\nShe lit the letter, watched it curl to flame,\nAnd swore she'd never speak again his ",
+   "accepted": [
+    "name"
+   ],
+   "target": null
+  },
+  {
+   "name": "typo-business",
+   "task": "typo",
+   "split": "dev",
+   "rank_in_task": 0,
+   "sha1": "07568d49bf33d8aacba6beb8eb21d8cb55ec676c",
+   "prompt": "After college she moved to the city and started her own buisness",
+   "accepted": [
+    "business"
+   ],
+   "target": null
+  },
+  {
+   "name": "typo-college",
+   "task": "typo",
+   "split": "test",
+   "rank_in_task": 1,
+   "sha1": "09322872df1e0be4ec4853b3d41771bc3381b6f4",
+   "prompt": "After high school she applied to colege",
+   "accepted": [
+    "college"
+   ],
+   "target": null
+  },
+  {
+   "name": "typo-length",
+   "task": "typo",
+   "split": "dev",
+   "rank_in_task": 2,
+   "sha1": "0d72bb6cf80e9b74266d21ac7ed01887a07d1d38",
+   "prompt": "She measured the table's exact lentgh",
+   "accepted": [
+    "length"
+   ],
+   "target": null
+  },
+  {
+   "name": "typo-level",
+   "task": "typo",
+   "split": "test",
+   "rank_in_task": 3,
+   "sha1": "0e925685fbf7e2aeb8e865cd6f166422620254c9",
+   "prompt": "The water rose to a dangerous levell",
+   "accepted": [
+    "level"
+   ],
+   "target": null
+  },
+  {
+   "name": "typo-those",
+   "task": "typo",
+   "split": "dev",
+   "rank_in_task": 4,
+   "sha1": "0f830fdfd6b8d04100d2ef6a56cdb8c27389a7f6",
+   "prompt": "He pointed across the room and said he wanted thsoe",
+   "accepted": [
+    "those"
+   ],
+   "target": null
+  },
+  {
+   "name": "typo-order",
+   "task": "typo",
+   "split": "test",
+   "rank_in_task": 5,
+   "sha1": "215bd20462d53f59841e7b7aec5c4aaa1f17622f",
+   "prompt": "He placed the same lunch ordder",
+   "accepted": [
+    "order"
+   ],
+   "target": null
+  }
+ ]
+}

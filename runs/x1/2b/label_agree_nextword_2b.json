@@ -1,0 +1,94 @@
+{
+ "label": "nextword",
+ "rule": "top-1 over word tokens (f4 rule) of the final norm + LM head of the stored state; real next = pool cont_ids[0]; norm = st1 NORM word groups",
+ "all_val_ids": {
+  "n": 2000,
+  "nextword_eq_real_next_exact": 0.026499999687075615,
+  "nextword_eq_real_next_norm": 0.02850000001490116,
+  "nextword_eq_unstated_exact": 0.2409999966621399,
+  "nextword_eq_unstated_norm": 0.24300000071525574,
+  "unstated_eq_real_next_norm": 0.017500000074505806
+ },
+ "unstated_valid": {
+  "n": 1999,
+  "nextword_eq_real_next_exact": 0.02651325613260269,
+  "nextword_eq_real_next_norm": 0.028514256700873375,
+  "nextword_eq_unstated_exact": 0.24112056195735931,
+  "nextword_eq_unstated_norm": 0.24312156438827515,
+  "unstated_eq_real_next_norm": 0.01750875450670719
+ },
+ "examples": [
+  {
+   "id": 0,
+   "real": " he",
+   "nextword": " grandma",
+   "unstated": " grandma"
+  },
+  {
+   "id": 1,
+   "real": " Max",
+   "nextword": " window",
+   "unstated": " light"
+  },
+  {
+   "id": 2,
+   "real": ":",
+   "nextword": " woj",
+   "unstated": " war"
+  },
+  {
+   "id": 3,
+   "real": " Most",
+   "nextword": " season",
+   "unstated": " trade"
+  },
+  {
+   "id": 4,
+   "real": "\n\n",
+   "nextword": " le",
+   "unstated": " constellation"
+  },
+  {
+   "id": 5,
+   "real": " They",
+   "nextword": " floor",
+   "unstated": " wood"
+  },
+  {
+   "id": 6,
+   "real": " It",
+   "nextword": " cabinet",
+   "unstated": " inquiry"
+  },
+  {
+   "id": 7,
+   "real": "ł",
+   "nextword": " Po",
+   "unstated": " Polish"
+  },
+  {
+   "id": 8,
+   "real": " The",
+   "nextword": " women",
+   "unstated": " actress"
+  },
+  {
+   "id": 9,
+   "real": "2",
+   "nextword": " população",
+   "unstated": " population"
+  },
+  {
+   "id": 10,
+   "real": " XX",
+   "nextword": " trzy",
+   "unstated": " years"
+  },
+  {
+   "id": 11,
+   "real": " Perth",
+   "nextword": " stadium",
+   "unstated": " cricket"
+  }
+ ]
+}
