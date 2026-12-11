@@ -60,3 +60,10 @@ Reading: 30 fixed items, scripts/x1/x1_reading_dump.py, batch t4, 6-8 lenses.
 - So: (i) hurts the J-lens side unless held near J++; (ii) fit-time filtering closes most of the no-filter vs full-filter gap on the A-lens side, less on the J-lens side; (iii) small effects.
 
 No verdict thresholds. Nothing is tuned on scored items.
+
+## Amendment (11 Dec 00:55Z, before any next_33 lens is fitted or scored)
+- The unmasked next_33 store collects at ~1 chunk of 500 pool ids per 5 min on the shared GPU (full store: ~14 h). next_33 fits therefore use
+  **n = 16,384** (the first 16,384 training ids, last4 inputs; its chunks are collected first). Reference rows for next_33 become Task 1's
+  map__next_33__n16384__{ridge,ce}. next_same and asked stay at n = all. The rest of the store keeps being collected; nothing else changes.
+- J++ start rows are the released J++ (x1_9b_ref_jpp). Scoring uses the coordinator's load-once batch scorer (verified identical to auto/evaluate.py);
+  run names `t4_9b_<lens file stem>`.

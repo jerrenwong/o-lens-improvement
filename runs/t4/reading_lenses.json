@@ -1,0 +1,58 @@
+[
+ {
+  "name": "A-side CE full dist (none, T1)",
+  "cand": "auto/candidates/x1_lens.py",
+  "env": {
+   "X1_LENS": "/workspace/o-lens-improvement/.hf27/t4/lenses/9b/t4__asked__nall__ridge__none__T1.pt"
+  }
+ },
+ {
+  "name": "A-side CE tokens-filtered (T1)",
+  "cand": "auto/candidates/x1_lens.py",
+  "env": {
+   "X1_LENS": "/workspace/o-lens-improvement/.hf27/t4/lenses/9b/t4__asked__nall__ridge__tokens__T1.pt"
+  }
+ },
+ {
+  "name": "A-side Task 1 recipe (top-10)",
+  "cand": "auto/candidates/x1_lens.py",
+  "env": {
+   "X1_LENS": "/workspace/o-lens-improvement/.hf27/x1/lenses/9b/map__asked__nall__ce.pt"
+  }
+ },
+ {
+  "name": "J-side next_same J++ free",
+  "cand": "auto/candidates/x1_lens.py",
+  "env": {
+   "X1_LENS": "/workspace/o-lens-improvement/.hf27/t4/lenses/9b/t4__next_same__nall__jppfree__none__T1.pt"
+  }
+ },
+ {
+  "name": "J-side next_same J++ prox100",
+  "cand": "auto/candidates/x1_lens.py",
+  "env": {
+   "X1_LENS": "/workspace/o-lens-improvement/.hf27/t4/lenses/9b/t4__next_same__nall__jppprox100__none__T1.pt"
+  }
+ },
+ {
+  "name": "J-side next_same J++ prox100 tokens",
+  "cand": "auto/candidates/x1_lens.py",
+  "env": {
+   "X1_LENS": "/workspace/o-lens-improvement/.hf27/t4/lenses/9b/t4__next_same__nall__jppprox100__tokens__T1.pt"
+  }
+ },
+ {
+  "name": "J-side next_same ridge start",
+  "cand": "auto/candidates/x1_lens.py",
+  "env": {
+   "X1_LENS": "/workspace/o-lens-improvement/.hf27/t4/lenses/9b/t4__next_same__nall__ridge__none__T1.pt"
+  }
+ },
+ {
+  "name": "released J++",
+  "cand": "auto/candidates/x1_lens.py",
+  "env": {
+   "X1_LENS": "/workspace/o-lens-improvement/.hf27/x1/lenses/9b/ref__released_jpp.pt"
+  }
+ }
+]
