@@ -1,0 +1,242 @@
+{
+"arm 1 J++|inferable|raw": {
+"n": 5,
+"atT": 4,
+"early": 0,
+"inferE": 65,
+"before_T": 5,
+"none": 0,
+"rep": 0.834265224238954,
+"bg": 2.818175651282768
+},
+"arm 1 J++|inferable|al1": {
+"n": 5,
+"atT": 4,
+"early": 0,
+"inferE": 23,
+"before_T": 4,
+"none": 1,
+"rep": 0.2718328896729453,
+"bg": 1.341653565314607
+},
+"arm 1 J++|inferable|al0.5": {
+"n": 5,
+"atT": 4,
+"early": 0,
+"inferE": 43,
+"before_T": 5,
+"none": 0,
+"rep": 0.48506123649732313,
+"bg": 1.918068948048772
+},
+"arm 1 J++|surprise|raw": {
+"n": 7,
+"atT": 7,
+"early": 22,
+"inferE": 0,
+"before_T": 5,
+"none": 0,
+"rep": 1.2201465460631722,
+"bg": 3.686315381181739
+},
+"arm 1 J++|surprise|al1": {
+"n": 7,
+"atT": 6,
+"early": 11,
+"inferE": 0,
+"before_T": 4,
+"none": 0,
+"rep": 0.4539509710317278,
+"bg": 1.5921726771156564
+},
+"arm 1 J++|surprise|al0.5": {
+"n": 7,
+"atT": 7,
+"early": 18,
+"inferE": 0,
+"before_T": 5,
+"none": 0,
+"rep": 0.7339417180029056,
+"bg": 2.4590890971967236
+},
+"arm 2 A-lens|inferable|raw": {
+"n": 5,
+"atT": 5,
+"early": 0,
+"inferE": 114,
+"before_T": 5,
+"none": 0,
+"rep": 1.5960646263938045,
+"bg": 3.2775239026889795
+},
+"arm 2 A-lens|inferable|al1": {
+"n": 5,
+"atT": 3,
+"early": 0,
+"inferE": 24,
+"before_T": 5,
+"none": 0,
+"rep": 0.46522109922302235,
+"bg": 1.248262760716906
+},
+"arm 2 A-lens|inferable|al0.5": {
+"n": 5,
+"atT": 5,
+"early": 0,
+"inferE": 86,
+"before_T": 5,
+"none": 0,
+"rep": 0.9396780507770323,
+"bg": 2.6268822275792196
+},
+"arm 2 A-lens|surprise|raw": {
+"n": 7,
+"atT": 7,
+"early": 30,
+"inferE": 0,
+"before_T": 6,
+"none": 0,
+"rep": 2.85417079342243,
+"bg": 5.324288423556064
+},
+"arm 2 A-lens|surprise|al1": {
+"n": 7,
+"atT": 6,
+"early": 16,
+"inferE": 0,
+"before_T": 6,
+"none": 0,
+"rep": 0.7085211768949792,
+"bg": 1.5154578692604352
+},
+"arm 2 A-lens|surprise|al0.5": {
+"n": 7,
+"atT": 7,
+"early": 35,
+"inferE": 0,
+"before_T": 6,
+"none": 0,
+"rep": 1.5658398227870385,
+"bg": 3.9271831585035435
+},
+"arm 3 J++ + A (A centred)|inferable|raw": {
+"n": 5,
+"atT": 5,
+"early": 0,
+"inferE": 106,
+"before_T": 5,
+"none": 0,
+"rep": 1.3931127541332515,
+"bg": 3.321149367059125
+},
+"arm 3 J++ + A (A centred)|inferable|al1": {
+"n": 5,
+"atT": 5,
+"early": 0,
+"inferE": 59,
+"before_T": 5,
+"none": 0,
+"rep": 0.8020657580682177,
+"bg": 2.4050568307538227
+},
+"arm 3 J++ + A (A centred)|inferable|al0.5": {
+"n": 5,
+"atT": 5,
+"early": 0,
+"inferE": 86,
+"before_T": 5,
+"none": 0,
+"rep": 1.0948404727993069,
+"bg": 2.8970406957109085
+},
+"arm 3 J++ + A (A centred)|surprise|raw": {
+"n": 7,
+"atT": 7,
+"early": 28,
+"inferE": 0,
+"before_T": 5,
+"none": 0,
+"rep": 2.2294954707393067,
+"bg": 4.938091307467644
+},
+"arm 3 J++ + A (A centred)|surprise|al1": {
+"n": 7,
+"atT": 7,
+"early": 24,
+"inferE": 0,
+"before_T": 6,
+"none": 0,
+"rep": 1.1609003043777812,
+"bg": 2.8564265606888557
+},
+"arm 3 J++ + A (A centred)|surprise|al0.5": {
+"n": 7,
+"atT": 7,
+"early": 28,
+"inferE": 0,
+"before_T": 6,
+"none": 0,
+"rep": 1.6962191836412002,
+"bg": 4.110118751064938
+},
+"arm 4 J++ + A (both centred)|inferable|raw": {
+"n": 5,
+"atT": 5,
+"early": 0,
+"inferE": 106,
+"before_T": 5,
+"none": 0,
+"rep": 1.3931127541332515,
+"bg": 3.321149367059125
+},
+"arm 4 J++ + A (both centred)|inferable|al1": {
+"n": 5,
+"atT": 4,
+"early": 0,
+"inferE": 32,
+"before_T": 5,
+"none": 0,
+"rep": 0.41020392442455206,
+"bg": 1.4815399038069619
+},
+"arm 4 J++ + A (both centred)|inferable|al0.5": {
+"n": 5,
+"atT": 5,
+"early": 0,
+"inferE": 72,
+"before_T": 5,
+"none": 0,
+"rep": 0.8372943995015101,
+"bg": 2.494984220149297
+},
+"arm 4 J++ + A (both centred)|surprise|raw": {
+"n": 7,
+"atT": 7,
+"early": 28,
+"inferE": 0,
+"before_T": 5,
+"none": 0,
+"rep": 2.2294954707393067,
+"bg": 4.938091307467644
+},
+"arm 4 J++ + A (both centred)|surprise|al1": {
+"n": 7,
+"atT": 7,
+"early": 13,
+"inferE": 0,
+"before_T": 4,
+"none": 0,
+"rep": 0.6332961101326628,
+"bg": 1.7535562383156824
+},
+"arm 4 J++ + A (both centred)|surprise|al0.5": {
+"n": 7,
+"atT": 7,
+"early": 27,
+"inferE": 0,
+"before_T": 6,
+"none": 0,
+"rep": 1.2646852871535255,
+"bg": 3.2468207196699717
+}
+}

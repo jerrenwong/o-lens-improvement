@@ -1,7 +1,7 @@
 # t5 set C v1 (Task 5, read-time centring)
 12 short transcripts written in advance by the t5 agent, each with a note fixed before any read-out:
 - `T` = the word at whose (first) token concept X should first be readable; before T it should not be.
-- `X` = target word list; a hit = any token of ' '+word or word (first token, >= 3 letters) in the top 10 (f4 groups).
+- `X` = target word list; a hit = any token of ' '+word or word (first token, >= 3 letters; at analysis, groups whose top-10 string has < 4 letters/digits and is not the whole word are dropped: fragments such as " IC" of Iceland, " ca" of café, "pe" of peanut, " rel" of relativity) in the top 10 (f4 groups).
 - `background` = words present throughout (theme words centring is expected to remove).
 Read at every token from index 3 on, arms 1-4 of runs/t5/SPEC.md, raw and centred (EARLIER).
 

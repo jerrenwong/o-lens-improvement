@@ -1,0 +1,65 @@
+[
+ {
+  "name": "J++ raw",
+  "cand": "auto/candidates/t5_centre_r30.py",
+  "env": {
+   "T5_ARM": "1",
+   "T5_ALPHA": "0",
+   "T5_CTRL": "none"
+  }
+ },
+ {
+  "name": "A-lens raw",
+  "cand": "auto/candidates/t5_centre_r30.py",
+  "env": {
+   "T5_ARM": "2",
+   "T5_ALPHA": "0",
+   "T5_CTRL": "none"
+  }
+ },
+ {
+  "name": "J++ + A raw",
+  "cand": "auto/candidates/t5_centre_r30.py",
+  "env": {
+   "T5_ARM": "3",
+   "T5_ALPHA": "0",
+   "T5_CTRL": "none"
+  }
+ },
+ {
+  "name": "J++ centred a=1",
+  "cand": "auto/candidates/t5_centre_r30.py",
+  "env": {
+   "T5_ARM": "1",
+   "T5_ALPHA": "1",
+   "T5_CTRL": "none"
+  }
+ },
+ {
+  "name": "A-lens centred a=1",
+  "cand": "auto/candidates/t5_centre_r30.py",
+  "env": {
+   "T5_ARM": "2",
+   "T5_ALPHA": "1",
+   "T5_CTRL": "none"
+  }
+ },
+ {
+  "name": "J++ + A (A centred) centred a=1",
+  "cand": "auto/candidates/t5_centre_r30.py",
+  "env": {
+   "T5_ARM": "3",
+   "T5_ALPHA": "1",
+   "T5_CTRL": "none"
+  }
+ },
+ {
+  "name": "J++ + A (both centred) centred a=1",
+  "cand": "auto/candidates/t5_centre_r30.py",
+  "env": {
+   "T5_ARM": "4",
+   "T5_ALPHA": "1",
+   "T5_CTRL": "none"
+  }
+ }
+]

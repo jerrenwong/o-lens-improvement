@@ -1,0 +1,272 @@
+{
+ "underwater": {
+  "FB": "J++ raw",
+  "KA": "J++ + A raw",
+  "AA": "J++ + A (both centred) centred a=1",
+  "FK": "J++ + A (A centred) centred a=1",
+  "PN": "A-lens centred a=1",
+  "DR": "A-lens raw",
+  "PC": "J++ centred a=1"
+ },
+ "past-h": {
+  "ZJ": "J++ + A (A centred) centred a=1",
+  "MZ": "J++ raw",
+  "BY": "A-lens centred a=1",
+  "UG": "J++ centred a=1",
+  "AV": "J++ + A raw",
+  "QP": "J++ + A (both centred) centred a=1",
+  "PF": "A-lens raw"
+ },
+ "dawn": {
+  "TG": "J++ + A (both centred) centred a=1",
+  "XV": "A-lens raw",
+  "RD": "J++ + A (A centred) centred a=1",
+  "DE": "A-lens centred a=1",
+  "FG": "J++ centred a=1",
+  "YB": "J++ raw",
+  "JE": "J++ + A raw"
+ },
+ "boss": {
+  "CM": "J++ + A raw",
+  "GX": "A-lens raw",
+  "UE": "J++ + A (A centred) centred a=1",
+  "NM": "J++ + A (both centred) centred a=1",
+  "WR": "J++ raw",
+  "DM": "J++ centred a=1",
+  "WG": "A-lens centred a=1"
+ },
+ "armstrong": {
+  "UT": "A-lens raw",
+  "PJ": "J++ raw",
+  "VR": "J++ + A (both centred) centred a=1",
+  "XM": "J++ centred a=1",
+  "AJ": "J++ + A (A centred) centred a=1",
+  "NR": "A-lens centred a=1",
+  "XF": "J++ + A raw"
+ },
+ "cia": {
+  "UR": "J++ centred a=1",
+  "GJ": "J++ + A (A centred) centred a=1",
+  "ES": "A-lens centred a=1",
+  "TG": "J++ + A raw",
+  "VE": "J++ + A (both centred) centred a=1",
+  "YH": "J++ raw",
+  "EB": "A-lens raw"
+ },
+ "chem-photosynthesis-Z": {
+  "XQ": "J++ + A (both centred) centred a=1",
+  "AD": "J++ + A raw",
+  "VW": "J++ + A (A centred) centred a=1",
+  "VF": "A-lens raw",
+  "PA": "A-lens centred a=1",
+  "RY": "J++ raw",
+  "CM": "J++ centred a=1"
+ },
+ "chem-organic-Z": {
+  "EU": "A-lens raw",
+  "EX": "J++ raw",
+  "DY": "A-lens centred a=1",
+  "ZN": "J++ + A raw",
+  "AA": "J++ + A (both centred) centred a=1",
+  "ZJ": "J++ centred a=1",
+  "XH": "J++ + A (A centred) centred a=1"
+ },
+ "etym-janus-monthnum": {
+  "ZA": "J++ + A (both centred) centred a=1",
+  "KC": "J++ raw",
+  "JA": "A-lens centred a=1",
+  "BE": "J++ + A (A centred) centred a=1",
+  "MX": "A-lens raw",
+  "TW": "J++ centred a=1",
+  "TG": "J++ + A raw"
+ },
+ "dual-stars-visible-opposite": {
+  "AQ": "J++ raw",
+  "KD": "A-lens centred a=1",
+  "MM": "J++ + A (both centred) centred a=1",
+  "TJ": "A-lens raw",
+  "FR": "J++ + A (A centred) centred a=1",
+  "AD": "J++ centred a=1",
+  "HQ": "J++ + A raw"
+ },
+ "pred-valentines-prevmonth": {
+  "UN": "J++ + A (A centred) centred a=1",
+  "MF": "J++ raw",
+  "WE": "A-lens raw",
+  "AM": "A-lens centred a=1",
+  "PT": "J++ + A (both centred) centred a=1",
+  "VT": "J++ centred a=1",
+  "TX": "J++ + A raw"
+ },
+ "holiday-christmas-monthnum": {
+  "HX": "J++ centred a=1",
+  "CM": "J++ + A (both centred) centred a=1",
+  "NP": "A-lens centred a=1",
+  "UT": "J++ raw",
+  "VW": "J++ + A (A centred) centred a=1",
+  "MB": "A-lens raw",
+  "WH": "J++ + A raw"
+ },
+ "fr-time-old-young": {
+  "HY": "J++ raw",
+  "GE": "A-lens raw",
+  "QK": "J++ centred a=1",
+  "TG": "J++ + A raw",
+  "WZ": "J++ + A (both centred) centred a=1",
+  "ZF": "J++ + A (A centred) centred a=1",
+  "DC": "A-lens centred a=1"
+ },
+ "pt-place-near-far": {
+  "HP": "J++ raw",
+  "FD": "J++ + A (both centred) centred a=1",
+  "NP": "A-lens centred a=1",
+  "JL": "J++ + A raw",
+  "HF": "J++ centred a=1",
+  "XK": "A-lens raw",
+  "EF": "J++ + A (A centred) centred a=1"
+ },
+ "turkish-opposite-fast": {
+  "TJ": "J++ + A (A centred) centred a=1",
+  "AG": "J++ + A (both centred) centred a=1",
+  "VJ": "A-lens raw",
+  "BL": "J++ + A raw",
+  "ZS": "A-lens centred a=1",
+  "QM": "J++ raw",
+  "VN": "J++ centred a=1"
+ },
+ "croatian-opposite-big": {
+  "YV": "J++ + A raw",
+  "CS": "A-lens centred a=1",
+  "JA": "J++ + A (both centred) centred a=1",
+  "PU": "J++ centred a=1",
+  "ZC": "J++ raw",
+  "TY": "A-lens raw",
+  "GY": "J++ + A (A centred) centred a=1"
+ },
+ "fr-number-after-four": {
+  "XB": "J++ + A raw",
+  "CQ": "A-lens raw",
+  "EW": "J++ + A (both centred) centred a=1",
+  "BM": "J++ centred a=1",
+  "JN": "J++ raw",
+  "QP": "A-lens centred a=1",
+  "CU": "J++ + A (A centred) centred a=1"
+ },
+ "dutch-direction-left": {
+  "JK": "J++ + A raw",
+  "QB": "A-lens centred a=1",
+  "BA": "J++ + A (A centred) centred a=1",
+  "HN": "J++ raw",
+  "RZ": "J++ centred a=1",
+  "HU": "J++ + A (both centred) centred a=1",
+  "BM": "A-lens raw"
+ },
+ "couplet-chase-face": {
+  "NA": "J++ + A (both centred) centred a=1",
+  "DX": "J++ + A raw",
+  "UN": "J++ centred a=1",
+  "FD": "J++ + A (A centred) centred a=1",
+  "PU": "J++ raw",
+  "WX": "A-lens raw",
+  "XM": "A-lens centred a=1"
+ },
+ "couplet-scar-star": {
+  "KG": "A-lens centred a=1",
+  "FU": "A-lens raw",
+  "XG": "J++ + A (A centred) centred a=1",
+  "UT": "J++ centred a=1",
+  "LT": "J++ raw",
+  "XY": "J++ + A raw",
+  "ZK": "J++ + A (both centred) centred a=1"
+ },
+ "couplet-blame-game": {
+  "SG": "J++ centred a=1",
+  "JF": "J++ + A raw",
+  "TU": "A-lens raw",
+  "CM": "J++ + A (both centred) centred a=1",
+  "GL": "A-lens centred a=1",
+  "RL": "J++ + A (A centred) centred a=1",
+  "DB": "J++ raw"
+ },
+ "couplet-sleep-deep": {
+  "NK": "A-lens centred a=1",
+  "SW": "J++ + A (both centred) centred a=1",
+  "UC": "A-lens raw",
+  "NB": "J++ raw",
+  "SQ": "J++ + A raw",
+  "GA": "J++ centred a=1",
+  "NS": "J++ + A (A centred) centred a=1"
+ },
+ "couplet-clear-year": {
+  "AK": "A-lens centred a=1",
+  "YK": "J++ + A (both centred) centred a=1",
+  "WL": "J++ centred a=1",
+  "GB": "A-lens raw",
+  "XD": "J++ + A raw",
+  "XE": "J++ raw",
+  "DJ": "J++ + A (A centred) centred a=1"
+ },
+ "couplet-brook-look": {
+  "SF": "J++ raw",
+  "UR": "J++ + A (both centred) centred a=1",
+  "FH": "J++ + A (A centred) centred a=1",
+  "TS": "A-lens raw",
+  "VF": "J++ centred a=1",
+  "MA": "J++ + A raw",
+  "WX": "A-lens centred a=1"
+ },
+ "typo-business": {
+  "JL": "J++ + A (A centred) centred a=1",
+  "VX": "J++ + A raw",
+  "AH": "J++ centred a=1",
+  "SC": "A-lens centred a=1",
+  "DQ": "J++ raw",
+  "RC": "A-lens raw",
+  "XX": "J++ + A (both centred) centred a=1"
+ },
+ "typo-college": {
+  "NH": "A-lens centred a=1",
+  "YE": "J++ centred a=1",
+  "QS": "J++ raw",
+  "AU": "A-lens raw",
+  "KZ": "J++ + A (both centred) centred a=1",
+  "SW": "J++ + A (A centred) centred a=1",
+  "UP": "J++ + A raw"
+ },
+ "typo-water": {
+  "YH": "J++ raw",
+  "QN": "J++ centred a=1",
+  "NS": "J++ + A (A centred) centred a=1",
+  "NH": "J++ + A (both centred) centred a=1",
+  "AN": "A-lens centred a=1",
+  "UH": "A-lens raw",
+  "EZ": "J++ + A raw"
+ },
+ "typo-length": {
+  "ED": "A-lens centred a=1",
+  "ZL": "J++ raw",
+  "CZ": "J++ + A (both centred) centred a=1",
+  "AG": "J++ centred a=1",
+  "UJ": "A-lens raw",
+  "HH": "J++ + A raw",
+  "VA": "J++ + A (A centred) centred a=1"
+ },
+ "typo-level": {
+  "HT": "J++ raw",
+  "AR": "A-lens raw",
+  "VD": "J++ + A raw",
+  "TZ": "J++ + A (A centred) centred a=1",
+  "BB": "J++ + A (both centred) centred a=1",
+  "ZN": "J++ centred a=1",
+  "WD": "A-lens centred a=1"
+ },
+ "typo-person": {
+  "YD": "J++ + A (both centred) centred a=1",
+  "DT": "J++ + A raw",
+  "JG": "J++ + A (A centred) centred a=1",
+  "JJ": "J++ centred a=1",
+  "BM": "J++ raw",
+  "UV": "A-lens centred a=1",
+  "QP": "A-lens raw"
+ }
+}
