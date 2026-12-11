@@ -1,0 +1,48 @@
+{
+ "chosen": "v2",
+ "counts": {
+  "raw": {
+   "a": 277,
+   "b": 29,
+   "c": 384,
+   "d": 381,
+   "primary": 193,
+   "strict": 22,
+   "n": 457,
+   "sides": 914,
+   "twohop_answer_sides": 172,
+   "list_sides": 28,
+   "primary_halfA": 85,
+   "strict_halfA": 11
+  },
+  "v1": {
+   "a": 387,
+   "b": 30,
+   "c": 356,
+   "d": 381,
+   "primary": 257,
+   "strict": 28,
+   "n": 457,
+   "sides": 914,
+   "twohop_answer_sides": 219,
+   "list_sides": 0,
+   "primary_halfA": 129,
+   "strict_halfA": 14
+  },
+  "v2": {
+   "a": 402,
+   "b": 24,
+   "c": 352,
+   "d": 369,
+   "primary": 268,
+   "strict": 21,
+   "n": 444,
+   "sides": 888,
+   "twohop_answer_sides": 202,
+   "list_sides": 0,
+   "primary_halfA": 129,
+   "strict_halfA": 7,
+   "no version": 13
+  }
+ }
+}

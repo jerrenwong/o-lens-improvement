@@ -39,7 +39,7 @@ else:
     from olens.readout import Bench
     fs = importlib.util.spec_from_file_location("w1_filters", f"{R}/auto/filters.py"); fm = importlib.util.module_from_spec(fs); fs.loader.exec_module(fm)
     b = Bench.load(f"{R}/artifacts/bench/qwen3.6-27b.pt"); idx = b.index("held-out")
-    tok = ar.tok; V = 248320 if False else None
+    tok = ar.tok
     from safetensors import safe_open
     texts = fm.decode_all(tok, len(tok))
     FL = fm.Filters(tok, len(texts), [b]); F4 = FL.get("f4")
@@ -56,7 +56,7 @@ else:
         if len(words) == 30000:
             break
     print("words", len(words), words[:10], words[-5:], flush=True)
-    wg = torch.tensor([g for _, _, g in words])
+    g2w = {g: j for j, (_, _, g) in enumerate(words)}
     out = {"words": [[i, s] for i, s, _ in words], "ranks": {}, "top50": {}}
     for L in LAYERS:
         D = o8_lib.ar_many(ar, [s for _, s, _ in words], L, bs=512)
@@ -69,10 +69,11 @@ else:
             out["top50"][f"{key}|{L}"] = [words[j][1] for j in order[:50].tolist()]
             for conc, cids in b.candidates[i].items():
                 cg = {int(gid[t]) for t in cids}
-                m = torch.tensor([int(g) in cg for g in wg.tolist()])
-                if not m.any():
+                ws = [g2w[g] for g in cg if g in g2w]
+                if not ws:
                     rank = None
                 else:
+                    m = torch.zeros(len(words), dtype=torch.bool); m[ws] = True
                     best = c[m].max()
                     rank = 1 + int(((c > best) & ~m).sum())
                 out["ranks"][f"{key}|{conc}|{L}"] = rank
