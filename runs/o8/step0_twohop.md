@@ -79,3 +79,44 @@ Hit = the bridge (any scorable token's word group) among the top-k AR-ranked spa
 | J++ top-10, L56 | 257 | 0.062 | 0.062 | +0.000 [-0.023, +0.027] | +0.000 [-0.023, +0.027] (257) |
 | A-lens top-10, L56 | 257 | 0.237 | 0.167 | +0.070 [+0.031, +0.110] | +0.070 [+0.031, +0.110] (257) |
 | J++ + A-lens top-10, L56 | 257 | 0.136 | 0.097 | +0.039 [+0.004, +0.074] | +0.039 [+0.004, +0.074] (257) |
+
+## POST HOC control (added after the tables above were read): text-only reader
+
+The plain 27B base model continues the prompt TEXT cut at the read position (no activation, no adapter): 16 samples x <= 128 tokens, temperature 1, template ban, 3 seeds (scripts/o8/o8_textonly.py). No AR ranking: k=1 = expected hit of one random span, k=4 = of 4 random spans, k=16 = any of the 16. Same hit rule, exclusion, P1 and bootstrap. O-lens rows repeated from above (any of 5 layers, AR-ranked).
+
+
+### end of descriptor
+
+| reader | n | needed | associated | P1 [95%] {seed range} | share of the O-lens gap reproduced |
+|---|---|---|---|---|---|
+| O-lens L44, unranked (random spans), k=1 | 258 | | | +0.414 [+0.361, +0.465] | |
+| O-lens L56, unranked (random spans), k=1 | 258 | | | +0.380 [+0.320, +0.439] | |
+| text-only continuation, k=1 | 258 | 0.083 | 0.021 | +0.062 [+0.049, +0.078] {+0.057, +0.072} | 17% of +0.373 |
+| O-lens k=1, any of 5 layers | 258 | 0.829 | 0.456 | +0.373 [+0.318, +0.429] | |
+| O-lens L44, unranked (random spans), k=4 | 258 | | | +0.428 [+0.375, +0.481] | |
+| O-lens L56, unranked (random spans), k=4 | 258 | | | +0.380 [+0.321, +0.438] | |
+| text-only continuation, k=4 | 258 | 0.250 | 0.068 | +0.181 [+0.153, +0.212] {+0.166, +0.212} | 68% of +0.266 |
+| O-lens k=4, any of 5 layers | 258 | 0.880 | 0.614 | +0.266 [+0.217, +0.313] | |
+| O-lens L44, unranked (random spans), k=16 | 258 | | | +0.355 [+0.302, +0.410] | |
+| O-lens L56, unranked (random spans), k=16 | 258 | | | +0.318 [+0.265, +0.370] | |
+| text-only continuation, k=16 | 258 | 0.576 | 0.187 | +0.389 [+0.340, +0.438] {+0.333, +0.473} | 255% of +0.152 |
+| O-lens k=16, any of 5 layers | 258 | 0.912 | 0.760 | +0.152 [+0.114, +0.194] | |
+
+### last token of prompt
+
+| reader | n | needed | associated | P1 [95%] {seed range} | share of the O-lens gap reproduced |
+|---|---|---|---|---|---|
+| O-lens L44, unranked (random spans), k=1 | 257 | | | +0.174 [+0.133, +0.219] | |
+| O-lens L56, unranked (random spans), k=1 | 257 | | | +0.298 [+0.245, +0.352] | |
+| text-only continuation, k=1 | 257 | 0.048 | 0.017 | +0.031 [+0.023, +0.041] {+0.027, +0.034} | 8% of +0.372 |
+| O-lens k=1, any of 5 layers | 257 | 0.536 | 0.163 | +0.372 [+0.320, +0.428] | |
+| O-lens L44, unranked (random spans), k=4 | 257 | | | +0.232 [+0.186, +0.280] | |
+| O-lens L56, unranked (random spans), k=4 | 257 | | | +0.376 [+0.323, +0.429] | |
+| text-only continuation, k=4 | 257 | 0.162 | 0.062 | +0.100 [+0.080, +0.119] {+0.088, +0.107} | 26% of +0.385 |
+| O-lens k=4, any of 5 layers | 257 | 0.682 | 0.297 | +0.385 [+0.328, +0.443] | |
+| O-lens L44, unranked (random spans), k=16 | 257 | | | +0.267 [+0.216, +0.322] | |
+| O-lens L56, unranked (random spans), k=16 | 257 | | | +0.392 [+0.335, +0.448] | |
+| text-only continuation, k=16 | 257 | 0.442 | 0.191 | +0.252 [+0.201, +0.301] {+0.241, +0.272} | 76% of +0.332 |
+| O-lens k=16, any of 5 layers | 257 | 0.790 | 0.458 | +0.332 [+0.278, +0.387] | |
+
+Summary (post hoc): the like-for-like comparison is one read with random spans (text-only vs the O-lens "unranked" rows at one layer). Per span, a reader with the text but no activation reproduces about 15% of the O-lens's needed-minus-associated gap at the end of the descriptor (+.06 vs +.41 at L44, +.38 at L56) and about 10% at the last token (+.03 vs +.30 at L56, +.17 at L44). With all 16 spans pooled it reproduces all of the gap at the descriptor (+.39 vs +.36 / +.32) and about two thirds at the last token (+.25 vs +.39 at L56). The difference is in rate: a text continuation names the needed bridge in .08 (descriptor) / .05 (last token) of its spans, against about .8 / .5 for the O-lens's top span. So most of the gap is what the text implies; the activation makes the O-lens state it almost every time. Text-only spans: .hf27/o8/textonly_twohop_hub.jsonl. The benchmark text-only control was not run (about 2.7 GPU-hours, not cheap; stopped to release GPU 0).
