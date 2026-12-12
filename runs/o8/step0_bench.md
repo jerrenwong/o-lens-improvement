@@ -61,3 +61,20 @@ Items: pooled 327, dev 165, test 162, guessable 217, not guessable 110 (guesser:
 | AR word lens top-10, L56 | 17.1 | 17.3 | 16.8 | 19.7 | 5.8 | 0.0 | 42.3 | 9.4 | 0.0 | 33.8 |
 
 Guessable items per task: association 22/82, multihop 35/39, multilingual 25/64, poetry 63/65, typo 72/77
+
+## POST HOC (added after the tables above were read): AR word lens with a space-led word list
+
+Same as the SPEC AR word lens except dictionary tokens must be space-led (scripts/o8/o8_arwords_spaceled.py). Not pre-specified.
+
+| row | pooled | dev | test | association | multihop | multilingual | poetry | typo |
+|---|---|---|---|---|---|---|---|---|
+| AR word lens (space-led) top-10, best of 40/48/56 | 24.6 | 25.2 | 23.9 | 0.0 | 52.6 | 14.6 | 0.0 | 55.8 |
+| AR word lens (space-led) top-10, best of 5 layers | 24.7 | 25.4 | 23.9 | 0.0 | 52.6 | 15.0 | 0.0 | 55.8 |
+| AR word lens (space-led) top-1, best of 40/48/56 | 10.9 | 11.8 | 9.9 | 0.0 | 26.9 | 2.9 | 0.0 | 24.7 |
+| AR word lens (space-led) top-10, L36 | 9.7 | 9.5 | 9.9 | 0.0 | 20.5 | 3.5 | 0.0 | 24.7 |
+| AR word lens (space-led) top-10, L40 | 12.7 | 11.0 | 14.3 | 0.0 | 25.6 | 5.2 | 0.0 | 32.5 |
+| AR word lens (space-led) top-10, L44 | 9.9 | 9.0 | 10.7 | 0.0 | 21.8 | 1.6 | 0.0 | 26.0 |
+| AR word lens (space-led) top-10, L48 | 8.5 | 9.1 | 7.9 | 0.0 | 21.8 | 0.0 | 0.0 | 20.8 |
+| AR word lens (space-led) top-10, L56 | 23.0 | 23.8 | 22.0 | 0.0 | 52.6 | 12.9 | 0.0 | 49.4 |
+
+Most frequent top-10 words over all cells: Needless (397), Mara (375), Elias (372), Arthur (360), whilst (358), Thankfully (344), Ah (344), alot (322), Meanwhile (278), btw (257), Luckily (250), Lena (232)
