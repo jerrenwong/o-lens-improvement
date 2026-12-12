@@ -78,3 +78,71 @@ Same as the SPEC AR word lens except dictionary tokens must be space-led (script
 | AR word lens (space-led) top-10, L56 | 23.0 | 23.8 | 22.0 | 0.0 | 52.6 | 12.9 | 0.0 | 49.4 |
 
 Most frequent top-10 words over all cells: Needless (397), Mara (375), Elias (372), Arthur (360), whilst (358), Thankfully (344), Ah (344), alot (322), Meanwhile (278), btw (257), Luckily (250), Lena (232)
+
+## POST HOC control (added after the tables above were read): text-only reader vs the UNRANKED O-lens
+
+Text-only = the plain 27B base model continuing the prompt text cut at the bench readout position (no activation): 16 samples x <= 128 tokens, temperature 1, template ban, 3 seeds (scripts/o8/o8_textonly.py). The O-lens rows here ignore the AR score: both readers' spans are taken in random order (200 orderings per cell, expectation), so the comparison is like for like. M2 k = named in the first k spans; M1 = named among the first 10 content words (runs/o8/SPEC2.md). Macro over tasks; mean [min, max] over 3 seeds. 'not guessable, assoc+multiling' = macro over those two tasks only (99 items).
+
+
+### M2 k=1
+
+| reader | all | guessable | not guessable | not guessable, assoc+multiling | association | multihop | multilingual | poetry | typo |
+|---|---|---|---|---|---|---|---|---|---|
+| text-only continuation | 35.7 [35.5, 36.1] | 37.3 [37.2, 37.3] | 31.3 [30.0, 33.2] | 6.3 [6.0, 6.6] | 8.7 [8.0, 9.4] | 72.2 [69.3, 76.2] | 7.0 [6.1, 7.8] | 26.5 [25.5, 28.0] | 64.4 [64.1, 64.7] |
+| O-lens L44 unranked | 24.5 [23.8, 24.9] | 27.1 [26.8, 27.7] | 26.8 [25.1, 28.1] | 9.5 [8.9, 9.8] | 16.7 [15.7, 17.9] | 41.1 [40.2, 42.5] | 9.3 [9.1, 9.5] | 4.4 [3.7, 5.4] | 51.0 [49.7, 52.9] |
+| O-lens L56 unranked | 38.2 [37.9, 38.4] | 41.3 [40.8, 41.8] | 28.0 [27.0, 28.6] | 16.0 [15.9, 16.1] | 18.7 [17.8, 19.4] | 58.1 [56.1, 59.2] | 19.3 [19.2, 19.5] | 19.9 [19.2, 20.3] | 74.7 [73.9, 75.9] |
+| O-lens best of 40/48/56 unranked | 49.1 [49.0, 49.3] | 54.0 [53.9, 54.1] | 43.2 [42.0, 43.8] | 24.9 [24.7, 25.2] | 33.3 [33.1, 33.5] | 69.1 [67.6, 70.0] | 27.9 [27.7, 28.1] | 26.1 [26.0, 26.4] | 89.2 [88.5, 89.6] |
+
+### M2 k=4
+
+| reader | all | guessable | not guessable | not guessable, assoc+multiling | association | multihop | multilingual | poetry | typo |
+|---|---|---|---|---|---|---|---|---|---|
+| text-only continuation | 60.7 [60.1, 61.5] | 64.1 [61.5, 65.4] | 56.8 [55.3, 57.7] | 20.6 [19.5, 21.2] | 27.1 [25.9, 28.9] | 97.4 [96.9, 97.9] | 21.6 [19.3, 24.4] | 60.9 [58.0, 64.7] | 96.5 [95.6, 96.9] |
+| O-lens L44 unranked | 41.1 [40.9, 41.4] | 46.2 [45.8, 46.9] | 42.0 [36.8, 45.3] | 19.1 [19.0, 19.4] | 32.1 [31.1, 32.6] | 54.9 [54.2, 56.3] | 20.0 [19.1, 20.9] | 14.8 [12.6, 16.8] | 83.8 [82.1, 84.7] |
+| O-lens L56 unranked | 57.4 [57.3, 57.6] | 61.7 [61.6, 61.8] | 44.9 [44.5, 45.4] | 32.3 [31.6, 32.6] | 34.8 [33.9, 35.5] | 75.6 [73.8, 76.9] | 39.3 [38.9, 39.8] | 43.8 [43.1, 44.6] | 93.7 [93.2, 94.1] |
+| O-lens best of 40/48/56 unranked | 67.2 [66.7, 67.8] | 73.8 [73.2, 74.2] | 57.8 [57.2, 58.3] | 42.7 [42.6, 42.8] | 51.5 [51.2, 51.7] | 82.8 [81.3, 83.9] | 49.7 [48.8, 50.8] | 53.8 [51.5, 57.0] | 98.3 [97.8, 98.8] |
+
+### M2 k=16
+
+| reader | all | guessable | not guessable | not guessable, assoc+multiling | association | multihop | multilingual | poetry | typo |
+|---|---|---|---|---|---|---|---|---|---|
+| text-only continuation | 78.8 [77.9, 79.4] | 83.9 [80.8, 86.7] | 75.8 [69.9, 79.2] | 47.9 [45.6, 49.9] | 55.7 [52.4, 58.5] | 99.1 [98.7, 100.0] | 51.9 [44.7, 57.9] | 87.2 [86.2, 87.7] | 100.0 [100.0, 100.0] |
+| O-lens L44 unranked | 57.2 [55.7, 58.4] | 65.4 [64.4, 66.1] | 54.0 [47.6, 62.5] | 30.7 [29.4, 31.5] | 48.8 [47.6, 50.0] | 68.4 [62.8, 73.1] | 34.1 [31.4, 36.1] | 36.9 [32.3, 41.5] | 97.8 [97.4, 98.7] |
+| O-lens L56 unranked | 72.2 [71.9, 72.5] | 77.1 [76.7, 77.3] | 57.6 [54.3, 59.4] | 48.1 [47.7, 48.5] | 50.4 [50.0, 51.2] | 88.5 [85.9, 91.0] | 58.2 [56.6, 59.0] | 65.1 [63.1, 66.2] | 98.7 [97.4, 100.0] |
+| O-lens best of 40/48/56 unranked | 80.4 [78.7, 82.2] | 86.5 [85.1, 87.6] | 73.8 [73.1, 74.8] | 59.6 [57.7, 62.0] | 66.3 [64.6, 68.3] | 91.0 [91.0, 91.0] | 68.5 [66.8, 70.3] | 76.4 [72.3, 83.1] | 99.6 [98.7, 100.0] |
+
+### M1 (10 content words)
+
+| reader | all | guessable | not guessable | not guessable, assoc+multiling | association | multihop | multilingual | poetry | typo |
+|---|---|---|---|---|---|---|---|---|---|
+| text-only continuation | 14.4 [13.9, 14.6] | 15.6 [14.7, 16.1] | 7.1 [6.8, 7.4] | 1.4 [1.3, 1.6] | 2.0 [1.7, 2.3] | 31.2 [30.2, 31.9] | 2.6 [2.4, 2.7] | 15.4 [14.3, 16.4] | 20.6 [19.4, 21.3] |
+| O-lens L44 unranked | 17.8 [17.5, 18.0] | 20.2 [20.0, 20.4] | 15.3 [14.2, 15.9] | 3.6 [3.2, 4.0] | 5.5 [4.6, 6.3] | 34.2 [33.1, 34.9] | 7.4 [7.2, 7.8] | 2.5 [2.4, 2.6] | 39.6 [38.4, 41.3] |
+| O-lens L56 unranked | 29.2 [28.9, 29.5] | 32.1 [31.7, 32.2] | 18.9 [18.2, 19.9] | 9.4 [9.0, 9.7] | 8.3 [8.2, 8.3] | 52.4 [50.4, 53.7] | 15.3 [15.2, 15.6] | 9.6 [8.7, 10.4] | 60.4 [59.5, 61.7] |
+| O-lens best of 40/48/56 unranked | 36.7 [36.5, 36.9] | 41.0 [40.8, 41.3] | 28.8 [27.9, 29.9] | 14.0 [13.6, 14.2] | 15.0 [14.9, 15.1] | 60.5 [59.9, 61.3] | 22.4 [22.1, 22.9] | 13.8 [13.4, 14.0] | 72.0 [71.2, 72.5] |
+
+### How much of what the unranked O-lens names does the text-only reader also name (ratio of macro scores, seed means)
+
+| measure | subset | text-only / O-lens L44 | text-only / O-lens L56 | text-only / O-lens best of 40/48/56 |
+|---|---|---|---|---|
+| M2 k=1 | all | 146% | 94% | 73% |
+| M2 k=1 | guessable | 137% | 90% | 69% |
+| M2 k=1 | not guessable | 117% | 112% | 72% |
+| M2 k=1 | not guessable, assoc+multiling | 66% | 39% | 25% |
+| M2 k=4 | all | 148% | 106% | 90% |
+| M2 k=4 | guessable | 139% | 104% | 87% |
+| M2 k=4 | not guessable | 135% | 127% | 98% |
+| M2 k=4 | not guessable, assoc+multiling | 107% | 64% | 48% |
+| M2 k=16 | all | 138% | 109% | 98% |
+| M2 k=16 | guessable | 128% | 109% | 97% |
+| M2 k=16 | not guessable | 141% | 132% | 103% |
+| M2 k=16 | not guessable, assoc+multiling | 156% | 99% | 80% |
+| M1 (10 content words) | all | 81% | 49% | 39% |
+| M1 (10 content words) | guessable | 77% | 49% | 38% |
+| M1 (10 content words) | not guessable | 46% | 37% | 24% |
+| M1 (10 content words) | not guessable, assoc+multiling | 39% | 15% | 10% |
+
+Summary (post hoc). Fair pairing = text-only (one read) vs O-lens at ONE layer (L56, its best); "best of 40/48/56" spends three O-lens reads against one text read.
+- All items: on span hits (M2) a reader with the text and no activation names about as much as the unranked O-lens at L56 (94% at k=1, 106% at k=4, 109% at k=16) and more than at L44. On the first 10 content words (M1) it names about half as much (49% of L56).
+- Guessable items: the same picture (90-109% on M2, 49% on M1).
+- Not guessable items: text-only matches or beats L56 on M2 (112-132%), but this subset is dominated by typo/multihop items whose answer the continuation writes out; on M1 it names 37% of L56.
+- Not guessable, association + multilingual (99 items, the informative subset): text-only names 39% (k=1), 64% (k=4), 99% (k=16) of what O-lens L56 names, and 15% on M1. Here the activation adds most per span: the O-lens names the implied concept in 16% of single spans vs 6% for the text.

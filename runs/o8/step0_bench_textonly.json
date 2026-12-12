@@ -1,0 +1,98 @@
+{
+ "text-only continuation|M2 k=1": {
+  "all": 0.35736602153562896,
+  "guessable": 0.3728149903799904,
+  "not guessable": 0.31269615384615385,
+  "not guessable, assoc+multiling": 0.06269871794871795
+ },
+ "O-lens L44 unranked|M2 k=1": {
+  "all": 0.24512421550967664,
+  "guessable": 0.271329393939394,
+  "not guessable": 0.26834515669515674,
+  "not guessable, assoc+multiling": 0.09469622507122506
+ },
+ "O-lens L56 unranked|M2 k=1": {
+  "all": 0.3815044925962418,
+  "guessable": 0.4134281986531987,
+  "not guessable": 0.27964301994301993,
+  "not guessable, assoc+multiling": 0.15989921652421651
+ },
+ "O-lens best of 40/48/56 unranked|M2 k=1": {
+  "all": 0.49130369469199503,
+  "guessable": 0.5401012361712362,
+  "not guessable": 0.4317591168091168,
+  "not guessable, assoc+multiling": 0.24923112535612538
+ },
+ "text-only continuation|M2 k=4": {
+  "all": 0.6070872647148752,
+  "guessable": 0.6412079052429052,
+  "not guessable": 0.5681931623931624,
+  "not guessable, assoc+multiling": 0.2055245726495726
+ },
+ "O-lens L44 unranked|M2 k=4": {
+  "all": 0.41117342719949423,
+  "guessable": 0.4624659235209236,
+  "not guessable": 0.41970099715099723,
+  "not guessable, assoc+multiling": 0.19137749287749287
+ },
+ "O-lens L56 unranked|M2 k=4": {
+  "all": 0.5743252512836927,
+  "guessable": 0.6170034199134199,
+  "not guessable": 0.44880299145299146,
+  "not guessable, assoc+multiling": 0.32250747863247864
+ },
+ "O-lens best of 40/48/56 unranked|M2 k=4": {
+  "all": 0.6720082795634243,
+  "guessable": 0.7382057984607985,
+  "not guessable": 0.5775029914529916,
+  "not guessable, assoc+multiling": 0.42692414529914524
+ },
+ "text-only continuation|M2 k=16": {
+  "all": 0.7878511309151554,
+  "guessable": 0.8394862914862916,
+  "not guessable": 0.7581481481481481,
+  "not guessable, assoc+multiling": 0.4787037037037037
+ },
+ "O-lens L44 unranked|M2 k=16": {
+  "all": 0.5719726229901535,
+  "guessable": 0.6536887926887927,
+  "not guessable": 0.5395156695156694,
+  "not guessable, assoc+multiling": 0.30712250712250716
+ },
+ "O-lens L56 unranked|M2 k=16": {
+  "all": 0.7217145371566103,
+  "guessable": 0.7706527176527175,
+  "not guessable": 0.575925925925926,
+  "not guessable, assoc+multiling": 0.48148148148148145
+ },
+ "O-lens best of 40/48/56 unranked|M2 k=16": {
+  "all": 0.8035054858759126,
+  "guessable": 0.8652077922077922,
+  "not guessable": 0.7382051282051282,
+  "not guessable, assoc+multiling": 0.5955128205128205
+ },
+ "text-only continuation|M1 (10 content words)": {
+  "all": 0.14360851020803383,
+  "guessable": 0.1555342833092833,
+  "not guessable": 0.07054900284900285,
+  "not guessable, assoc+multiling": 0.014205840455840455
+ },
+ "O-lens L44 unranked|M1 (10 content words)": {
+  "all": 0.17833634580189459,
+  "guessable": 0.2024233116883117,
+  "not guessable": 0.15257179487179487,
+  "not guessable, assoc+multiling": 0.03597115384615385
+ },
+ "O-lens L56 unranked|M1 (10 content words)": {
+  "all": 0.2919487581249205,
+  "guessable": 0.3205439297739297,
+  "not guessable": 0.18928119658119658,
+  "not guessable, assoc+multiling": 0.09361965811965811
+ },
+ "O-lens best of 40/48/56 unranked|M1 (10 content words)": {
+  "all": 0.3672253310798281,
+  "guessable": 0.41004520202020195,
+  "not guessable": 0.28799544159544155,
+  "not guessable, assoc+multiling": 0.13978027065527066
+ }
+}
