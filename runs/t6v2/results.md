@@ -17,7 +17,7 @@ any of 7 layers. Tables below; also `results.json`, `examples.md`, `verify.md`, 
 - **Single completed prompts (45), last token, P2** (the more trustworthy statistic there, because pairs are not balanced): J++ +0.244 [+0.111, +0.395], J++ + A-lens +0.222 [+0.089, +0.372], J-lens +0.289
   [+0.156, +0.432]; A-lens +0.067 [+0.000, +0.174] includes 0.
 - **Baselines on the strict set, last token:** an unrelated bridge of the same family is shown on .038 to .115 of prompts. With the bridge written in the prompt the lenses show it on .731 to .808.
-- **The last-token gap sits at layer 28** in the strict set (J++ +0.27, J++ + A-lens +0.31, J-lens +0.38, intervals above 0); at layers 4 to 20 no last-token interval is above 0.
+- **The last-token gap sits at layer 28** in the strict set (J++ +0.27, J++ + A-lens +0.31, J-lens +0.38, intervals above 0; the J-lens also at layer 24, +0.15); at layers 4 to 20 no last-token interval is above 0.
 
 ## What the 13 strict pairs show
 
@@ -27,7 +27,7 @@ One reader (the agent that ran the analysis), not blind to the roles; all 13 str
 2. At the last token the lists turn to the type of answer asked for (capitals, currencies, languages, "SYMBOL"), and at layer 28 a few pairs separate clearly: north of China J++ has Mongolia first (Vietnam at rank 220), south of China it has Vietnam first (Mongolia at 27), and the Rhine
    prompts give Swiss, Switzerland for the source and Dutch, Netherlands for the mouth.
 3. In other pairs both bridges appear in both prompts (France and Spain for the Pyrenees, several neighbouring metals for zinc and magnesium), so the hit reflects the neighbourhood of the subject and not the direction asked for.
-4. In several pairs a bridge is missing or favours the wrong prompt: vanadium and iridium stay below rank 180 in both J-type lenses while gold is near the top in both platinum prompts, and for Phantom Thread the last-token lists hold only countries.
+4. In several pairs a bridge is missing or favours the wrong prompt: vanadium and iridium never get above rank 180 in both J-type lenses while gold is near the top in both platinum prompts, and for Phantom Thread the last-token lists hold country names and words such as birth and origin, not the people.
 5. Where the needed bridge does appear at the last token, words of the answer usually stand beside it (franc with Swiss, Saturn with Cronus, Spanish with Spain), so the lists cannot tell whether the bridge came before the answer or is called up by it.
 
 ## Limits
