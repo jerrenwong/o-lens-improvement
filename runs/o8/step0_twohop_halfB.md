@@ -165,7 +165,7 @@ SPEC: runs/o8/SPEC_halfB.md, committed (cf3b172, one gate number corrected in 39
 ## Limits
 
 - 27B completes both chains on only 21 of the 268 pairs, so this set mainly tests which entity a descriptor refers to, not a computed second hop.
-- The text-only reader is a sampler of continuations, not the best possible text-only guesser; a model asked directly "who is this?" would name the person far more often.
+- The text-only reader is a sampler of continuations, not the best possible text-only guesser; a model asked directly "who is this?" might name the person far more often (not measured here).
 - C1/C2 take the best of 16 spans by AR score at each of three layers, a selection the text-only reader does not get. The like-for-like comparison is the per-span one in C3.
 - Half A was read on other GPUs (H100) and with batch 1. On this pod the half-A base pass gives slightly different token-lens ranks (top-10 membership
   equal in 9,262 of 9,288); this alone moved the half-A J++ descriptor gap from +.012 [-.004, +.027] to +.016 [+.004, +.031]. The half-A columns here are the stored December numbers.
