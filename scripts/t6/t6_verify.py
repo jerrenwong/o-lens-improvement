@@ -22,14 +22,15 @@ ap.add_argument("--fmt", default="raw", choices=["raw", "v1", "v2"])
 args = ap.parse_args()
 torch.set_grad_enabled(False)
 
-pairs = json.load(open(f"{R}/probes/twohop_pairs_v1_candidates.json"))
+from t6_common import CAND, RAW  # noqa: E402
+pairs = json.load(open(CAND))
 if args.limit:
     pairs = pairs[:args.limit]
 model = load_model(args.model)
 tok, hf = model.tokenizer, model._hf_model
 enc = lambda s: tok(s, add_special_tokens=False).input_ids  # noqa: E731
 from t6_common import prompts_of, scorable  # noqa: E402
-allp = json.load(open(f"{R}/probes/twohop_pairs_v1_candidates.json"))
+allp = json.load(open(CAND))
 prompts = {}
 for p in pairs:
     pr = prompts_of(p, args.fmt, allp)
@@ -67,6 +68,6 @@ for p in pairs:
         res[p["id"]][f"scor{s}"] = dict(zip(("ids", "nfs"), scorable(tok, p[s]["bridge_aliases"])))
         tid, single, nf, inf = bridge_token(tok, p[s]["bridge"])
         res[p["id"]][f"bridge{s}"] = dict(tok=tid, tokstr=tok.decode([tid]), single=single, nf=nf, informative=inf)
-os.makedirs(f"{R}/.hf27/t6", exist_ok=True)
-json.dump(dict(model=args.model, fmt=args.fmt, gen=res), open(f"{R}/.hf27/t6/verify_gen_{args.fmt}.json", "w"), ensure_ascii=False, indent=0)
-log(f"saved .hf27/t6/verify_gen_{args.fmt}.json")
+os.makedirs(RAW, exist_ok=True)
+json.dump(dict(model=args.model, fmt=args.fmt, gen=res), open(f"{RAW}/verify_gen_{args.fmt}.json", "w"), ensure_ascii=False, indent=0)
+log(f"saved {RAW}/verify_gen_{args.fmt}.json")

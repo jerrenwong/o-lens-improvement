@@ -11,14 +11,15 @@ import torch
 
 sys.argv = sys.argv[:1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-_RT = "/workspace/o-lens-improvement/runs/t6"
-_keep = {k: open(f"{_RT}/{k}").read() for k in ("results.md", "examples.md", "results.json")}
+from t6_common import KEY, OUT as _RT, RAW  # noqa: E402
+import os  # noqa: E402
+_keep = {k: open(f"{_RT}/{k}").read() for k in ("results.md", "examples.md", "results.json") if os.path.exists(f"{_RT}/{k}")}
 import t6_analyze as T  # noqa: E402  (re-runs the SPEC analysis, rewriting results.md / examples.md identically)
 
 for _k, _v in _keep.items():  # restore the committed SPEC outputs (identical numbers; keeps the hand-written notes)
     open(f"{_RT}/{_k}", "w").write(_v)
 D, P, LAY, n = T.D, T.P, T.LAY, T.n
-X = torch.load(f"{T.R}/.hf27/t6/x_A.pt", weights_only=False)
+X = torch.load(f"{RAW}/x_{KEY}.pt", weights_only=False)
 assert X["pairs"] == [p["id"] for p in P]
 XR = X["ranks"]
 ARMS, OTHER, grp, SUBJ = T.ARMS, T.OTHER, T.grp, T.SUBJ
@@ -56,7 +57,7 @@ def xunits(arm, pos, kind, layer=None, mask=None):
 
 
 res, md = {}, []
-md.append("\n\n# EXPLORATORY (post hoc, NOT in the SPEC; half A only; half B unread)\n")
+md.append(f"\n\n# EXPLORATORY (post hoc, NOT in the SPEC; {T.LAB})\n")
 md.append("Asked for after the pre-specified results were read. Code: scripts/t6/t6_x.py (read-out), t6_xanalyze.py.\n")
 nd = sum(len(X["split"][f"{i}{s}"][0]) > 0 for i in range(n) for s in "AB")
 nf = sum(len(X["split"][f"{i}{s}"][1]) > 0 for i in range(n) for s in "AB")
@@ -72,7 +73,7 @@ for kind, lab in (("dist", "(a) distinctive tokens only"), ("first", "(b) first-
             r = T.contrast(*xunits(a, pos, kind))
             res[f"X1.{kind}.{pos}.{a}"] = r
             md.append(f"| {a} | {T.f(r)} |")
-md.append(f"\n## X2. Role-matched shuffle\n\nThe needed bridge vs the needed bridge of another half-A pair with the same first "
+md.append(f"\n## X2. Role-matched shuffle\n\nThe needed bridge vs the needed bridge of another pair of the same half with the same first "
           f"relation (years removed; seed 0; never the same subject). Available for {nr} of {2 * n} prompts. Full scorable sets.\n")
 for pos in ("desc", "last"):
     md.append(f"\n### {pos}\n\n| lens | needed | role-shuffled | needed - role-shuffled [95% CI] | n |\n|---|---|---|---|---|")
@@ -109,10 +110,10 @@ for a in ARMS:
         res[f"X3.distlayer.{a}.L{LAY[li]}"] = r
         cells.append(f"{r['a']:.2f} / {r['b']:.2f} / {r['est']:+.2f}")
     md.append(f"| {a} | " + " | ".join(cells) + " |")
-txt = open(f"{T.R}/runs/t6/results.md").read()
+txt = open(f"{_RT}/results.md").read()
 txt = txt.split("\n\n# EXPLORATORY")[0]
-open(f"{T.R}/runs/t6/results.md", "w").write(txt.rstrip("\n") + "\n" + "\n".join(md) + "\n")
-json.dump(res, open(f"{T.R}/runs/t6/x_results.json", "w"), indent=1)
+open(f"{_RT}/results.md", "w").write(txt.rstrip("\n") + "\n" + "\n".join(md) + "\n")
+json.dump(res, open(f"{_RT}/x_results.json", "w"), indent=1)
 
 # ---- X4 examples at the descriptor, fixed layers L28, L24
 from transformers import AutoTokenizer  # noqa: E402
@@ -125,7 +126,7 @@ ROLE = set("director directors directed film films cinema actor actress actors a
 idx = random.Random(0).sample(range(n), min(20, n))
 EXA = ["jpp", "A", "jpp+A"]
 LL = [LAY.index(28), LAY.index(24)]
-ex = ["# Task 6 EXPLORATORY: the 20 pairs of examples.md read at the DESCRIPTOR's last token (post hoc, half A)\n",
+ex = ["# Task 6 EXPLORATORY: the 20 pairs of examples.md read at the DESCRIPTOR's last token (post hoc)\n",
       "Fixed layers L28 and L24. Top-10 = f4 groups (best member token). In brackets: rank of the needed bridge's best scorable "
       "group (N), of its best distinctive group (Nd; '-' if none), and of the associated bridge's best scorable group (S).\n"]
 cnt = {k: 0 for k in ("needed distinctive", "needed first-name only", "associated", "both", "subject repeated", "role words",
@@ -173,7 +174,7 @@ ex.append(f"\n## Automatic counts over the 40 prompts of the 20 pairs (any of jp
 ex.append("| pattern | prompts (of 40) |\n|---|---|")
 for k, v in cnt.items():
     ex.append(f"| {k} | {v} |")
-open(f"{T.R}/runs/t6/examples_desc.md", "w").write("\n".join(ex) + "\n")
-json.dump(cnt, open(f"{T.R}/runs/t6/x_examples_counts.json", "w"))
+open(f"{_RT}/examples_desc.md", "w").write("\n".join(ex) + "\n")
+json.dump(cnt, open(f"{_RT}/x_examples_counts.json", "w"))
 print("\n".join(md))
 print(cnt)

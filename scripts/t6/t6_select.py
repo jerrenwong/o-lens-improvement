@@ -10,14 +10,14 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from t6_common import R, half_of, is_year, match, prompts_of  # noqa: E402
+from t6_common import CAND, FROZEN, RAW, RUN, SET, half_of, is_year, match, prompts_of  # noqa: E402
 
-C = json.load(open(f"{R}/probes/twohop_pairs_v1_candidates.json"))
-FMTS = ["raw", "v1", "v2"]
+C = json.load(open(CAND))
+FMTS = ["raw", "v1", "v2"] if SET == "v1" else ["v1"]   # later sets keep the format v1 chose ("Fact: ")
 
 
 def evaluate(fmt):
-    G = json.load(open(f"{R}/.hf27/t6/verify_gen_{fmt}.json"))["gen"]
+    G = json.load(open(f"{RAW}/verify_gen_{fmt}.json"))["gen"]
     rows, cnt = [], Counter()
     for p in C:
         if p["id"] not in G:
@@ -71,8 +71,8 @@ for p, g, r, prim in rows:
                     mention_has_bridge=match(g["mention"]["text"], allb),
                     mention_has_answer=match(g["mention"]["text"], alla, is_year(p)))
     kept.append(q)
-json.dump(kept, open(f"{R}/probes/twohop_pairs_v1.json", "w"), ensure_ascii=False, indent=1)
-json.dump(dict(chosen=fmt, counts={f: dict(ev[f][1]) for f in FMTS}), open(f"{R}/runs/t6/fmt_choice.json", "w"), indent=1)
+json.dump(kept, open(FROZEN, "w"), ensure_ascii=False, indent=1)
+json.dump(dict(chosen=fmt, counts={f: dict(ev[f][1]) for f in FMTS}), open(f"{RUN}/fmt_choice.json", "w"), indent=1)
 ha = [q for q in kept if q["half"] == "A"]
 md = ["# t6 verification by generation (Qwen3.5-9B, greedy, 12 tokens, no chat template)\n",
       "Round 2 (orchestrator decisions, 2026-12-10). Round 1 (raw prompts, old rules b and d) kept 3 of 457.\n",
@@ -119,5 +119,5 @@ for x in rng.sample([x for x in rows if x[3]], min(10, len(kept))):
 md.append(f"\n## 10 rejected pairs (seed 0, format {fmt})\n")
 for x in rng.sample([x for x in rows if not x[3]], 10):
     md.append(show(*x[:3]))
-open(f"{R}/runs/t6/verify.md", "w").write("\n".join(md) + "\n")
+open(f"{RUN}/verify.md", "w").write("\n".join(md) + "\n")
 print("\n".join(md[4:20]))

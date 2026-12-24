@@ -28,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, f"{HERE}/../ph1")
 sys.path.insert(0, HERE)
 from ph1_common import DEV, LAYERS, P_, R, load_lens, load_map, emap, load_model, log, unit  # noqa: E402
-from t6_common import load_half_a  # noqa: E402
+from t6_common import KEY, RAW, load_pairs  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--limit", type=int, default=0)
@@ -52,7 +52,7 @@ def make_filters(model):
 
 
 def main():
-    pairs = load_half_a()
+    pairs = load_pairs()
     if args.limit:
         pairs = pairs[:args.limit]
     n = len(pairs)
@@ -70,7 +70,7 @@ def main():
     arms = {"jlens": lambda h, l: unit(h @ J[l].T), "jpp": lambda h, l: unit(h @ JPP[l].T), "A": Af,
             "jpp+A": lambda h, l: unit(h @ JPP[l].T) + 1.0 * Af(h, l),
             }
-    log(f"[t6 readout] {n} half-A pairs, layers {LAY}, {G} groups, arms {list(arms)}")
+    log(f"[t6 readout] {n} pairs (set key {KEY}), layers {LAY}, {G} groups, arms {list(arms)}")
 
     def residuals(prompts, pos_of):
         """= hop_readout.residuals, plus top-5 next-token groups."""
@@ -130,7 +130,7 @@ def main():
 
     import re
     TITLES = {"lord", "prince", "princess", "king", "queen", "sir", "dame", "pope", "saint", "st", "emperor", "empress", "tsar"}
-    NONPERSON = {"country", "state"}
+    NONPERSON = {"country", "state"} | set(filter(None, os.environ.get("T6_NONPERSON", "").split(",")))
 
     def split_tokens(side, family):
         sc = set(side["scorable_ids"])
@@ -201,8 +201,8 @@ def main():
                     split={f"{i}{s}": SPL[(i, s)] for i in range(n) for s in "AB"},
                     role_shuffle={f"{i}{s}": (RS[(i, s)][:2] if RS[(i, s)] else None) for i in range(n) for s in "AB"},
                     tokstr={t: tok.decode([t]) for v in SPL.values() for x in v for t in x}),
-               f"{R}/.hf27/t6/x_A.pt")
-    log("[t6 x] saved .hf27/t6/x_A.pt")
+               f"{RAW}/x_{KEY}.pt")
+    log(f"[t6 x] saved {RAW}/x_{KEY}.pt")
 
 
 if __name__ == "__main__":

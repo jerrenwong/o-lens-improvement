@@ -1,8 +1,18 @@
 """t6 shared helpers: half split, first-token rule, alias matching. No model imports."""
 import hashlib
+import os
 import re
 
 R = "/workspace/o-lens-improvement"
+# which pairs a script works on. Defaults = the original Task 6 run (v1, half A). T6_HALF=B | AB | all, T6_TAG = suffix for a repeat.
+SET, HALF, TAG = os.environ.get("T6_SET", "v1"), os.environ.get("T6_HALF", "A"), os.environ.get("T6_TAG", "")
+CAND = f"{R}/probes/twohop_pairs_{SET}_candidates.json"
+FROZEN = f"{R}/probes/twohop_pairs_{SET}.json"
+SFX = "" if SET == "v1" else SET
+RAW = f"{R}/.hf27/t6{SFX}"                                  # generations and read-outs
+RUN = f"{R}/runs/t6{SFX}"                                   # verify.md, fmt_choice.json
+KEY = HALF + TAG                                            # readout_<KEY>.pt, x_<KEY>.pt
+OUT = RUN if KEY == "A" or SET != "v1" else f"{RUN}/half{KEY}"   # analysis outputs
 # = scripts/th1/hop_data.py STOP and normal_form (runs/twohop/SPEC.md "secondary set")
 STOP = set("the a an and or but of in on for to with from by at as is was are were be been this that these those his "
            "her their its my our your he she they we you i it not no one two new old first last san los las del de la "
@@ -38,10 +48,11 @@ def bridge_token(tok, bridge):
     return ids[0], single, nf, informative
 
 
-def load_half_a():
-    """Kept pairs of half A from the frozen set. Half B never leaves this function."""
+def load_pairs():
+    """Kept pairs of the frozen set selected by T6_SET / T6_HALF (default v1 half A; 'all' = no split, 'AB' = A then B)."""
     import json
-    return [p for p in json.load(open(f"{R}/probes/twohop_pairs_v1.json")) if p["half"] == "A"]
+    P = json.load(open(FROZEN))
+    return P if HALF == "all" else [p for h in HALF for p in P if p["half"] == h]
 
 
 # ---------------- round 2 (orchestrator decisions A-D, 2026-12-10)

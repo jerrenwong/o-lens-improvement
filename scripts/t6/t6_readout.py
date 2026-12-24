@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, f"{HERE}/../ph1")
 sys.path.insert(0, HERE)
 from ph1_common import DEV, LAYERS, P_, R, load_lens, load_map, emap, load_model, log, unit  # noqa: E402
-from t6_common import load_half_a  # noqa: E402
+from t6_common import KEY, RAW, load_pairs  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--limit", type=int, default=0)
@@ -46,7 +46,7 @@ def make_filters(model):
 
 
 def main():
-    pairs = load_half_a()
+    pairs = load_pairs()
     if args.limit:
         pairs = pairs[:args.limit]
     n = len(pairs)
@@ -64,7 +64,7 @@ def main():
     arms = {"jlens": lambda h, l: unit(h @ J[l].T), "jpp": lambda h, l: unit(h @ JPP[l].T), "A": Af,
             "jpp+A": lambda h, l: unit(h @ JPP[l].T) + 1.0 * Af(h, l),
             "jpp+A@0": lambda h, l: unit(h @ JPP[l].T) + 0.0 * Af(h, l)}
-    log(f"[t6 readout] {n} half-A pairs, layers {LAY}, {G} groups, arms {list(arms)}")
+    log(f"[t6 readout] {n} pairs (set key {KEY}), layers {LAY}, {G} groups, arms {list(arms)}")
 
     def residuals(prompts, pos_of):
         """= hop_readout.residuals, plus top-5 next-token groups."""
@@ -195,8 +195,8 @@ def main():
     log(f"   check2 jpp+A@0 == jpp on all keys: {eq0}")
     torch.save(dict(pairs=pairs, arms=list(arms), layers=LAY, ranks=ranks, next_top1=nt1, next_top5=nt5,
                     groupA=Ba.cpu(), groupB=Bb.cpu(), group_shuf=Sg.cpu(), top10=top10, check1=chk, check2=eq0, model=M),
-               f"{R}/.hf27/t6/readout_A.pt")
-    log("[t6 readout] saved .hf27/t6/readout_A.pt")
+               f"{RAW}/readout_{KEY}.pt")
+    log(f"[t6 readout] saved {RAW}/readout_{KEY}.pt")
 
 
 if __name__ == "__main__":

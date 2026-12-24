@@ -2,12 +2,17 @@
 Output runs/t6/results.md, runs/t6/results.json, runs/t6/examples.md (20 pairs, seed 0; the reading section is
 appended by hand afterwards)."""
 import json
+import os
 import random
+import sys
 
 import torch
 
-R = "/workspace/o-lens-improvement"
-D = torch.load(f"{R}/.hf27/t6/readout_A.pt", weights_only=False)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from t6_common import KEY, OUT, R, RAW, SET  # noqa: E402
+os.makedirs(OUT, exist_ok=True)
+LAB = f"half {KEY}" if SET == "v1" else f"set {SET}, {KEY} pairs"
+D = torch.load(f"{RAW}/readout_{KEY}.pt", weights_only=False)
 P, LAY, rk = D["pairs"], D["layers"], D["ranks"]
 ARMS = ["jpp", "A", "jpp+A", "jlens"]
 n = len(P)
@@ -46,7 +51,8 @@ def boot(d, cl):
     return dict(est=d.mean().item(), lo=bs[int(0.025 * BOOT)].item(), hi=bs[int(0.975 * BOOT) - 1].item(), n=len(d))
 
 
-SUBJ = torch.arange(n)
+_s = {}
+SUBJ = torch.tensor([_s.setdefault(p["subject"].strip().lower(), len(_s)) for p in P])   # = arange(n) when subjects are unique
 
 
 def units(arm, pos, k=1, layer=None, mask=None, other="assoc"):
@@ -80,8 +86,8 @@ def f(r):
 
 
 res, md = {}, []
-md.append("# Task 6 results: crossed two-hop pairs, half A (analysis of runs/t6/SPEC.md)\n")
-md.append(f"Pairs (half A): {n}; prompts {2 * n}. Layers {LAY}. Source: .hf27/t6/readout_A.pt; numbers also in results.json.\n")
+md.append(f"# Task 6 results: crossed two-hop pairs, {LAB} (analysis of runs/t6/SPEC.md)\n")
+md.append(f"Pairs ({LAB}): {n}; prompts {2 * n}. Layers {LAY}. Source: {RAW[len(R) + 1:]}/readout_{KEY}.pt; numbers also in results.json.\n")
 md.append(f"Checks: 5 old TwoHopFact items, J++ ranks equal to readout_9b.pt: "
           f"{sum(c['equal'] for c in D['check1'])}/5; jpp + 0*A == jpp on every key: {D['check2']}.\n")
 HDR = "| lens | needed | associated | needed - associated [95% CI] | n prompts |\n|---|---|---|---|---|"
@@ -169,15 +175,15 @@ subset_table("confidence", lambda p: p["confidence"])
 subset_table("strict subset", lambda p: "strict (both two-hop answers given)" if p["strict"] else "not strict")
 for pos in ("desc",):
     pass
-open(f"{R}/runs/t6/results.md", "w").write("\n".join(md) + "\n")
-json.dump(res, open(f"{R}/runs/t6/results.json", "w"), indent=1)
+open(f"{OUT}/results.md", "w").write("\n".join(md) + "\n")
+json.dump(res, open(f"{OUT}/results.json", "w"), indent=1)
 
 # ---- examples
 from transformers import AutoTokenizer  # noqa: E402
 tok = AutoTokenizer.from_pretrained(D["model"])
 dec = lambda i: tok.decode([int(i)]).strip()  # noqa: E731
 idx = random.Random(0).sample(range(n), min(20, n))
-ex = ["# Task 6: 20 half-A pairs (seed 0), the two prompts side by side\n",
+ex = [f"# Task 6: {len(idx)} pairs of {LAB} (seed 0), the two prompts side by side\n",
       "Prompts are shown without the format prefix. Top-10 = f4 groups (best member token) at the last token, at the layer where the needed bridge ranks best for that "
       "lens. **[N]** = best-ranked scorable group of the needed bridge, _[S]_ = of the associated (the other prompt's bridge) group.\n"]
 for i in idx:
@@ -207,5 +213,5 @@ for i in idx:
                 words.append(w)
             cells.append(f"L{LAY[li]} (N rank {int(r[li])}, S rank {int(ro)}): " + ", ".join(words))
         ex.append(f"| {a} top-10 | {cells[0]} | {cells[1]} |")
-open(f"{R}/runs/t6/examples.md", "w").write("\n".join(ex) + "\n")
+open(f"{OUT}/examples.md", "w").write("\n".join(ex) + "\n")
 print("\n".join(md[:30]))
