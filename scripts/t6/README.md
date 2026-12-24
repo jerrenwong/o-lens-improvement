@@ -10,4 +10,10 @@
 | t6_x.py, t6_xanalyze.py | EXPLORATORY (post hoc): name-token split, role shuffle, desc subsets, examples_desc.md |
 | launch.sh, commit.sh | launcher; commit with a private index on /dev/shm |
 
+| t6_halfB.py, gate_b.sh, run_b.sh | half B (24 Dec): gate, merge, side-by-side tables |
+| t6v2_analyze.py, t6_select_v2md.py, run_v2.sh | easier pair set v2 (`T6_SET=v2 T6_HALF=all`) |
+| launch_b.sh, commit_b.sh | launcher for wong-olens9 GPU 0; commit helper with its own index |
+
+T6_SET / T6_HALF / T6_TAG (t6_common.py) choose the pairs and output folders; without them every script does the original v1 half A run.
+
 Pod env: CUDA_VISIBLE_DEVICES=2 HF_HUB_OFFLINE=1 PYTHONPATH=$R/src /root/jpp_lens/.venv/bin/python.
