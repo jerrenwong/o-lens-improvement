@@ -25,3 +25,6 @@ As in part 1: h <- h - (h . d) d at the outputs of blocks 32, 40, 48 and 56 toge
 
 ## Gates
 Code check of all arms on the 10 pairs already used for that in part 1. On the units, without a lens direction: KEEP unablated about 100%, a zero direction leaves the generations identical, |cos(h, d)| below 0.01 after a random direction is removed.
+
+## Note added at 20:32Z, before any result on the units was seen
+The code check (10 used pairs) shows that **WORD is not size-matched**: it removes 0.04 / 0.04 / 0.01 / 0.01% of |h|^2 at the four layers, J++ OWN 0.26 / 0.35 / 0.02 / 0.32%. The arm and contrast (3) stay as fixed, but WORD minus OWN then only controls for "some J++ word direction", not for the amount removed.
