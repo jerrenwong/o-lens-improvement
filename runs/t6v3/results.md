@@ -9,6 +9,7 @@ Read once on 2026-12-24 under `SPEC.md` (commit 1ad1945, made before the read-ou
 - **`jpp+A` shows it most** (0.545 vs 0.194). `jlens` shows it least on this set (0.131 vs 0.077), and mainly on chemical symbols.
 - **Where the model does not complete the chain, the gap is much smaller** (`jpp` +0.044 against +0.284).
 - **The descriptor position (K3) does not give robust support.** Both bridges are shown there about equally often. The gaps are small, and every interval over needed bridges includes 0.
+- **The first letter alone does not explain it** (post hoc 2): an unrelated bridge of the same type and with the same initial is hit on 2-6% of the prompts, against 38-51% for the needed one (`jpp`, `A`, `jpp+A`). For `jlens` on letter prompts both rates are tiny.
 - So the lens separates the two bridges only once the prompt asks for the second hop. This is evidence that the needed bridge is readable while the model answers. It is not proof that the model uses it.
 
 ## Counts
@@ -79,6 +80,90 @@ K3 was meant to answer this and does not. Three other rows speak against the pla
 - **Shortcut:** the same second relation asked about an unrelated bridge. Our bridge almost never appears, also when the answer is the same letter. So "words that start with the answer" do not explain the needed rate.
 - **Same type:** another country when the prompt says "the country that ...". Also rare, so naming the type is not enough; the word must also fit the subject. (On these 510 prompts the needed rates are 0.378 / 0.388 / 0.520 / 0.061.)
 - **Still open:** the subject and the type word together may bring the bridge up without the model using it for the answer. Only an intervention can settle that.
+
+## Post hoc 2: first-letter control
+
+Asked for after the results above were known. The worry: 1,008 of the 1,111 completed prompts are answered with the first letter of the needed bridge, and the associated bridge always starts with another letter.
+A lens that shows words beginning with the letter the model is about to write would then give the K1 gap without reading the bridge.
+
+**What it shows**
+
+- **(a) K1 on letter prompts is not explained by the first letter.** An unrelated bridge of the same type with the same initial is hit on 2-6% of the prompts, the needed bridge on 38-51% (`jpp`, `A`, `jpp+A`).
+  `jlens` is the exception in size: 3.6% against 1.5%, so up to about 40% of its already very small rate on letter prompts could be a letter effect.
+- **(b) No completed letter prompt has an associated bridge with the needed bridge's initial**, because the candidate generator dropped pairs with equal answers. The split cannot be made.
+- **(c) On the fact chains K1 and K2 stay above 0 and K3 does not**, but this is not a letter-free test: 88 of the 103 are chemical symbols, and 73 of those 88 start with the bridge's own first letter. Without symbols only 15 prompts remain, below the minimum of 20, so there is no table for them.
+- **Not excluded:** a word may need to fit both the subject and the letter to be shown. Same-initial decoys are unrelated to the subject, so (a) rules out the letter alone, not letter and subject together.
+
+**How.** For each completed letter prompt: bridges of other pairs of the same family and the same descriptor type (for example, other home cities), no token shared with either bridge of the pair, one entry per name, sorted by pair id,
+the first 3 with the needed bridge's initial and the first 3 with another initial. The rate is the mean over a prompt's decoys. 668 of the 1,008 prompts (456 subjects) have at least one same-initial decoy (287 have one, 188 two, 193 three); 340 have none.
+The prompts were read again on the GPU at the last token; needed and associated ranks are identical to the stored ones. Script: `scripts/t6v3/posthoc2_letter.py`; numbers: `posthoc2.json`.
+
+### (a) Same-initial decoys
+
+**Completed letter prompts with at least one same-initial decoy (n 668)**
+
+| | lens | needed | associated | same-initial decoy | other-initial decoy | needed minus same-initial [subjects] | [needed bridges] | same-initial minus other-initial |
+|---|---|---|---|---|---|---|---|---|
+| any layer | jpp | 0.391 | 0.069 | 0.019 | 0.013 | +0.371 [+0.335, +0.412] | [+0.280, +0.461] | +0.006 [-0.004, +0.017] |
+| any layer | A | 0.383 | 0.174 | 0.056 | 0.041 | +0.327 [+0.285, +0.368] | [+0.229, +0.426] | +0.015 [-0.002, +0.032] |
+| any layer | jpp+A | 0.507 | 0.129 | 0.048 | 0.034 | +0.460 [+0.419, +0.501] | [+0.367, +0.545] | +0.014 [-0.004, +0.030] |
+| any layer | jlens | 0.036 | 0.004 | 0.015 | 0.001 | +0.021 [+0.009, +0.035] | [+0.009, +0.035] | +0.014 [+0.005, +0.023] |
+| layer 28 | jpp | 0.391 | 0.069 | 0.019 | 0.013 | +0.371 [+0.335, +0.412] | [+0.280, +0.461] | +0.006 [-0.004, +0.017] |
+| layer 28 | A | 0.364 | 0.117 | 0.051 | 0.012 | +0.313 [+0.271, +0.354] | [+0.215, +0.412] | +0.039 [+0.023, +0.055] |
+| layer 28 | jpp+A | 0.507 | 0.129 | 0.048 | 0.034 | +0.460 [+0.419, +0.501] | [+0.367, +0.545] | +0.014 [-0.004, +0.030] |
+| layer 28 | jlens | 0.031 | 0.003 | 0.015 | 0.001 | +0.016 [+0.006, +0.030] | [+0.006, +0.029] | +0.014 [+0.005, +0.023] |
+
+**Per family, any layer: needed / same-initial decoy** (families with at least 20 such prompts)
+
+| family | n | jpp | A | jpp+A | jlens |
+|---|---|---|---|---|---|
+| landmark | 208 | 0.40 / 0.00, +0.399 [+0.320, +0.476] | 0.41 / 0.00, +0.406 [+0.331, +0.483] | 0.53 / 0.00, +0.529 [+0.450, +0.610] | 0.01 / 0.00, +0.014 [+0.000, +0.032] |
+| city_continent | 87 | 0.71 / 0.01, +0.701 [+0.624, +0.782] | 0.57 / 0.03, +0.546 [+0.446, +0.650] | 0.77 / 0.05, +0.724 [+0.630, +0.818] | 0.01 / 0.00, +0.011 [+0.000, +0.037] |
+| team | 79 | 0.19 / 0.00, +0.186 [+0.110, +0.272] | 0.33 / 0.13, +0.203 [+0.079, +0.322] | 0.41 / 0.03, +0.380 [+0.276, +0.491] | 0.00 / 0.00, +0.000 [+0.000, +0.000] |
+| us_landmark | 74 | 0.50 / 0.07, +0.432 [+0.333, +0.532] | 0.39 / 0.10, +0.291 [+0.182, +0.399] | 0.57 / 0.16, +0.408 [+0.272, +0.533] | 0.03 / 0.03, +0.000 [-0.041, +0.041] |
+| city_river | 60 | 0.33 / 0.00, +0.333 [+0.241, +0.424] | 0.30 / 0.00, +0.300 [+0.207, +0.391] | 0.38 / 0.00, +0.383 [+0.293, +0.468] | 0.03 / 0.00, +0.033 [+0.000, +0.085] |
+| company | 53 | 0.06 / 0.00, +0.057 [+0.000, +0.122] | 0.11 / 0.00, +0.113 [+0.037, +0.204] | 0.25 / 0.00, +0.245 [+0.132, +0.373] | 0.00 / 0.00, +0.000 [+0.000, +0.000] |
+| mountain | 27 | 0.48 / 0.00, +0.481 [+0.292, +0.667] | 0.67 / 0.04, +0.630 [+0.375, +0.840] | 0.70 / 0.04, +0.667 [+0.407, +0.880] | 0.00 / 0.00, +0.000 [+0.000, +0.000] |
+| us_city_river | 22 | 0.68 / 0.27, +0.409 [+0.227, +0.591] | 0.77 / 0.59, +0.182 [+0.045, +0.348] | 0.77 / 0.59, +0.182 [+0.045, +0.348] | 0.55 / 0.36, +0.182 [+0.000, +0.381] |
+
+Decoy rates are highest in the two US families (`us_city_river`, `us_landmark`). A likely reason, not tested: their pools are other US states, cities and rivers, which are closer to the subject.
+
+### (c) Facts only
+
+**Facts only: completed prompts**
+
+| statistic | lens | needed / associated | difference [subjects] | [needed bridges] | n |
+|---|---|---|---|---|---|
+| K1 | jpp | 0.883 / 0.699 | +0.184 [+0.117, +0.253] | [+0.080, +0.315] | 103 |
+| K1 | A | 0.971 / 0.903 | +0.068 [+0.020, +0.127] | [+0.009, +0.125] | 103 |
+| K1 | jpp+A | 0.971 / 0.835 | +0.136 [+0.075, +0.206] | [+0.052, +0.256] | 103 |
+| K1 | jlens | 0.981 / 0.777 | +0.204 [+0.139, +0.272] | [+0.101, +0.302] | 103 |
+| K2 | jpp | 0.874 / 0.621 | +0.252 [+0.176, +0.324] | [+0.116, +0.405] | 103 |
+| K2 | A | 0.971 / 0.757 | +0.214 [+0.136, +0.297] | [+0.122, +0.333] | 103 |
+| K2 | jpp+A | 0.971 / 0.718 | +0.252 [+0.178, +0.327] | [+0.143, +0.409] | 103 |
+| K2 | jlens | 0.951 / 0.553 | +0.398 [+0.320, +0.476] | [+0.250, +0.563] | 103 |
+| K3 | jpp | 0.748 / 0.728 | +0.019 [-0.028, +0.068] | [-0.224, +0.274] | 103 |
+| K3 | A | 0.825 / 0.777 | +0.049 [+0.000, +0.098] | [-0.167, +0.259] | 103 |
+| K3 | jpp+A | 0.816 / 0.767 | +0.049 [-0.010, +0.110] | [-0.184, +0.299] | 103 |
+| K3 | jlens | 0.670 / 0.689 | -0.019 [-0.075, +0.032] | [-0.261, +0.250] | 103 |
+
+**Facts only: strict pairs**
+
+| statistic | lens | needed / associated | difference [subjects] | [needed bridges] | n |
+|---|---|---|---|---|---|
+| K1 | jpp | 0.896 / 0.719 | +0.177 [+0.115, +0.240] | [+0.071, +0.307] | 96 |
+| K1 | A | 0.979 / 0.917 | +0.062 [+0.021, +0.125] | [+0.000, +0.118] | 96 |
+| K1 | jpp+A | 0.979 / 0.854 | +0.125 [+0.062, +0.198] | [+0.044, +0.242] | 96 |
+| K1 | jlens | 0.979 / 0.781 | +0.198 [+0.135, +0.271] | [+0.085, +0.301] | 96 |
+| K2 | jpp | 0.896 / 0.635 | +0.260 [+0.198, +0.333] | [+0.127, +0.421] | 96 |
+| K2 | A | 0.979 / 0.760 | +0.219 [+0.135, +0.302] | [+0.128, +0.333] | 96 |
+| K2 | jpp+A | 0.979 / 0.740 | +0.240 [+0.167, +0.312] | [+0.136, +0.390] | 96 |
+| K2 | jlens | 0.969 / 0.562 | +0.406 [+0.323, +0.490] | [+0.252, +0.584] | 96 |
+| K3 | jpp | 0.760 / 0.760 | +0.000 [-0.042, +0.042] | [-0.260, +0.274] | 96 |
+| K3 | A | 0.833 / 0.792 | +0.042 [+0.000, +0.094] | [-0.184, +0.282] | 96 |
+| K3 | jpp+A | 0.833 / 0.781 | +0.052 [+0.000, +0.104] | [-0.198, +0.318] | 96 |
+| K3 | jlens | 0.677 / 0.708 | -0.031 [-0.083, +0.010] | [-0.271, +0.247] | 96 |
+
 
 ## Where it holds
 
