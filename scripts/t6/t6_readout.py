@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, f"{HERE}/../ph1")
 sys.path.insert(0, HERE)
 from ph1_common import DEV, LAYERS, P_, R, load_lens, load_map, emap, load_model, log, unit  # noqa: E402
-from t6_common import KEY, RAW, load_pairs  # noqa: E402
+from t6_common import KEY, RAW, SET, load_pairs  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--limit", type=int, default=0)
@@ -170,6 +170,17 @@ def main():
         "namedA": ([p["prompts"]["namedA"] for p in pairs], lambda i, s: [len(s) - 1]),
         "namedB": ([p["prompts"]["namedB"] for p in pairs], lambda i, s: [len(s) - 1]),
     }
+    short = {}
+    if SET == "v3":      # runs/t6v3/SPEC.md: the bridge-named prompt of an unrelated bridge with the same second relation (seed 0)
+        rs = random.Random(0)
+        for s in "AB":
+            for i, p in enumerate(pairs):
+                own = set(p["A"]["scorable_nfs"]) | set(p["B"]["scorable_nfs"])
+                pool = [(j, t) for j, o in enumerate(pairs) for t in "AB" if j != i and o["second_relation"] == p["second_relation"]
+                        and not set(o[t]["scorable_nfs"]) & own]
+                short[(i, s)] = rs.choice(pool) if pool else None
+            pr = [pairs[short[(i, s)][0]]["prompts"][f"named{short[(i, s)][1]}"] if short[(i, s)] else p["prompts"]["mention"] for i, p in enumerate(pairs)]
+            variants[f"short{s}"] = (pr, lambda i, ids: [len(ids) - 1])
     ranks = {a: {} for a in arms}
     top10, nt1, nt5 = {a: {} for a in arms}, {}, {}
     for vname, (prompts, pos_of) in variants.items():
@@ -194,7 +205,7 @@ def main():
     eq0 = all(torch.equal(ranks["jpp+A@0"][k], ranks["jpp"][k]) for k in ranks["jpp"])
     log(f"   check2 jpp+A@0 == jpp on all keys: {eq0}")
     torch.save(dict(pairs=pairs, arms=list(arms), layers=LAY, ranks=ranks, next_top1=nt1, next_top5=nt5,
-                    groupA=Ba.cpu(), groupB=Bb.cpu(), group_shuf=Sg.cpu(), top10=top10, check1=chk, check2=eq0, model=M),
+                    groupA=Ba.cpu(), groupB=Bb.cpu(), group_shuf=Sg.cpu(), top10=top10, short={f"{i}{s}": v for (i, s), v in short.items()}, check1=chk, check2=eq0, model=M),
                f"{RAW}/readout_{KEY}.pt")
     log(f"[t6 readout] saved {RAW}/readout_{KEY}.pt")
 

@@ -18,6 +18,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--model", default="Qwen/Qwen3.5-9B")
 ap.add_argument("--limit", type=int, default=0)
 ap.add_argument("--bs", type=int, default=32)
+ap.add_argument("--shard", default="", help="i/k: only every k-th pair, output suffix _i (merged by t6v3/merge_gen.py)")
 ap.add_argument("--fmt", default="raw", choices=["raw", "v1", "v2"])
 args = ap.parse_args()
 torch.set_grad_enabled(False)
@@ -26,6 +27,9 @@ from t6_common import CAND, RAW  # noqa: E402
 pairs = json.load(open(CAND))
 if args.limit:
     pairs = pairs[:args.limit]
+if args.shard:
+    _i, _k = map(int, args.shard.split("/"))
+    pairs = pairs[_i::_k]
 model = load_model(args.model)
 tok, hf = model.tokenizer, model._hf_model
 enc = lambda s: tok(s, add_special_tokens=False).input_ids  # noqa: E731
@@ -43,9 +47,11 @@ ids = [enc(prompts[k]) for k in keys]
 groups = {}
 for i, s in enumerate(ids):
     groups.setdefault(len(s), []).append(i)
+SH = "_" + args.shard[0] if args.shard else ""
 out, top5 = [None] * len(keys), [None] * len(keys)
 t0 = time.time()
 for L, idx in sorted(groups.items()):
+    log(f"length {L}: {len(idx)} prompts, {time.time() - t0:.0f}s")
     for b0 in range(0, len(idx), args.bs):
         bi = idx[b0:b0 + args.bs]
         x = torch.tensor([ids[i] for i in bi], device=DEV)
@@ -69,5 +75,5 @@ for p in pairs:
         tid, single, nf, inf = bridge_token(tok, p[s]["bridge"])
         res[p["id"]][f"bridge{s}"] = dict(tok=tid, tokstr=tok.decode([tid]), single=single, nf=nf, informative=inf)
 os.makedirs(RAW, exist_ok=True)
-json.dump(dict(model=args.model, fmt=args.fmt, gen=res), open(f"{RAW}/verify_gen_{args.fmt}.json", "w"), ensure_ascii=False, indent=0)
-log(f"saved {RAW}/verify_gen_{args.fmt}.json")
+json.dump(dict(model=args.model, fmt=args.fmt, gen=res), open(f"{RAW}/verify_gen_{args.fmt}{SH}.json", "w"), ensure_ascii=False, indent=0)
+log(f"saved {RAW}/verify_gen_{args.fmt}{SH}.json")

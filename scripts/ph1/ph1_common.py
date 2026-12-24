@@ -12,7 +12,8 @@ import time
 import torch
 
 R = "/workspace/o-lens-improvement"
-for p in (f"{R}/src", f"{R}/scripts/st1", f"{R}/scripts/perf1", f"{R}/scripts/q2", f"{R}/scripts/d2", "/root/jpp_lens/src"):
+CODE = os.environ.get("OLENS_CODE", R)      # a local copy of the code: import folders on the network disk make every generate() step crawl
+for p in (f"{CODE}/src", f"{CODE}/scripts/st1", f"{CODE}/scripts/perf1", f"{CODE}/scripts/q2", f"{CODE}/scripts/d2", "/root/jpp_lens/src"):
     if p not in sys.path:
         sys.path.append(p)
 DEV = "cuda" if torch.cuda.is_available() else "cpu"

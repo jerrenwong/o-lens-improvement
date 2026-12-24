@@ -20,7 +20,7 @@ def write(C, rows, cnt, kept):
     md = [f"# t6 verification by generation, set {SET} (Qwen3.5-9B, greedy, 12 tokens, no chat template, prefix \"Fact: \")\n",
           "Rules as in runs/t6/SPEC.md: a. both one-hop continuations give their bridge; b. both two-hop continuations give their answer; c. neither two-hop "
           "continuation gives the other answer; d'. both bridges scorable, scorable token sets disjoint. PRIMARY = a & c & d'; STRICT = primary & b. "
-          "Matching: whole words, any case; chemical symbols whole word, exact case, first line only.\n",
+          "Matching: whole words, any case; one- or two-letter answers (chemical symbols, initial letters) whole word, exact case, first line only.\n",
           "| | pairs |\n|---|---|"]
     for k, lab in (("n", "candidates"), ("a", "a"), ("b", "b"), ("c", "c"), ("d", "d'"), ("primary", "**PRIMARY**"), ("strict", "**STRICT**")):
         md.append(f"| {lab} | {cnt[k]} |")

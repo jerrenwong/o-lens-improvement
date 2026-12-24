@@ -66,11 +66,11 @@ def match(text, aliases, year=False):
 
 def pair_match(pair, text, aliases, answer=False):
     """Alias match by set. v1: match() as before (substring; years as four digits). Later sets: whole words, any case (else "UK" is
-    found in "Ukraine", "Niger" in "Nigeria"); chemical symbols: whole word, exact case, first line of the continuation only."""
+    found in "Ukraine", "Niger" in "Nigeria"); one- or two-letter answers (chemical symbols, initial letters): whole word, exact case, first line of the continuation only."""
     if SET == "v1":
         return match(text, aliases, answer and is_year(pair))
     fl = re.I
-    if answer and pair["family"] == "element":
+    if answer and len(aliases[0]) <= 2:       # in v2 these are exactly the chemical symbols; in v3 also initial letters
         text, fl = text.strip().split("\n")[0], 0
     return any(re.search(rf"(?<!\w){re.escape(a)}(?!\w)", text, fl) for a in aliases)
 

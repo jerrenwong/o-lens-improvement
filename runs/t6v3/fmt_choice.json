@@ -1,0 +1,19 @@
+{
+ "chosen": "v1",
+ "counts": {
+  "v1": {
+   "a": 950,
+   "b": 716,
+   "c": 1187,
+   "d": 1098,
+   "primary": 680,
+   "strict": 475,
+   "n": 1362,
+   "sides": 2724,
+   "twohop_answer_sides": 1924,
+   "list_sides": 0,
+   "primary_halfA": 357,
+   "strict_halfA": 248
+  }
+ }
+}
