@@ -44,6 +44,6 @@ Wording: "interval above 0" / "interval includes 0", no other verdict.
 - O-lens batched path (20 activations per call), 10 half-A pairs (20 prompts, 40 cells per layer), seed 0, layers 40/48/56: per-span naming
   needed / associated against the range of the three stored seeds: descriptor L40 .766 / .087 (stored .756-.797 / .062-.097),
   L48 .766 / .084 (.744-.756 / .100-.113), L56 .816 / .050 (.825-.828 / .059-.069); last token L40 .047 / .003 (.031-.041 / .003-.009),
-  L48 .144 / .013 (.144-.175 / .000-.013), L56 .388 / .006 (.394-.416 / .000-.009). Differences are at most .013 outside the stored range.
+  L48 .144 / .013 (.144-.175 / .000-.013), L56 .388 / .006 (.394-.416 / .000-.009). The largest distance outside the stored range is .016 (L48 descriptor, associated).
 - Speed: about 13 s per 20 cells, so the half-B pool (5,004 cells) is estimated at 50-55 minutes: 3 seeds are kept.
 - The text-only batching is checked on the first 20 half-A pairs before the half-B text pool is generated (reported with the results).
