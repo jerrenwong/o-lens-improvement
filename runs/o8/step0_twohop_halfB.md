@@ -172,6 +172,9 @@ SPEC: runs/o8/SPEC_halfB.md, committed (cf3b172, one gate number corrected in 39
 - The seed ranges cover sampling only; the intervals cover subjects only. Pairs come from the same generator and families as half A, so this confirms the result on new
   subjects, not on a new kind of prompt.
 
+- The registered naming rule matches single tokens of a name ("Steven", "Michael"), so it can miss a full surname that is split into pieces and can count a shared common word. The post hoc section at the end
+  repeats C1-C3 with whole-name matching: all half-B gaps stay above 0 (C1 +.357 [+.302, +.415], C2 +.425 [+.373, +.479]).
+
 ## Deviations from the SPEC
 
 - The text-only runs (gate and half B) used torch's non-cuDNN attention kernels, because cuDNN recompiled for every prompt length. Text-only gate on the first 20 half-A pairs
@@ -179,3 +182,32 @@ SPEC: runs/o8/SPEC_halfB.md, committed (cf3b172, one gate number corrected in 39
 - Nothing else. The O-lens pool ran exactly as specified (24 activations per call, 3 seeds, 5,004 cells, 80,064 spans, none empty, no template tokens).
 
 Files: .hf27/o8hb/halfB/{base.json, acts.pt, pool_scored.jsonl, text.jsonl} (hub volume), numbers in runs/o8/step0_twohop_halfB.json.
+
+## POST HOC: whole-name matching (added after the tables above were read)
+
+C1-C3 with a stricter naming rule: a span names a bridge only if a full bridge alias (e.g. "United States",
+"Livorno") occurs in it as whole words (case-insensitive; aliases of <= 3 characters case-sensitive). The registered rule matches single tokens of
+the name instead ("state" counts for United States; "Livorno" is missed because it is split into pieces).
+Token lenses are not affected (they are scored by token group).
+
+| statistic | half A: needed / assoc. | half A: gap [95%] {seed range} | half B: needed / assoc. | half B: gap [95%] {seed range} |
+|---|---|---|---|---|
+| C1 O-lens top span (k=1), any of 40/48/56, end of descriptor | 0.866 / 0.424 | +0.442 [+0.377, +0.503] {+0.419, +0.453} | 0.853 / 0.495 | +0.357 [+0.302, +0.415] {+0.338, +0.381} |
+| C2 O-lens top span (k=1), any of 40/48/56, last token | 0.516 / 0.092 | +0.424 [+0.370, +0.481] {+0.412, +0.432} | 0.537 / 0.112 | +0.425 [+0.373, +0.479] {+0.388, +0.449} |
+| C3 text-only, per span, end of descriptor | 0.082 / 0.013 | +0.069 [+0.056, +0.085] {+0.065, +0.074} | 0.076 / 0.013 | +0.063 [+0.052, +0.076] {+0.055, +0.073} |
+| C3 text-only, pooled over 16 spans, end of descriptor | 0.571 / 0.136 | +0.435 [+0.388, +0.484] {+0.388, +0.500} | 0.589 / 0.144 | +0.445 [+0.404, +0.486] {+0.417, +0.486} |
+| C3 O-lens, per span (unranked, mean of 40/48/56), end of descriptor | 0.671 / 0.235 | +0.436 [+0.381, +0.486] {+0.431, +0.439} | 0.656 / 0.284 | +0.372 [+0.324, +0.420] {+0.365, +0.378} |
+| C3 text-only, per span, last token | 0.043 / 0.010 | +0.033 [+0.027, +0.042] {+0.030, +0.035} | 0.039 / 0.010 | +0.028 [+0.024, +0.033] {+0.027, +0.031} |
+| C3 text-only, pooled over 16 spans, last token | 0.432 / 0.118 | +0.314 [+0.270, +0.358] {+0.311, +0.315} | 0.397 / 0.129 | +0.268 [+0.225, +0.311] {+0.246, +0.308} |
+| C3 O-lens, per span (unranked, mean of 40/48/56), last token | 0.301 / 0.041 | +0.261 [+0.220, +0.302] {+0.254, +0.267} | 0.295 / 0.059 | +0.236 [+0.198, +0.275] {+0.235, +0.237} |
+
+| O-lens minus text-only, per span | half A: needed person named | half A: gap | half B: needed person named | half B: gap |
+|---|---|---|---|---|
+| mean of 40/48/56 (C3), end of descriptor | +0.589 [+0.552, +0.624] | +0.366 [+0.314, +0.415] | +0.580 [+0.543, +0.616] | +0.309 [+0.261, +0.358] |
+| L40 (descriptive), end of descriptor | +0.588 [+0.544, +0.630] | +0.386 [+0.332, +0.439] | +0.598 [+0.555, +0.639] | +0.353 [+0.299, +0.407] |
+| L48 (descriptive), end of descriptor | +0.572 [+0.529, +0.612] | +0.362 [+0.306, +0.414] | +0.557 [+0.513, +0.601] | +0.305 [+0.253, +0.354] |
+| L56 (descriptive), end of descriptor | +0.608 [+0.562, +0.651] | +0.351 [+0.290, +0.409] | +0.583 [+0.541, +0.623] | +0.268 [+0.215, +0.325] |
+| mean of 40/48/56 (C3), last token | +0.258 [+0.216, +0.302] | +0.227 [+0.187, +0.268] | +0.256 [+0.214, +0.297] | +0.208 [+0.171, +0.246] |
+| L40 (descriptive), last token | +0.181 [+0.137, +0.229] | +0.145 [+0.105, +0.190] | +0.211 [+0.166, +0.255] | +0.155 [+0.116, +0.197] |
+| L48 (descriptive), last token | +0.267 [+0.218, +0.317] | +0.232 [+0.188, +0.276] | +0.264 [+0.217, +0.311] | +0.212 [+0.170, +0.256] |
+| L56 (descriptive), last token | +0.327 [+0.270, +0.382] | +0.305 [+0.250, +0.359] | +0.295 [+0.244, +0.342] | +0.255 [+0.206, +0.306] |
