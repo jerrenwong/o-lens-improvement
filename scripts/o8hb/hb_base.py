@@ -8,6 +8,8 @@ R = "/workspace/o-lens-improvement"
 sys.path.insert(0, f"{R}/scripts/ph1"); sys.path.insert(0, f"{R}/src")
 from ph1_common import DEV, load_model, unit
 torch.set_grad_enabled(False)
+if os.environ.get("NOCUDNN"):  # cuDNN attention recompiles for every new shape (about 0.3 s per decode step)
+    torch.backends.cuda.enable_cudnn_sdp(False)
 M = "Qwen/Qwen3.6-27B"
 TL = OL = [40, 48, 56]
 pairs = [p for p in json.load(open(PAIRS)) if HALF in ("all", p["half"])]

@@ -21,6 +21,8 @@ ap.add_argument("--bs", type=int, default=32)
 ap.add_argument("--fmt", default="v2", choices=["raw", "v1", "v2"])
 args = ap.parse_args()
 torch.set_grad_enabled(False)
+if os.environ.get("NOCUDNN"):  # cuDNN attention recompiles for every new shape (about 0.3 s per decode step)
+    torch.backends.cuda.enable_cudnn_sdp(False)
 
 pairs = json.load(open(f"{R}/probes/twohop_pairs_v2_candidates.json"))
 if args.limit:
