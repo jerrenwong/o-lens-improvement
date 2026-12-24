@@ -12,7 +12,7 @@ SFX = "" if SET == "v1" else SET
 RAW = f"{R}/.hf27/t6{SFX}"                                  # generations and read-outs
 RUN = f"{R}/runs/t6{SFX}"                                   # verify.md, fmt_choice.json
 KEY = HALF + TAG                                            # readout_<KEY>.pt, x_<KEY>.pt
-OUT = RUN if KEY == "A" or SET != "v1" else f"{RUN}/half{KEY}"   # analysis outputs
+OUT = f"{RUN}/auto" if SET != "v1" else RUN if KEY == "A" else f"{RUN}/half{KEY}"   # analysis outputs
 # = scripts/th1/hop_data.py STOP and normal_form (runs/twohop/SPEC.md "secondary set")
 STOP = set("the a an and or but of in on for to with from by at as is was are were be been this that these those his "
            "her their its my our your he she they we you i it not no one two new old first last san los las del de la "
@@ -62,6 +62,17 @@ def match(text, aliases, year=False):
     if year:
         return any(_re.search(rf"(?<!\d){_re.escape(a)}(?!\d)", text) for a in aliases)
     return has_alias(text, aliases)
+
+
+def pair_match(pair, text, aliases, answer=False):
+    """Alias match by set. v1: match() as before (substring; years as four digits). Later sets: whole words, any case (else "UK" is
+    found in "Ukraine", "Niger" in "Nigeria"); chemical symbols: whole word, exact case, first line of the continuation only."""
+    if SET == "v1":
+        return match(text, aliases, answer and is_year(pair))
+    fl = re.I
+    if answer and pair["family"] == "element":
+        text, fl = text.strip().split("\n")[0], 0
+    return any(re.search(rf"(?<!\w){re.escape(a)}(?!\w)", text, fl) for a in aliases)
 
 
 def is_year(pair):

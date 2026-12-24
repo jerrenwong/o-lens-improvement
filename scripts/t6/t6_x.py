@@ -28,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, f"{HERE}/../ph1")
 sys.path.insert(0, HERE)
 from ph1_common import DEV, LAYERS, P_, R, load_lens, load_map, emap, load_model, log, unit  # noqa: E402
-from t6_common import KEY, RAW, load_pairs  # noqa: E402
+from t6_common import KEY, RAW, SET, load_pairs  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--limit", type=int, default=0)
@@ -130,7 +130,7 @@ def main():
 
     import re
     TITLES = {"lord", "prince", "princess", "king", "queen", "sir", "dame", "pope", "saint", "st", "emperor", "empress", "tsar"}
-    NONPERSON = {"country", "state"} | set(filter(None, os.environ.get("T6_NONPERSON", "").split(",")))
+    NONPERSON = {"country", "state"} if SET == "v1" else {p["family"] for p in pairs} - {"film", "book_film", "myth"}
 
     def split_tokens(side, family):
         sc = set(side["scorable_ids"])

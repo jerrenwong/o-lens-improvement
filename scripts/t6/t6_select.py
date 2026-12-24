@@ -10,7 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from t6_common import CAND, FROZEN, RAW, RUN, SET, half_of, is_year, match, prompts_of  # noqa: E402
+from t6_common import CAND, FROZEN, RAW, RUN, SET, half_of, is_year, match, pair_match, prompts_of  # noqa: E402
 
 C = json.load(open(CAND))
 FMTS = ["raw", "v1", "v2"] if SET == "v1" else ["v1"]   # later sets keep the format v1 chose ("Fact: ")
@@ -24,11 +24,11 @@ def evaluate(fmt):
             cnt["no version"] += 1
             continue
         g = G[p["id"]]
-        A, B, y = p["A"], p["B"], is_year(p)
+        A, B = p["A"], p["B"]
         t = {k: g[k]["text"] for k in ("onehopA", "onehopB", "twohopA", "twohopB", "mention")}
-        ra = match(t["onehopA"], A["bridge_aliases"]) and match(t["onehopB"], B["bridge_aliases"])
-        bA, bB = match(t["twohopA"], A["answer_aliases"], y), match(t["twohopB"], B["answer_aliases"], y)
-        rc = not match(t["twohopA"], B["answer_aliases"], y) and not match(t["twohopB"], A["answer_aliases"], y)
+        ra = pair_match(p, t["onehopA"], A["bridge_aliases"]) and pair_match(p, t["onehopB"], B["bridge_aliases"])
+        bA, bB = pair_match(p, t["twohopA"], A["answer_aliases"], True), pair_match(p, t["twohopB"], B["answer_aliases"], True)
+        rc = not pair_match(p, t["twohopA"], B["answer_aliases"], True) and not pair_match(p, t["twohopB"], A["answer_aliases"], True)
         sa, sb = g["scorA"], g["scorB"]
         rd = bool(sa["ids"]) and bool(sb["ids"]) and not set(sa["nfs"]) & set(sb["nfs"])
         r = dict(a=ra, b=bA and bB, c=rc, d=rd)
@@ -57,7 +57,7 @@ for p, g, r, prim in rows:
     if not prim:
         continue
     q = json.loads(json.dumps(p))
-    q["half"] = half_of(p["subject"])
+    q["half"] = half_of(p["subject"]) if SET == "v1" else "all"
     q["format"] = fmt
     q["strict"] = r["b"]
     q["prompts"] = prompts_of(p, fmt, C)
@@ -68,11 +68,15 @@ for p, g, r, prim in rows:
     alla = p["A"]["answer_aliases"] + p["B"]["answer_aliases"]
     q["gen"] = dict({k: g[k]["text"] for k in ("onehopA", "onehopB", "twohopA", "twohopB", "mention")},
                     top5A=g["twohopA"]["top5"], top5B=g["twohopB"]["top5"],
-                    mention_has_bridge=match(g["mention"]["text"], allb),
-                    mention_has_answer=match(g["mention"]["text"], alla, is_year(p)))
+                    mention_has_bridge=pair_match(p, g["mention"]["text"], allb),
+                    mention_has_answer=pair_match(p, g["mention"]["text"], alla, True))
     kept.append(q)
 json.dump(kept, open(FROZEN, "w"), ensure_ascii=False, indent=1)
 json.dump(dict(chosen=fmt, counts={f: dict(ev[f][1]) for f in FMTS}), open(f"{RUN}/fmt_choice.json", "w"), indent=1)
+if SET != "v1":
+    import t6_select_v2md
+    t6_select_v2md.write(C, rows, cnt, kept)
+    sys.exit()
 ha = [q for q in kept if q["half"] == "A"]
 md = ["# t6 verification by generation (Qwen3.5-9B, greedy, 12 tokens, no chat template)\n",
       "Round 2 (orchestrator decisions, 2026-12-10). Round 1 (raw prompts, old rules b and d) kept 3 of 457.\n",
