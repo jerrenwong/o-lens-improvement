@@ -11,6 +11,9 @@ steps = int(a[a.index("--steps") + 1]) if "--steps" in a else 380
 over = "--overfit" in a; MICRO, EFF, LR = 32, 128, 1e-4
 d = {s: torch.load(f"{D}/data_{s}.pt") for s in ("train", "val")}
 tr, va = d["train"], d["val"]
+if arm == "NEXTLEN":
+    for q in ("train", "val"):
+        d[q][arm] = json.load(open(f"{D}/nextlen_{q}.json"))
 lens = olens.load_lens(f"{SNAP}/inverter/model.safetensors"); lm, tok = lens.lm, lens.tok
 END = tok.convert_tokens_to_ids("<|im_end|>"); PR = {L: reader_prompt(tok, L) for L in (40, 44, 48, 56)}
 PL = len(PR[40]); assert all(len(p) == PL for p in PR.values())

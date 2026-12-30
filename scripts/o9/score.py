@@ -79,19 +79,22 @@ def main():
     rd = [f[4:-6] for f in sorted(os.listdir(D)) if f.startswith("gen_") and f.endswith(".jsonl")]
     I = {r: items(load(f"{D}/gen_{r}.jsonl")) for r in rd if r != "gate"}; res = dict(bench={}, contrast={}, cut={}, gate=None)
     I["released (stored)"] = items(load(f"{R}/.hf27/o8/pool_bench_scored.jsonl"))
+    for arm in sorted({r[:-3] for r in rd if re.search(r"_s\d$", r)}):  # arm = mean over its training seeds (item scores)
+        ss = [r for r in rd if re.fullmatch(arm + r"_s\d", r)]; res.setdefault("seeds", {})[arm] = ss
+        I[arm] = {v: np.mean([I[r][v] for r in ss], 0) for v in I[ss[0]]}
     if "gate" in rd:
         g = items(load(f"{D}/gen_gate.jsonl", (0,)))["best"]
         res["gate"] = dict(new=macro(g, "all").tolist(), stored=[macro(items(load(f"{R}/.hf27/o8/pool_bench_scored.jsonl", (s,)))["best"], "all").tolist() for s in (0, 1, 2)])
     for r, v in I.items():
         res["bench"][r] = {x: {s: macro(a, s).tolist() for s in SUB} | {t: (100 * a[ix["all"][t]].mean(0)).tolist() for t in ix["all"]} for x, a in v.items()}
-    for a, b in (("ASKED", "NEXT"), ("ASKED", "SHUFFLED"), ("ASKED", "inverter"), ("NEXT", "inverter"), ("ASKED", "QUOTED"), ("ASKED", "released (stored)"), ("SHUFFLED", "NEXT")):
+    for a, b in (("ASKED", "NEXT"), ("ASKED", "NEXTLEN"), ("ASKED", "SHUFFLED"), ("NEXTLEN", "inverter"), ("ASKED", "inverter"), ("NEXT", "inverter"), ("ASKED", "QUOTED"), ("ASKED", "released (stored)"), ("SHUFFLED", "NEXT")):
         if a in I and b in I:
             d = I[a]["best"] - I[b]["best"]
             res["contrast"][f"{a} - {b}"] = {s: dict(diff=macro(d, s).tolist(), lo=boot(d, s)[0].tolist(), hi=boot(d, s)[1].tolist()) for s in SUB}
     cf = f"{D}/cuts.json"
     if os.path.exists(cf):
         C = json.load(open(cf)); A = {i: (set(content(e)), set(content(l))) for i, e, l in zip(C["id"], C["early"], C["late"])}
-        A = {i: x for i, x in A.items() if x[0] and x[1] and not x[0] & x[1]}; res["cut_n"] = len(A)
+        A = {i: x for i, x in A.items() if x[0] and x[1] and not x[0] & x[1]}; res["cut_n"] = len(A); raw = {}
         for r in rd:
             fn = f"{D}/cut_{r}.jsonl"
             if not os.path.exists(fn):
@@ -102,6 +105,12 @@ def main():
                 if x["id"] in A:
                     W = [set(content(s)) for s in x["spans"]]
                     per[x["cut"]][x["id"]] = (np.mean([bool(w & A[x["id"]][x["cut"]]) for w in W]), np.mean([bool(w & A[x["id"]][1 - x["cut"]]) for w in W]))
+            raw[r] = per
+        for arm, ss in res.get("seeds", {}).items():
+            ss = [r for r in ss if r in raw]
+            if ss:
+                raw[arm] = {c: {i: tuple(np.mean([raw[r][c][i] for r in ss], 0)) for i in A} for c in (0, 1)}
+        for r, per in raw.items():
             for c in (0, 1):
                 m = 100 * np.array([per[c][i] for i in sorted(A)]); e = m[:, 0] - m[:, 1]; rng = np.random.default_rng(0)
                 b = e[rng.integers(0, len(e), (5000, len(e)))].mean(1)

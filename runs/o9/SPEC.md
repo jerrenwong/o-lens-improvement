@@ -35,3 +35,7 @@ Passages whose answer is a refusal or a remark about the cut ("incomplete senten
 
 **Steps (fixed 14:19Z, before any benchmark score):** 380 instead of 740, because a step takes 13 s on this pod. The time goes to a second seed
 (new pair order and subset) of ASKED and NEXT. Contrasts use the mean of the seeds an arm has.
+
+**Added 16:02Z, AFTER the first seed of ASKED, NEXT and SHUFFLED was scored (post hoc):** NEXTLEN = NEXT cut to the token length of the same
+passage's ASKED answer. Reason: NEXT fell below its own starting point (17.9 vs 27.6 on M1) and its texts are longer, so ASKED - NEXT mixes
+content with length. ASKED - NEXTLEN isolates the content. Same data, order, steps, seed.
