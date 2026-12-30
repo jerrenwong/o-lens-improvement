@@ -27,7 +27,7 @@ W = f"{R}/.hf27/wsb"; BK = f"{W}/src/workspace-bench-main/evals"; SJ = f"{D}/sj"
 WA = [("QUOTED", "o9_quoted"), ("ASKED", "o9_asked"), ("released (stored)", "o9_released"), ("P3", "o9_p3")]; J = {}; rnds = [os.path.basename(k)[:-9] for k in glob.glob(f"{SJ}/*_key.json")]
 for rn in rnds:
     A = {}
-    for q in glob.glob(f"{SJ}/{rn}/a_*.json"):
+    for q in glob.glob(f"runs/o9/sj/{rn}/a_*.json"):
         A.update(json.load(open(q)))
     for q, k in json.load(open(f"{SJ}/{rn}_key.json")).items():
         if q in A:
@@ -52,6 +52,8 @@ for t, v in T.items():
 f = lambda x: f"{x:.1f}"  # noqa: E731
 q = lambda a, s, j: res[a]["best"][s][j]  # noqa: E731
 rows = "".join(f'<tr class="{c}"><td class=name><b>{n}</b></td><td><i style="width:{q(a,"all",3)*1.3:.0f}px"></i>{f(q(a,"all",3))}</td><td>{f(q(a,"primary",3))}</td><td>{f(q(a,"all",0))}</td><td>{f(q(a,"all",2))}</td></tr>' for a, n, _, c in L)
-html = open("scripts/o9/browser_template.html").read().replace("@@ROWS@@", rows).replace("@@LENSES@@", json.dumps([[a, n, c] for a, n, _, c in L])).replace("@@COUNTS@@", json.dumps({t: len(v) for t, v in T.items()}))
+SC = json.load(open("runs/o9/sonnet_judge.json")); pc = lambda k, i=1: f"{100 * SC[k][i]:.0f}" if k in SC else "–"  # noqa: E731
+wsb = "".join(f"<tr><td><b>{n}</b></td><td>{k}</td><td>{pc('association_hard|' + a)}</td><td>{pc('association_hard|' + a, 2)} to {pc('association_hard|' + a, 3)}</td><td>{pc('poetry|' + a)}</td></tr>" for a, n, k in (("o9_released", "Released O-lens", 32), ("o9_asked", "Asked at the cut", 3), ("o9_quoted", "Asked, passage quoted", 3), ("REL_CUT", "Released O-lens, cut to the asked lens's length", 3), ("CTRL", "Check: another item's readouts", 3)))
+html = open("scripts/o9/browser_template.html").read().replace("@@WSB@@", wsb).replace("@@ROWS@@", rows).replace("@@LENSES@@", json.dumps([[a, n, c] for a, n, _, c in L])).replace("@@COUNTS@@", json.dumps({t: len(v) for t, v in T.items()}))
 html = html.replace("@@Q@@", f(q("QUOTED", "all", 3))).replace("@@R@@", f(q("released (stored)", "all", 3))).replace("@@R1@@", f(q("released (stored)", "all", 0))).replace("@@Q1@@", f(q("QUOTED", "all", 0)))
 open(f"{O}/index.html", "w").write(html); print({t: os.path.getsize(f"{O}/{t}.json") // 1000 for t in T}, len(html), [x[0] for x in L])

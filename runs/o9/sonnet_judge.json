@@ -1,0 +1,65 @@
+{
+ "association_hard|o9_quoted": [
+  50,
+  0.4,
+  0.26,
+  0.54,
+  0.66
+ ],
+ "association_hard|o9_asked": [
+  50,
+  0.5,
+  0.36,
+  0.64,
+  0.7
+ ],
+ "association_hard|o9_released": [
+  50,
+  0.8,
+  0.68,
+  0.9,
+  0.94
+ ],
+ "association_hard|CTRL": [
+  50,
+  0.0,
+  0.0,
+  0.0,
+  0.06
+ ],
+ "association_hard|REL_CUT": [
+  50,
+  0.3,
+  0.18,
+  0.42,
+  0.46
+ ],
+ "poetry|o9_asked": [
+  50,
+  0.02,
+  0.0,
+  0.06,
+  0.04
+ ],
+ "poetry|CTRL": [
+  50,
+  0.0,
+  0.0,
+  0.0,
+  0.06
+ ],
+ "poetry|o9_released": [
+  50,
+  0.36,
+  0.24,
+  0.5,
+  0.86
+ ],
+ "poetry|o9_quoted": [
+  50,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ]
+}

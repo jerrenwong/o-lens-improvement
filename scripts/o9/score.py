@@ -77,6 +77,7 @@ def boot(d, s, n=5000):
 
 def main():
     rd = [f[4:-6] for f in sorted(os.listdir(D)) if f.startswith("gen_") and f.endswith(".jsonl")]
+    part = [r for r in rd if sum(1 for _ in open(f"{D}/gen_{r}.jsonl")) % 327]; rd = [r for r in rd if r not in part and r != "P3long"]; print("skipped, incomplete:", part)
     I = {r: items(load(f"{D}/gen_{r}.jsonl")) for r in rd if r != "gate"}; res = dict(bench={}, contrast={}, cut={}, gate=None)
     I["released (stored)"] = items(load(f"{R}/.hf27/o8/pool_bench_scored.jsonl"))
     for arm in sorted({r[:-3] for r in rd if re.search(r"_s\d$", r)}):  # arm = mean over its training seeds (item scores)

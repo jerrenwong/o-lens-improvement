@@ -28,7 +28,11 @@ table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}.scroll
 <p id="prompt" aria-live="polite">Loading prompts…</p><p id="meta"></p></header>
 <section><div id="out"></div><p style="margin-top:14px"><button id="more" aria-pressed="false">Show every sample</button></p>
 <p><span class="t" id="note">One sampling run and one training seed per lens are shown, with the full text of all 16 samples. The filters compare “Asked, passage quoted” with the released lens at the chosen layer.</span></p></section>
-<section style="border-top:1px solid var(--line)"><h2>Scores over all 327 prompts</h2>
+<section style="background:var(--mint)"><h2>WorkspaceBench scores</h2>
+<p><span class="t">50 items per task. Blind Claude Sonnet judges read every readout, using the benchmark's rules. The official setup uses Opus on a digest, so these numbers are not comparable with published ones.</span></p>
+<div class="scroll"><table><thead><tr><th>Lens</th><th>Words per position</th><th>Hidden idea, % right</th><th>95% interval</th><th>Planned rhyme, % right</th></tr></thead><tbody>@@WSB@@</tbody></table></div>
+<p style="margin-top:12px"><span class="t">The rhyme task only credits a written line of verse, so lenses that answer in a few words score near zero there. Cutting the released readouts keeps only the start of each text, which is hard on that lens.</span></p></section>
+<section><h2>Scores over all 327 prompts</h2>
 <p><span class="t">Percent of target concepts named, best of layers 40, 48 and 56. Asking wins when every lens gets the same number of words (@@Q@@ against @@R@@ for the released lens). The released lens wins per whole sample (@@R1@@ against @@Q1@@), because it writes much more.</span></p>
 <div class="scroll"><table><thead><tr><th>Lens</th><th>First 10 content words</th><th>Same, 99 hard prompts</th><th>One whole sample</th><th>All 16 samples</th></tr></thead><tbody>@@ROWS@@</tbody></table></div>
 <p style="margin-top:12px"><span class="t">Only exact target words count, so “Drowning” does not score for “air”. Hard prompts are association and multilingual prompts whose target a text-only baseline cannot guess. Scores average the training seeds each lens has.</span></p></section>

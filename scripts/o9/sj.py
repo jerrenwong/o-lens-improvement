@@ -6,6 +6,9 @@ import json, os, random, re, sys
 R = "/workspace/o-lens-improvement"; W = f"{R}/.hf27/wsb"; S = f"{R}/.hf27/o9/sj"; B = f"{W}/src/workspace-bench-main"
 sys.path[:0] = [f"{B}/src", f"{W}/hub_env/site"]
 def rd(arm, fam):
+    if arm == "REL_CUT":  # released readouts cut, cell by cell, to the ASKED readout's number of words
+        a, d = rd("o9_asked", fam), rd("o9_released", fam); nw = {(r["id"], r["layer"], r["pos"]): len(r["samples"][0].split()) for v in a.values() for r in v}
+        return {k: [dict(r, samples=[" ".join(r["samples"][0].split()[:max(1, nw[r["id"], r["layer"], r["pos"]])])]) for r in v] for k, v in d.items()}
     d = {}
     for l in open(f"{W}/readouts/{arm}/{fam}.jsonl"):
         r = json.loads(l); d.setdefault(r["id"], []).append(r)
@@ -23,7 +26,8 @@ if sys.argv[1] == "build":
     from wsbench.evals.basic.poetry import prompts as PP
     rnd, arms = sys.argv[2], sys.argv[3].split(","); split = int(sys.argv[sys.argv.index("--split") + 1]) if "--split" in sys.argv else 2
     o = f"{S}/{rnd}"; os.makedirs(o, exist_ok=True); n = len(arms); Q = {}; key = {}; ref = next(a for a in arms if a != "CTRL")
-    for fam in bank:
+    fams = sys.argv[sys.argv.index("--fams") + 1].split(",") if "--fams" in sys.argv else list(bank)
+    for fam in fams:
         D = {a: rd("o9_asked" if a == "CTRL" else a, fam) for a in arms}; ids = sorted(set.intersection(*[set(d) for d in D.values()]))
         cells = {tuple(sorted((r["id"], r["layer"], r["pos"]) for v in d.values() for r in v)) for a, d in D.items() if a != "CTRL"}; assert len(cells) == 1, "arms read different cells"
         for i, k in enumerate(ids):
@@ -47,7 +51,7 @@ else:
     fold = lambda s: " ".join(re.sub(r"[^\w\s']", " ", str(s).lower()).split())  # noqa: E731
     for rnd in sys.argv[2:]:
         key = json.load(open(f"{S}/{rnd}_key.json")); A = {}; txt = {}
-        for p in glob.glob(f"{S}/{rnd}/a_*.json"):
+        for p in glob.glob(f"runs/o9/sj/{rnd}/a_*.json"):
             A.update(json.load(open(p)))
         for p in glob.glob(f"{S}/{rnd}/q_*.md"):
             for c in open(p).read().split("==== QUESTION ")[1:]:
