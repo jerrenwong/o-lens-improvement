@@ -1,4 +1,4 @@
-"""o9: results page with a prompt browser. -> runs/o9/browser/{index.html,<task>.json}. Data: seed 0, layers 40/48/56, first 8 samples (cut at 170 chars)."""
+"""o9: results page with a prompt browser. -> runs/o9/browser/{index.html,<task>.json}. Data: seed 0, layers 40/48/56, all 16 samples, full text; plus WorkspaceBench items with every readout and the Sonnet judge's pick."""
 import json, os, sys
 sys.path.insert(0, "/workspace/o-lens-improvement/scripts/o8")
 from o8_name import names  # noqa: E402
@@ -17,10 +17,36 @@ for a, _, fn, _ in L:
         if r["seed"] == 0 and r["layer"] in (0, 40, 48, 56) and r["key"] in I:
             S = [" ".join(s.split()) for s in r["spans"]]
             I[r["key"]]["r"].setdefault(a, {})[r["layer"]] = dict(n=sum(any(names(s, f) for f in G[r["key"]].values()) for s in r["spans"]),
-                s=[[s[:170] + ("…" if len(s) > 170 else ""), int(any(names(s, f) for f in G[r["key"]].values()))] for s in S[:8]])
+                s=[[s, int(any(names(s, f) for f in G[r["key"]].values()))] for s in S])
 T = {}
 for v in I.values():
     T.setdefault(v["t"], []).append(v)
+# ---- WorkspaceBench: every readout of every lens, with the judge's pick
+import glob, re  # noqa: E402
+W = f"{R}/.hf27/wsb"; BK = f"{W}/src/workspace-bench-main/evals"; SJ = f"{D}/sj"
+WA = [("QUOTED", "o9_quoted"), ("ASKED", "o9_asked"), ("released (stored)", "o9_released"), ("P3", "o9_p3")]; J = {}; rnds = [os.path.basename(k)[:-9] for k in glob.glob(f"{SJ}/*_key.json")]
+for rn in rnds:
+    A = {}
+    for q in glob.glob(f"{SJ}/{rn}/a_*.json"):
+        A.update(json.load(open(q)))
+    for q, k in json.load(open(f"{SJ}/{rn}_key.json")).items():
+        if q in A:
+            J[k["fam"], k["id"], k["arm"]] = A[q]
+fo = lambda s: " ".join(re.sub(r"[^\w\s']", " ", str(s).lower()).split())  # noqa: E731
+for fam, fn, t in (("association_hard", "association/association_hard/items_v3.json", "wsb_association"), ("poetry", "basic/poetry/items_v5.json", "wsb_poetry")):
+    bk = {i["name"]: i for i in json.load(open(f"{BK}/{fn}"))["items"]}; V = {}
+    for a, arm in WA:
+        if not os.path.exists(f"{W}/readouts/{arm}/{fam}.jsonl.meta.json"):
+            continue
+        for l in open(f"{W}/readouts/{arm}/{fam}.jsonl"):
+            r = json.loads(l); i = bk[r["id"]]; gold = i["mc"]["gold"] if fam == "association_hard" else i["intermediates"][0]
+            v = V.setdefault(r["id"], dict(k=r["id"], t=t, p=i["prompt"], c=[gold], g=None, o=i["mc"].get("options", []) if fam == "association_hard" else [], r={}, j={}))
+            an = J.get((fam, r["id"], arm)); qt = fo(an.get("quote", "")) if an else ""
+            if an and a not in v["j"]:
+                w = fo(an["answer"]); w = fo(an.get("runner_up", "none")) if fam == "poetry" and w == fo(i["line_one_end"]) else w; v["j"][a] = [w if w not in ("none", "cannot tell", "") else "no answer", int(w == fo(gold))]
+            tx = " ".join(r["samples"][0].split()); v["r"].setdefault(a, {}).setdefault(r["layer"], dict(n=0, s=[]))["s"].append([tx, int(bool(qt) and qt in fo(tx)), r["token"]])
+    if V:
+        T[t] = sorted(V.values(), key=lambda v: v["k"])
 for t, v in T.items():
     open(f"{O}/{t}.json", "w").write("[\n" + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in v) + "\n]")
 f = lambda x: f"{x:.1f}"  # noqa: E731
