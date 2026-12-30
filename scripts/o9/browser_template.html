@@ -35,7 +35,7 @@ table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}.scroll
 <section><h2>Scores over all 327 prompts</h2>
 <p><span class="t">Percent of target concepts named, best of layers 40, 48 and 56. Asking wins when every lens gets the same number of words (@@Q@@ against @@R@@ for the released lens). The released lens wins per whole sample (@@R1@@ against @@Q1@@), because it writes much more.</span></p>
 <div class="scroll"><table><thead><tr><th>Lens</th><th>First 10 content words</th><th>Same, 99 hard prompts</th><th>One whole sample</th><th>All 16 samples</th></tr></thead><tbody>@@ROWS@@</tbody></table></div>
-<p style="margin-top:12px"><span class="t">Only exact target words count, so “Drowning” does not score for “air”. Hard prompts are association and multilingual prompts whose target a text-only baseline cannot guess. Scores average the training seeds each lens has.</span></p></section>
+<p style="margin-top:12px"><span class="t">Only exact target words count, so “Drowning” does not score for “air”. Hard prompts are association and multilingual prompts whose target a text-only baseline cannot guess. Scores average the training seeds each lens has. The bullets version was capped at 48 tokens per sample on these prompts, against 128 on WorkspaceBench.</span></p></section>
 <script>
 {
 const LENS=@@LENSES@@,COUNT=@@COUNTS@@,$=i=>document.getElementById(i),cache={};
