@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}.scroll
 @media(max-width:640px){.lens{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header><h1>Pick a prompt and compare what each lens says</h1>
-<p><span class="t">Each lens reads one activation, taken at the last token of the prompt. A ✓ marks a readout that contains a target word.</span></p>
+<p><span class="t">On the 327 J-lens prompts, each lens reads one activation, taken at the last token. Rhyme prompts are read at the end of line one. A ✓ marks a readout that contains a target word.</span></p>
 <div class="bar" id="tasks" role="group" aria-label="Task"></div>
 <div class="bar"><button id="prev">← Previous</button><button id="next">Next →</button><button id="rand">Random</button>
 <select id="layer" aria-label="Layer"><option value="40">Layer 40</option><option value="48" selected>Layer 48</option><option value="44" hidden disabled>Layer 44</option><option value="56">Layer 56</option></select>
@@ -32,8 +32,8 @@ table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}.scroll
 <p><span class="t">50 items per task. Blind Claude Sonnet judges read every readout, using the benchmark's rules. The official setup uses Opus on a digest, so these numbers are not comparable with published ones.</span></p>
 <div class="scroll"><table><thead><tr><th>Lens</th><th>Words per position</th><th>Hidden idea, % right</th><th>95% interval</th><th>Planned rhyme, % right</th></tr></thead><tbody>@@WSB@@</tbody></table></div>
 <p style="margin-top:12px"><span class="t">The rhyme task only credits a written line of verse, so lenses that answer in a few words score near zero there. Cutting the released readouts keeps only the start of each text, which is hard on that lens.</span></p></section>
-<section><h2>Scores over all 327 prompts</h2>
-<p><span class="t">Percent of target concepts named, best of layers 40, 48 and 56. Asking wins when every lens gets the same number of words (@@Q@@ against @@R@@ for the released lens). The released lens wins per whole sample (@@R1@@ against @@Q1@@), because it writes much more.</span></p>
+<section><h2>Scores over all 327 J-lens prompts</h2>
+<p><span class="t">The prompts are from Anthropic's public jacobian-lens evaluation set. We use those Qwen3.6-27B answers correctly, minus a fifth set aside earlier. Percent of target concepts named, best of layers 40, 48 and 56. Asking wins when every lens gets the same number of words (@@Q@@ against @@R@@ for the released lens). The released lens wins per whole sample (@@R1@@ against @@Q1@@), because it writes much more.</span></p>
 <div class="scroll"><table><thead><tr><th>Lens</th><th>First 10 content words</th><th>Same, 99 hard prompts</th><th>One whole sample</th><th>All 16 samples</th></tr></thead><tbody>@@ROWS@@</tbody></table></div>
 <p style="margin-top:12px"><span class="t">Only exact target words count, so “Drowning” does not score for “air”. Hard prompts are association and multilingual prompts whose target a text-only baseline cannot guess. Scores average the training seeds each lens has. The bullets version was capped at 48 tokens per sample on these prompts, against 128 on WorkspaceBench.</span></p></section>
 <script>
