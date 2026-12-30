@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>O-lens results browser</title>
+<meta name="claude:search" content="Results page for several activation-reading lenses with a score table and a prompt browser. Pick one of 327 benchmark prompts by task, search or arrow keys, choose a layer, and compare what every lens wrote, with hits marked.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f4f4f4);--mint:light-dark(#b8f5d0,#1f6b43);--mid:light-dark(#5a5a5a,#b0b0b0);--line:light-dark(#d9d9d9,#3a3a3a);--hit:light-dark(#128a4a,#5cf0a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(24px,3vw,44px) max(4vw,16px)}section>*,header>*{max-width:1180px;margin-inline:auto}header{background:var(--mint)}
+h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.08;margin-block:0 10px}h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(22px,3vw,28px)}p{margin-block:0 12px}.t{display:block;max-width:72ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}button,select,input{font:inherit;min-height:44px;border:1.5px solid currentColor;background:var(--bg);color:var(--ink);padding:0 14px;border-radius:0}button{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--hit);outline-offset:2px}input{flex:1 1 200px}#pick{flex:1 1 100%;width:100%}
+#prompt{font-size:clamp(18px,2.2vw,23px);line-height:1.4;white-space:pre-wrap;border:2px solid currentColor;background:var(--bg);padding:18px;margin:0 auto 10px}
+#meta{font-size:15px}.lens{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:4px 22px;padding:14px 0;border-top:1px solid var(--line)}.lens h3{margin:0;font-size:16px}.lens small{display:block;color:var(--mid);font-size:14px}
+.lens ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}.lens.long ul{display:block}.lens li{padding:1px 0;overflow-wrap:anywhere}.long li{margin-bottom:5px;font-size:15px}.h{color:var(--hit);font-weight:600}.h::after{content:" ✓"}
+.ours h3::before{content:"";display:inline-block;width:10px;height:10px;background:var(--hit);margin-inline-end:8px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}.scroll{overflow-x:auto}th,td{text-align:start;padding:9px 12px 9px 0;border-top:1px solid var(--line);vertical-align:top}th{border:0;color:var(--mid);font-size:14px}td i{display:inline-block;height:12px;background:var(--ink);margin-inline-end:8px}.ours i{background:var(--hit)}
+@media(max-width:640px){.lens{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><h1>Pick a prompt and compare what each lens says</h1>
+<p><span class="t">Each lens reads one activation, taken at the last token of the prompt. A ✓ marks a readout that contains a target word.</span></p>
+<div class="bar" id="tasks" role="group" aria-label="Task"></div>
+<div class="bar"><button id="prev">← Previous</button><button id="next">Next →</button><button id="rand">Random</button>
+<select id="layer" aria-label="Layer"><option value="40">Layer 40</option><option value="48" selected>Layer 48</option><option value="56">Layer 56</option></select>
+<select id="only" aria-label="Filter"><option value="all">All prompts</option><option value="hard">Not guessable from the text</option><option value="win">Asked names it, released does not</option><option value="lose">Released names it, asked does not</option></select>
+<input id="find" type="search" placeholder="Search prompts or targets" aria-label="Search"></div>
+<div class="bar"><select id="pick" aria-label="Prompt"></select></div>
+<p id="prompt" aria-live="polite">Loading prompts…</p><p id="meta"></p></header>
+<section><div id="out"></div><p style="margin-top:14px"><button id="more" aria-pressed="false">Show 8 samples each</button></p>
+<p><span class="t">One sampling run and one training seed per lens are shown. Long readouts are cut at 170 characters; the count uses the full text of all 16 samples. The filters compare “Asked, passage quoted” with the released lens at the chosen layer.</span></p></section>
+<section style="border-top:1px solid var(--line)"><h2>Scores over all 327 prompts</h2>
+<p><span class="t">Percent of target concepts named, best of layers 40, 48 and 56. Asking wins when every lens gets the same number of words (43.9 against 36.9 for the released lens). The released lens wins per whole sample (49.3 against 22.7), because it writes much more.</span></p>
+<div class="scroll"><table><thead><tr><th>Lens</th><th>First 10 content words</th><th>Same, 99 hard prompts</th><th>One whole sample</th><th>All 16 samples</th></tr></thead><tbody><tr class="ours"><td class=name><b>Asked, passage quoted</b></td><td><i style="width:57px"></i>43.9</td><td>30.2</td><td>22.7</td><td>56.5</td></tr><tr class="ours"><td class=name><b>Asked at the cut</b></td><td><i style="width:52px"></i>40.0</td><td>21.6</td><td>21.6</td><td>52.9</td></tr><tr class=""><td class=name><b>Released O-lens</b></td><td><i style="width:48px"></i>36.9</td><td>14.0</td><td>49.3</td><td>80.4</td></tr><tr class=""><td class=name><b>Starting point</b></td><td><i style="width:36px"></i>27.6</td><td>7.7</td><td>30.5</td><td>71.9</td></tr><tr class=""><td class=name><b>Next words</b></td><td><i style="width:22px"></i>17.2</td><td>4.6</td><td>11.0</td><td>57.0</td></tr><tr class=""><td class=name><b>Next words, same length</b></td><td><i style="width:16px"></i>12.1</td><td>4.9</td><td>2.2</td><td>19.7</td></tr><tr class=""><td class=name><b>Answers shuffled (control)</b></td><td><i style="width:1px"></i>0.8</td><td>1.0</td><td>0.2</td><td>4.0</td></tr><tr class=""><td class=name><b>The model itself, asked with the full text</b></td><td><i style="width:49px"></i>37.5</td><td>12.9</td><td>18.4</td><td>52.1</td></tr></tbody></table></div>
+<p style="margin-top:12px"><span class="t">Only exact target words count, so “Drowning” does not score for “air”. Hard prompts are association and multilingual prompts whose target a text-only baseline cannot guess. Scores average the training seeds each lens has.</span></p></section>
+<script>
+{
+const LENS=[["QUOTED", "Asked, passage quoted", "ours"], ["ASKED", "Asked at the cut", "ours"], ["released (stored)", "Released O-lens", ""], ["inverter", "Starting point", ""], ["NEXT", "Next words", ""], ["NEXTLEN", "Next words, same length", ""], ["SHUFFLED", "Answers shuffled (control)", ""], ["ASKTEXT", "The model itself, asked with the full text", ""]],COUNT={"association": 82, "multihop": 39, "multilingual": 64, "poetry": 65, "typo": 77},$=i=>document.getElementById(i),cache={};
+let task='association',list=[],cur=0,more=false;
+const names={association:'Association',multihop:'Two-step facts',multilingual:'Multilingual',poetry:'Rhymes',typo:'Typos'};
+$('tasks').innerHTML=Object.keys(COUNT).map(t=>`<button data-t="${t}">${names[t]||t} (${COUNT[t]})</button>`).join('');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const at=(it,a)=>it.r[a]&&(it.r[a][$('layer').value]||it.r[a][0]);
+const hit=(it,a)=>{const r=at(it,a);return r&&r.n>0};
+function show(){
+  const it=list[cur];$('out').replaceChildren();
+  if(!it){$('prompt').textContent='No prompt matches these filters.';$('meta').textContent='';return}
+  $('pick').value=String(cur);$('prompt').textContent=it.p;
+  $('meta').textContent=`Target: ${it.c.join(', ')}. Prompt ${cur+1} of ${list.length}. ${it.g?'A text-only baseline can guess it.':'A text-only baseline cannot guess it.'}`;
+  for(const [a,n,c] of LENS){const r=at(it,a);if(!r)continue;
+    const s=r.s.slice(0,more?8:4),d=el('div','lens '+c+(s.some(x=>x[0].length>60)?' long':'')),h=el('div'),u=el('ul');
+    h.append(el('h3','',n),el('small','',`${r.n} of 16 samples name it`));s.forEach(x=>u.append(el('li',x[1]?'h':'',x[0]||'(empty)')));d.append(h,u);$('out').append(d)}
+}
+function filter(keep){
+  const q=$('find').value.trim().toLowerCase(),o=$('only').value,k=keep&&list[cur]&&list[cur].k;
+  list=(cache[task]||[]).filter(i=>(!q||(i.p+' '+i.c.join(' ')).toLowerCase().includes(q))&&(o==="all"||(o==='hard'?!i.g:o==='win'?hit(i,'QUOTED')&&!hit(i,'released (stored)'):!hit(i,'QUOTED')&&hit(i,'released (stored)'))));
+  cur=Math.max(0,list.findIndex(i=>i.k===k));
+  $('pick').replaceChildren(...list.map((i,n)=>{const e=el('option','',`${i.c.join(', ')}: ${i.p.replace(/\s+/g,' ').slice(0,90)}`);e.value=n;return e}));show();
+}
+async function load(t){
+  task=t;document.querySelectorAll('#tasks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+  if(!cache[t]){$('prompt').textContent='Loading prompts…';try{const r=await fetch(t+'.json');if(!r.ok)throw 0;cache[t]=await r.json()}catch{$('prompt').textContent='Could not load these prompts. Reload the page to try again.';return}}
+  if(task===t){list=[];cur=0;filter()}
+}
+const go=d=>{if(list.length){cur=(cur+d+list.length)%list.length;show()}};
+$('tasks').onclick=e=>e.target.dataset.t&&load(e.target.dataset.t);
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('rand').onclick=()=>{if(list.length){cur=Math.floor(Math.random()*list.length);show()}};
+$('pick').onchange=e=>{cur=+e.target.value;show()};$('layer').onchange=()=>filter(true);$('only').onchange=()=>filter(true);$('find').oninput=()=>filter(true);
+$('more').onclick=e=>{more=!more;e.target.setAttribute('aria-pressed',more);e.target.textContent=more?'Show 4 samples each':'Show 8 samples each';show()};
+addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+load(task);
+}
+</script></body></html>

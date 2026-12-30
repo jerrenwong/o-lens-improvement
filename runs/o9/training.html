@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How each O-lens is trained</title>
+<meta name="claude:search" content="Explainer of how several activation-reading lenses are trained: the released O-lens in three stages, its bullet version, and five short fine-tunes that change only the training text. Shows pipelines, a worked example, exact prompts and settings.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f4f4f4);--mint:light-dark(#b8f5d0,#1f6b43);--mid:light-dark(#5a5a5a,#b0b0b0);--line:light-dark(#d9d9d9,#3a3a3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(28px,4vw,56px) max(5vw,16px)}section>*,header>*{max-width:1100px;margin-inline:auto}.m{background:var(--mint)}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin-block:0 12px}h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(22px,3vw,30px)}h3{font-size:19px}
+p{margin-block:0 14px}.t{display:block;max-width:70ch}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:22px}.steps>div{border:2px solid currentColor;padding:16px;position:relative}.steps>div+div::before{content:"→";position:absolute;left:-29px;top:42%;font-size:22px}
+.steps b{display:block}.steps span{display:block;color:var(--mid);font-size:14px;margin-top:8px}.m .steps span{color:inherit}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:start;vertical-align:top;padding:11px 14px 11px 0;border-top:1px solid var(--line)}th{border:0;font-size:14px;color:var(--mid)}.m table td{border-color:currentColor}.m th{color:inherit}
+pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace;border:1px solid var(--line);padding:14px;margin:0 0 8px;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px 44px}ul{padding-left:20px;margin:0}li{margin-bottom:8px;max-width:64ch}
+@media(max-width:720px){.steps{grid-template-columns:minmax(0,1fr)}.steps>div+div::before{content:"↓";left:48%;top:-31px}table{font-size:14px}.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-top:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-weight:600}.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--mid)}.m .stack td::before{color:inherit}}
+</style></head><body>
+<header class="m"><h1>Every lens reads the same kind of vector. What differs is the text it learns to say</h1>
+<p><span class="t">An O-lens is a copy of Qwen3.6-27B with a small trained adapter. It gets one activation in place of a word in its prompt, and writes text. Below: how the released lens was built, then the five short fine-tunes from 30 December that change only the training text.</span></p>
+<table class="stack"><thead><tr><th>Lens</th><th>For the passage “…the Viet Cong (VC)”, it learns to say</th><th>Where that text comes from</th></tr></thead><tbody>
+<tr><td><b>Next words</b></td><td data-l="Says">was not going to engage in a protracted conventional war…</td><td data-l="From">the model's own continuation, 1–32 tokens</td></tr>
+<tr><td><b>Next words, same length</b></td><td data-l="Says">the first few tokens of that continuation</td><td data-l="From">the same text, cut to the asked answer's length</td></tr>
+<tr><td><b>Asked at the cut</b></td><td data-l="Says"><b>Tet Offensive</b></td><td data-l="From">the model's reply when stopped there and asked</td></tr>
+<tr><td><b>Asked, passage quoted</b></td><td data-l="Says"><b>were hiding in the tunnels</b></td><td data-l="From">the model's reply when the passage is quoted in a question with four examples</td></tr>
+<tr><td><b>Shuffled</b></td><td data-l="Says">another passage's answer</td><td data-l="From">control: the activation tells it nothing useful</td></tr></tbody></table></header>
+<section><h2>The released O-lens: three stages, all about next words</h2>
+<p><span class="t">From the authors' public model card. The data are the model's own chat replies to real user questions, read at all 64 layers.</span></p>
+<div class="steps"><div><b>1. Text → activation</b>A helper model reads 1–32 tokens of a reply and predicts the activation just before them.<span>118 million examples</span></div>
+<div><b>2. Activation → text</b>The lens learns the reverse: given the helper's <i>predicted</i> activation, write those tokens.<span>1.2 million examples. This is our “starting point”.</span></div>
+<div><b>3. Reinforcement learning</b>The lens reads <i>real</i> activations and writes 64 samples. Samples from which the helper can rebuild the activation are rewarded.<span>4,800 activations, 600 steps. This is the released lens.</span></div></div>
+<p style="margin-top:22px"><span class="t"><b>The bullets version</b> branches off after stage 2. The lens writes 16 samples per activation, the helper picks up to four pieces that best rebuild it together, and the lens is trained to write those as bullets, then gets 150 steps of reinforcement learning. The authors report it as their best on WorkspaceBench: 0.761, against 0.683 for the released lens above.</span></p></section>
+<section class="m"><h2>Our fine-tunes: one stage, one thing changed</h2>
+<div class="steps"><div><b>1. Read</b>Run a passage of 5–48 tokens through the model and keep the activation at its last token.<span>Layers 40, 44, 48 and 56, one per passage</span></div>
+<div><b>2. Get the text</b>Continue the passage, or stop and ask. The activation is the same either way.<span>95,433 passages with a text for every lens</span></div>
+<div><b>3. Fine-tune</b>Start from stage 2 of the released lens and train it to write that text from the <i>real</i> activation.<span>48,640 pairs, 380 steps, about 40 minutes on one H100</span></div></div>
+<p style="margin-top:22px"><span class="t">Every fine-tune sees the same passages in the same order with the same settings. There is no reinforcement-learning stage, so none of these is a finished lens.</span></p></section>
+<section><h2>The two ways of asking</h2><div class="two"><div><h3>Asked at the cut</h3><p>Added straight after the passage, as a new user turn. No examples.</p><pre>[passage, cut at the token we read]
+
+User: Stop there. What unstated idea was on your mind just then? Answer with only a word or a short phrase.</pre>
+<p>Chosen by reading 60 passages. The literal “What were you thinking about at that point?” mostly got “I am an AI, I have no thoughts”.</p></div>
+<div><h3>Asked, passage quoted</h3><p>Our older prompt. The passage is quoted inside a fresh question, after four worked examples.</p><pre>Passage: She pulled on her goggles, tightened her cap and dove into the lane while the coach started the clock
+In a few words: what is implied here but not stated?
+Answer: swimming practice
+
+[three more examples, answered: Galileo · a fever · running out of fuel]
+
+Passage: [passage]
+In a few words: what is implied here but not stated?
+Answer:</pre></div></div></section>
+<section style="border-top:1px solid var(--line)"><h2>Why the released lens can look weak in our tables</h2><ul>
+<li><b>It is working as built.</b> On its authors' own example, “Who wrote the opera Carmen?”, all six samples we drew name Georges Bizet.</li>
+<li><b>It was built to rebuild activations, not to name ideas.</b> Its training rewards text that would follow, so the idea is often described and never named.</li>
+<li><b>Our main score favours short labels.</b> It checks for the exact word within 10 content words. Over whole samples the released lens scores higher than our fine-tunes.</li>
+<li><b>Our test texts differ from its training data.</b> It learned from chat replies; our passages and test items are plain text. Our fine-tunes were trained on plain text.</li></ul></section>
+<section class="m"><h2>Settings side by side</h2><table class="stack"><thead><tr><th></th><th>Released lens</th><th>Our fine-tunes</th></tr></thead><tbody>
+<tr><td>Trained part</td><td data-l="Released">LoRA, rank 16 (117M parameters)</td><td data-l="Ours">the same adapter, trained further</td></tr>
+<tr><td>Activations in training</td><td data-l="Released">predicted by the helper, then real ones</td><td data-l="Ours">real only</td></tr>
+<tr><td>Layers</td><td data-l="Released">all 64</td><td data-l="Ours">40, 44, 48, 56</td></tr>
+<tr><td>Source text</td><td data-l="Released">the model's chat replies</td><td data-l="Ours">short plain-text passages, several languages</td></tr>
+<tr><td>Learning rate, batch</td><td data-l="Released">3e-4, 1,024 (stage 2)</td><td data-l="Ours">1e-4, 128</td></tr>
+<tr><td>Loss</td><td data-l="Released">cross-entropy, then a rebuild-the-activation reward</td><td data-l="Ours">cross-entropy</td></tr>
+<tr><td>Reading length</td><td data-l="Released">up to 128 tokens</td><td data-l="Ours">up to 48 tokens; asked answers average about 4</td></tr></tbody></table></section>
+</body></html>

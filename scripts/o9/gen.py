@@ -8,8 +8,8 @@ from common import *  # noqa
 from o8_lib import read_many
 name, ck = sys.argv[1], sys.argv[2]; rel = "--released" in sys.argv
 torch.set_grad_enabled(False)
-lens = olens.load_lens(f"{SNAP}/{'lens_rl_step600' if ck == 'rl600' else 'inverter'}/model.safetensors")
-if ck not in ("inverter", "rl600"):
+lens = olens.load_lens(f"{SNAP}/{dict(rl600='lens_rl_step600', p3='p3_bullets_rl_step150').get(ck, 'inverter')}/model.safetensors")
+if ck not in ("inverter", "rl600", "p3"):
     sd = load_file(f"{D}/ckpt/{ck}.safetensors"); P = dict(lens.named_parameters()); assert set(sd) == {n for n in P if "lora_" in n}
     for n, v in sd.items():
         P[n].data.copy_(v)
