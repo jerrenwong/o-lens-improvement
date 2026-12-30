@@ -15,7 +15,7 @@ if ck not in ("inverter", "rl600"):
         P[n].data.copy_(v)
 olens.BAN_MIN_NEW = 24 if rel else 0
 acts = torch.load(f"{R}/.hf27/o8/acts_bench.pt"); ks = sorted(json.load(open(f"{R}/.hf27/o8/base_bench.json"))["groups"])
-MX, B = (128, 16) if rel else (48, 32); t0 = time.time()
+MX, B = (128, 5) if rel else (48, 7); t0 = time.time()
 with open(f"{D}/gen_{name}.jsonl", "w") as f:
     for seed in ((0,) if rel else (0, 1, 2)):
         for L in (40, 48, 56):
@@ -28,7 +28,7 @@ if not rel:
     C = torch.load(f"{D}/cuts.pt"); H = C["H"].float(); torch.manual_seed(7)
     with open(f"{D}/cut_{name}.jsonl", "w") as f:
         for c in (0, 1):
-            for s in range(0, len(H), 32):
-                for i, sp in zip(C["id"][s:s + 32], read_many(lens, H[s:s + 32, c], 48, n=16, max_new=MX)):
+            for s in range(0, len(H), 7):
+                for i, sp in zip(C["id"][s:s + 7], read_many(lens, H[s:s + 7, c], 48, n=16, max_new=MX)):
                     f.write(json.dumps(dict(id=i, cut=c, spans=sp), ensure_ascii=False) + "\n")
 print("GEN DONE", name, time.time() - t0, flush=True)

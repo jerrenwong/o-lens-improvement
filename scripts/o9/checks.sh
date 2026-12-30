@@ -1,5 +1,5 @@
-PY=/root/o9venv/bin/python; J=/workspace/.fleet/jobs/wong-olens10
-until [ -f $J/pool.exit ]; do sleep 2; done; [ "$(cat $J/pool.exit)" = 0 ] || exit 1
+PY=/root/o9venv/bin/python; J=/workspace/.fleet/jobs/wong-olens10; export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+
 CUDA_VISIBLE_DEVICES=0 $PY train.py ASKED 0 --overfit --steps 60 > $J/overfit.log 2>&1 & a=$!
 CUDA_VISIBLE_DEVICES=1 $PY gen.py gate rl600 --released > $J/gate.log 2>&1 & b=$!
 CUDA_VISIBLE_DEVICES=2 $PY collect.py extra v3 > $J/extra.log 2>&1 & c=$!

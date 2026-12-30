@@ -7,7 +7,7 @@ import torch
 from safetensors.torch import save_file
 from common import *  # noqa
 arm, seed = sys.argv[1], int(sys.argv[2]); a = sys.argv
-steps = int(a[a.index("--steps") + 1]) if "--steps" in a else 760
+steps = int(a[a.index("--steps") + 1]) if "--steps" in a else 380
 over = "--overfit" in a; MICRO, EFF, LR = 32, 128, 1e-4
 d = {s: torch.load(f"{D}/data_{s}.pt") for s in ("train", "val")}
 tr, va = d["train"], d["val"]
@@ -17,6 +17,8 @@ PL = len(PR[40]); assert all(len(p) == PL for p in PR.values())
 names = [n for n, p in lens.named_parameters() if "lora_" in n]; params = [p for n, p in lens.named_parameters() if "lora_" in n]
 for p in params:
     p.requires_grad_(True)
+
+lm.base_model.model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})  # memory only
 
 
 def loss_of(S, idx, reduce=True):
@@ -31,7 +33,7 @@ def loss_of(S, idx, reduce=True):
 
 @torch.no_grad()
 def val(n=512):
-    lm.eval(); v = np.mean([loss_of(va, list(range(s, s + 64))).item() for s in range(0, n, 64)]); lm.train(); return float(v)
+    lm.eval(); v = np.mean([loss_of(va, list(range(s, s + 32))).item() for s in range(0, n, 32)]); lm.train(); return float(v)
 
 
 order = np.random.default_rng(seed).permutation(len(tr["id"]))

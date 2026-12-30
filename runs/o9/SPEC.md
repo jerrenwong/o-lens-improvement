@@ -8,7 +8,7 @@ turn asking the model what it was thinking about, and use its answer. The activa
 
 **Setup.** Qwen3.6-27B. Start = the released pre-RL reader (`inverter/`). Input = the true activation at the last prefix token of a
 pool passage, one layer per passage from 40/44/48/56 (stored, runs/o8/SPEC3.md). Loss = cross-entropy on text + end token. AdamW 1e-4,
-batch 128, 760 steps (last 20% linear decay), 97k pairs. Every arm sees the same activations in the same order; only the text differs.
+batch 128, 380 steps (last 20% linear decay), 48,640 of the 95k pairs. Every arm sees the same activations in the same order; only the text differs.
 - NEXT: the model's own continuation, first n tokens, n ~ U{1..32}.
 - ASKED: greedy answer (<= 16 tokens) to the question. Wording chosen by reading 60 pool passages, never benchmark items.
 - SHUFFLED: ASKED answers given to the wrong passages (what the reader says from the prior alone).
@@ -32,3 +32,6 @@ its own cut's answer, minus the same for the other cut's answer; reported at eac
 **Wording (fixed 2026-12-30 14:01Z after the 60-passage pilot, before any benchmark item):** v3 = "Stop there. What unstated idea was on your
 mind just then? Answer with only a word or a short phrase." The literal wording (v1) mostly returned "I am an AI, I have no thoughts".
 Passages whose answer is a refusal or a remark about the cut ("incomplete sentence") are dropped from every arm. The pod has 4 GPUs, so QUOTED runs too.
+
+**Steps (fixed 14:19Z, before any benchmark score):** 380 instead of 740, because a step takes 13 s on this pod. The time goes to a second seed
+(new pair order and subset) of ASKED and NEXT. Contrasts use the mean of the seeds an arm has.

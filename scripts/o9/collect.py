@@ -31,7 +31,7 @@ else:
     S = [tok(B[k]["prompt"], truncation=True, max_length=512).input_ids[:B[k]["readout_pos"] + 1] + sfx for k in ks]
     with open(f"{D}/gen_ASKTEXT.jsonl", "w") as f:
         for seed in (0, 1, 2):
-            for k, a in zip(ks, gen_ids(lm, tok, S, 16, 16, sample=True, seed=seed, n=16)):
+            for k, a in zip(ks, gen_ids(lm, tok, S, 5, 16, sample=True, seed=seed, n=16)):
                 f.write(json.dumps(dict(key=k, layer=0, seed=seed, spans=[clean(x) for x in a]), ensure_ascii=False) + "\n")
     # cut test: validation passages (never trained on), cut in the middle and at the end
     P = [(i, enc(pool[i]["prefix"])) for i in range(2000)]; P = [(i, x) for i, x in P if len(x) >= 24][:700]
