@@ -1,0 +1,58 @@
+{
+ "association_hard|o10_RL150_NEXT": [
+  50,
+  0.78,
+  0.66,
+  0.88,
+  0.94
+ ],
+ "association_hard|o11_text_l3": [
+  50,
+  0.84,
+  0.72,
+  0.94,
+  0.9
+ ],
+ "association_hard|CTRL": [
+  50,
+  0.0,
+  0.0,
+  0.0,
+  0.04
+ ],
+ "association_hard|o11_text_new": [
+  50,
+  0.88,
+  0.78,
+  0.96,
+  0.94
+ ],
+ "association_hard|o11_text_next": [
+  50,
+  0.64,
+  0.5,
+  0.76,
+  0.72
+ ],
+ "association_hard|o11_act": [
+  50,
+  0.04,
+  0.0,
+  0.1,
+  0.12
+ ],
+ "association_hard|o11_text_shots": [
+  50,
+  0.92,
+  0.84,
+  0.98,
+  0.94
+ ],
+ "association_hard|o11_text_token": [
+  50,
+  0.96,
+  0.9,
+  1.0,
+  1.0
+ ]
+}

@@ -1,5 +1,6 @@
 """Stage 3, activation-only arm: source layers as the lens runs, raw vector placed at layer 12 of the empty prompt. T=1."""
 import json, os, sys
+# bench_act.py <wsb|seed 0|1|2 ...>: parts to run (each part has its own seed), 128 sequences per batch
 import torch
 sys.path.insert(0, "/workspace/o-lens-improvement/.claude/worktrees/o9-asked-reader/scripts/o9")
 from common import *  # noqa
@@ -21,20 +22,23 @@ def read(V, n):
     st["V"] = V.float().cuda(); x = torch.tensor([p] * len(V), device="cuda")
     o = lm.generate(input_ids=x, attention_mask=torch.ones_like(x), max_new_tokens=40, do_sample=True, temperature=1.0, top_p=1.0, top_k=0, num_return_sequences=n, pad_token_id=PAD, eos_token_id=EOS)[:, x.shape[1]:]
     t = [s.strip() for s in tok.batch_decode(o, skip_special_tokens=True)]; return [t[i * n:i * n + n] for i in range(len(V))]
-torch.manual_seed(0); w = store.Store(f"{W}/store", DEFAULT_REVISION, "fp32"); specs = readplan.plan("association_hard", reads="full", fast=True); loc = {s.id: store.locate(s, tok) for s in specs}
-have = w.has("association_hard", {i: a.key for i, a in loc.items()}); cells, _ = store.cells_for(w, "association_hard", [s for s in specs if s.id in have], tok, pull=None, backend=None); cells = [c for c in cells if c.layer in (40, 44, 48, 56)]
-d = f"{W}/readouts/o11_act"; os.makedirs(d, exist_ok=True)
-with open(f"{d}/association_hard.jsonl", "w") as f:
-    for s in range(0, len(cells), 256):
-        b = cells[s:s + 256]
-        for c, t in zip(b, read(torch.stack([c.h.float() for c in b]), 1)): f.write(json.dumps(dict(id=c.id, layer=c.layer, pos=c.pos, token=c.token, samples=t), ensure_ascii=False) + "\n")
-print("WSB", len(cells), flush=True)
+PARTS = sys.argv[1:]
+if "wsb" in PARTS:
+  torch.manual_seed(100); w = store.Store(f"{W}/store", DEFAULT_REVISION, "fp32"); specs = readplan.plan("association_hard", reads="full", fast=True); loc = {s.id: store.locate(s, tok) for s in specs}
+  have = w.has("association_hard", {i: a.key for i, a in loc.items()}); cells, _ = store.cells_for(w, "association_hard", [s for s in specs if s.id in have], tok, pull=None, backend=None); cells = [c for c in cells if c.layer in (40, 44, 48, 56)]
+  d = f"{W}/readouts/o11_act"; os.makedirs(d, exist_ok=True)
+  with open(f"{d}/association_hard.jsonl", "w") as f:
+      for s in range(0, len(cells), 128):
+          b = cells[s:s + 128]
+          for c, t in zip(b, read(torch.stack([c.h.float() for c in b]), 1)): f.write(json.dumps(dict(id=c.id, layer=c.layer, pos=c.pos, token=c.token, samples=t), ensure_ascii=False) + "\n")
+  print("WSB", len(cells), flush=True)
 A = torch.load(f"{R}/.hf27/o8/acts_bench.pt"); ks = sorted(json.load(open(f"{R}/.hf27/o8/base_bench.json"))["groups"])
-with open(f"{R}/.hf27/o11/gen_act.jsonl", "w") as f:
-    for sd in range(3):
+for sd in [int(x) for x in PARTS if x != "wsb"]:
+    with open(f"{R}/.hf27/o11/gen_act_{sd}.jsonl", "w") as f:
+        torch.manual_seed(sd)
         for L in (40, 48, 56):
-            for s in range(0, len(ks), 16):
-                b = ks[s:s + 16]
+            for s in range(0, len(ks), 8):
+                b = ks[s:s + 8]
                 for k, t in zip(b, read(torch.stack([A[k][L].float() for k in b]), 16)): f.write(json.dumps(dict(key=k, layer=L, seed=sd, spans=t), ensure_ascii=False) + "\n")
             print("bench", sd, L, flush=True)
 print("ACT DONE", flush=True)

@@ -11,3 +11,19 @@ Share of comparisons in which an answer fits its own token's activation better t
 l3 .513 [.478, .548] | both .562 | prefill .587 | token .668 | new .690 [.656, .722] | shots .677 [.639, .715] | activation only (layer 40 -> 12, raw) .644 [.614, .674] | next 16 tokens .800 (this AR was trained on next words) | last 10 words of the text .570.
 Caveat: `token`, `new` and `shots` quote the last words, so part of the gain may be echoing the word; the test cannot separate that from a thought.
 Stage 3 arms, fixed before scoring: l3, token, new, shots, activation only, next words; same sample budget as the lenses.
+
+## Stage 3 result (no training; stage3.json, sonnet_judge.json; 16 blind Sonnet judges, one per file, access checked)
+| text | own token | 327: first 10 words | 99 hard | WSB association_hard |
+|---|---|---|---|---|
+| l3 (o10's) | 51 | 45.9 | 26.5 | 84 |
+| token | 67 | 50.6 | 15.2 | 96 |
+| new | 69 | 43.5 | 13.4 | 88 |
+| shots | 68 | 38.4 | 21.9 | 92 |
+| activation only | 64 | 20.7 | 3.8 | 4 |
+| next words | 80 (test favours it) | 21.9 | 4.4 | 64 |
+| trained lens NEXT RL150 (anchor) | | 35.2 | 11.1 | 78 |
+- token, new and shots pass the gate; activation only fails (below l3, and 4 on WSB).
+- Text arms can re-read the passage, so stage 3 is what the training text contains, not what one activation contains.
+- o10's l3 text scores 84 on WSB but the reader trained on it scored 48 (next words: 64 text, 64 reader). So the loss came between text and lens, consistent with l3 answers not being tied to the token. Not proven.
+- All 19 WSB association positions follow the passage (instruction and chat template tokens). This corrects results.md of o10: naming the task there partly describes the token read.
+- Choice for a reader test: shots (post hoc judgement: only one that is both token-specific and keeps most of the hard items).
