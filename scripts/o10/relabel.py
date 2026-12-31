@@ -20,13 +20,22 @@ if pilot:
         for r, a in zip(rows, ask(rows, k)):
             r[k] = a[0]; r[k + "_n"] = len(tok(a[0]).input_ids)
     json.dump([{k: v for k, v in r.items() if k != "ids"} for r in rows], open(f"{O}/pilot_long.json", "w"), ensure_ascii=False)
-else:
-    f, part, n, k = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]; t0 = time.time()
-    L = open(f"{O}/text_{f}.jsonl").readlines(); idx = range(part, len(L), n); C = 16000
-    for c in range(0, len(idx), C):
-        ii = idx[c:c + C]; rows = [json.loads(L[i]) for i in ii]
-        with open(f"{O}/long_{f}_{part}.jsonl", "a" if c else "w") as g:
-            for i, (a, d) in zip(ii, ask(rows, k)):
-                g.write(json.dumps(dict(i=i, long=a, long_done=d), ensure_ascii=False) + "\n")
-        print("CHUNK", c, len(idx), time.time() - t0, flush=True)
+else:   # relabel.py follow <key>: workers on any GPU claim 4,000-line blocks until collection has finished and none are left
+    k = sys.argv[2]; B = 4000; t0 = time.time(); J = "/workspace/.fleet/jobs/wong-olens10"; os.makedirs("/dev/shm/o10claim", exist_ok=True)
+    while True:
+        fin = all(os.path.exists(f"{J}/coll{f}.exit") for f in range(3)); did = False
+        for f in range(3):
+            p = f"{O}/text_{f}.jsonl"
+            if not os.path.exists(p): continue
+            L = open(p).readlines(); L = L if not L or L[-1].endswith("\n") else L[:-1]
+            for b in range(0, len(L), B):
+                if len(L) - b < B and not fin: continue
+                try: os.mkdir(f"/dev/shm/o10claim/{f}_{b}")
+                except FileExistsError: continue
+                rows = [json.loads(l) for l in L[b:b + B]]; out = f"{O}/long_{f}_b{b}.jsonl"
+                with open(out, "w") as g:
+                    for i, (a, d) in enumerate(ask(rows, k)): g.write(json.dumps(dict(i=b + i, long=a, long_done=d), ensure_ascii=False) + "\n")
+                print("BLOCK", f, b, len(L), f"{time.time() - t0:.0f}s", flush=True); did = True
+        if fin and not did: break
+        if not did: time.sleep(10)
 print("RELABEL DONE", flush=True)

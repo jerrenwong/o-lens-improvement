@@ -6,7 +6,7 @@ from common import *  # noqa
 from transformers import AutoTokenizer
 from data import load, S
 arm = sys.argv[1]; a = sys.argv; EFF, MIC = 1024, int(a[a.index("--batch") + 1]) if "--batch" in a else 64; torch.manual_seed(0)
-tr = torch.load(f"{S}/inv_{arm}.pt"); N = len(tr["text"]) - 2048; steps = int(a[a.index("--steps") + 1]) if "--steps" in a else N // EFF; ev = load("eval", arm, limit=128)
+tr = torch.load(f"{S}/inv_{arm}.pt"); N = len(tr["text"]) - 2048; steps = int(a[a.index("--steps") + 1]) if "--steps" in a else N // EFF; ev = load("eval", "NEXT" if arm == "SMOKE" else arm, limit=128)
 lens = olens.Lens(olens._peft(olens._base("cuda")), AutoTokenizer.from_pretrained(olens.MODEL, revision=olens.REVISION)).cuda(); lm, tok = lens.lm, lens.tok
 END = tok.convert_tokens_to_ids("<|im_end|>"); PR = [reader_prompt(tok, L) for L in range(64)]
 lm.base_model.model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False}); lm.train()
@@ -34,5 +34,5 @@ for st in range(steps):
     opt.step(); sch.step(); opt.zero_grad(set_to_none=True)
     if (st + 1) % 5 == 0: log["train"].append([st + 1, run / 5]); print(f"step {st + 1}/{steps} loss {run / 5:.4f} {time.time() - t0:.0f}s {torch.cuda.max_memory_allocated() / 2**30:.0f}G", flush=True); run = 0.
     if (st + 1) % 100 == 0 or st + 1 == steps: log["val"].append([st + 1, V()]); print("val", log["val"][-1], flush=True)
-if "--steps" in a: sys.exit()
+if "--steps" in a and "--save" not in a: sys.exit()
 C = f"{R}/.hf27/o10/ckpt"; save_file({n: p.detach().cpu().contiguous() for n, p in ps}, f"{C}/INV_{arm}.safetensors"); json.dump(log, open(f"{C}/INV_{arm}.json", "w")); print("READER DONE", arm, time.time() - t0, flush=True)

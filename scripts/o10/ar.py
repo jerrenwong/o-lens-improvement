@@ -6,7 +6,7 @@ from safetensors.torch import save_file
 from common import *  # noqa
 from data import load, S
 arm = sys.argv[1]; a = sys.argv; EFF, MIC = 512, 128; torch.manual_seed(0)
-tr, ev = load("ar", arm), load("eval", arm); N = len(tr["text"]); steps = int(a[a.index("--steps") + 1]) if "--steps" in a else N // EFF
+tr, ev = load("ar", arm, nlay=2), load("eval", arm); N = len(tr["text"]); steps = int(a[a.index("--steps") + 1]) if "--steps" in a else N // EFF
 ar = olens.load_ar(f"{SNAP}/ar/model.safetensors"); tok = ar.tok; tags = [tok.encode(olens.TAG.format(n=L), add_special_tokens=False) for L in range(64)]
 ar.backbone.base_model.model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
 ps = [(n, p) for n, p in ar.named_parameters() if "lora_" in n or n.startswith("head.")]
@@ -20,7 +20,7 @@ def pred(texts, layers):
 cosf = torch.nn.functional.cosine_similarity
 @torch.no_grad()
 def val(d, n=2048):
-    ar.eval(); g = torch.randperm(len(d["text"]), generator=torch.Generator().manual_seed(1))[:n]; c = []
+    n = min(n, len(d["text"])); ar.eval(); g = torch.randperm(len(d["text"]), generator=torch.Generator().manual_seed(1))[:n]; c = []
     for s in range(0, n, 256):
         i = g[s:s + 256]; c.append(cosf(pred([d["text"][k] for k in i], d["layer"][i]), d["vec"][i].float().cuda(), dim=-1).cpu())
     ar.train(); return float(torch.cat(c).mean())

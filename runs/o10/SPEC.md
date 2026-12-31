@@ -34,3 +34,12 @@ The authors' span-length ablation (`olens-ablations`, section 12) shows 1-token 
 - **ASKS**: the short asked answer (v3).
 Primary contrast: ASKL minus NEXT after RL on association_hard. ASKS minus NEXT is secondary. Rows with a junk answer in either asked arm are dropped from all arms.
 Each cut is used at 4 random layers of 64. AR: ~480k pairs, batch 512. Reader: ~384k pairs, batch 1,024. RL reward (c^2-|mu|^2)/(1-|mu|^2).
+
+## Actual sizes, fixed before scoring (2026-12-31 00:25Z)
+174,772 cuts (collection aimed for ~240k: 31k cuts missed relabelling because of volume lag, 13.5k dropped as junk). AR: 173,452 pairs (2 layers per cut), 338 steps. Reader: ~278k pairs, ~271 steps of 1,024. RL: 150 steps.
+WorkspaceBench readouts for every o10 lens and for the released RL150, RL600 and inverter use one decoding: up to 128 tokens, template tokens banned, NO minimum length. The released settings force 24 tokens, which would push the asked arms past their natural end.
+Same-length reference: released RL150.
+
+## Added 2026-12-31 06:45Z, after the pre-RL readers were scored and before any post-RL score
+RL pulls both asked arms back to next-word text. Cause checked on 1,500 held-out activations: each arm's AR, asked ones included, gives the true next words a higher reward than the true asked answer on 85-97% of activations (ASKL's own AR: next words .174, asked list .085, someone else's list -.038).
+Extra, exploratory arm: ASKL RL with KL .1 instead of .005 (ASKL_kl0.1), all else equal. It was chosen after seeing the drift, so it is not a pre-registered comparison. The planned runs continue unchanged.
