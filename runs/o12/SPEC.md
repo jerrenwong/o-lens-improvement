@@ -23,3 +23,9 @@ Start values, held-out cosine: released AR on SHOTS text .775 (o10: ASKL text .7
 NEXT 62 [48, 74], SHOTS 54 [40, 68], ASKL 48 [34, 62], control 4. Primary contrast SHOTS - ASKL = +6 [-6, +18]: right direction, not established. SHOTS - NEXT = -8 [-20, +4].
 Readouts: task words 44% (ASKL 71, NEXT 32), prompt content words covered 26% (15, 26), words per item 1,099 (703, 1,040).
 Judge 00 returned no quotes, which explains most of the 19 unverified quotes. o12 saw about 6% fewer pairs than o10.
+
+## Result 2 (1 Jan 18:15Z): after 150 RL steps, WSB association_hard, 15 blind Sonnet judges, all quotes verified (sonnet_judge_rl.json)
+SHOTS 78 [66, 90], SHOTS_kl0.1 76 [64, 88], NEXT 78 [66, 88], ASKL 66 [52, 78], control 0.
+Second contrast SHOTS - NEXT = 0 [-10, +10]: not above next words, so the pre-set bar is not met; a tie. SHOTS - ASKL = +12 [+2, +24] after RL. SHOTS_kl0.1 - ASKL = +10 [0, +20].
+327 items: SHOTS_kl0.1 38.6 all / 17.2 hard / 47.3 one / 80.2 of 16; minus NEXT +3.4 [1.7, 5.3] / +6.1 [3.1, 9.6] / +0.5 [-1.6, 2.7] / +6.5 [4.0, 9.2]. SHOTS (KL .005) pending.
+Words per WSB item: SHOTS 2,730, SHOTS_kl0.1 1,484, NEXT 3,270, ASKL 2,370.

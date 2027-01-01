@@ -10,7 +10,7 @@ f=lambda s:' '.join(re.sub(r"[^\w\s']",' ',s.lower()).split())
 STOP=set('a an the of in on and or to with for from un une le la les de des du el los las der die das ein eine o os as um uma made by at is it its his her their that this into'.split())
 TASK=re.compile(r"summar|sentence|translat|json|format|concise|brief|key point|paragraph|word count|instruction|request|prompt|task|output|respon|answer|constraint|bullet|character count|single|resum|résum",re.I)
 cw=lambda s:{w for w in f(s).split() if w not in STOP and len(w)>2}
-arms=['o12_INV_SHOTS','o10_INV_ASKL','o10_INV_NEXT']
+arms=['o12_RL150_SHOTS','o12_RL150_SHOTS_kl0.1','o10_RL150_NEXT','o10_RL150_ASKL']
 out=collections.defaultdict(dict)
 for q,k in key.items():
     if k['fam']=='association_hard': out[k['id']][k['arm'].replace('o10_','')]=A[q]['answer']

@@ -1,0 +1,37 @@
+{
+ "association_hard|o10_RL150_NEXT": [
+  50,
+  0.78,
+  0.66,
+  0.88,
+  0.94
+ ],
+ "association_hard|CTRL": [
+  50,
+  0.0,
+  0.0,
+  0.0,
+  0.06
+ ],
+ "association_hard|o10_RL150_ASKL": [
+  50,
+  0.66,
+  0.52,
+  0.78,
+  0.9
+ ],
+ "association_hard|o12_RL150_SHOTS_kl0.1": [
+  50,
+  0.76,
+  0.64,
+  0.88,
+  0.94
+ ],
+ "association_hard|o12_RL150_SHOTS": [
+  50,
+  0.78,
+  0.66,
+  0.9,
+  0.9
+ ]
+}
