@@ -15,3 +15,6 @@ Limits set in advance: one seed; Sonnet judges; a from-scratch AR here sees abou
 Amendment 1 (before any training): prep also drops answers that start by commenting on the cut itself (incomplete, typo, unfinished, truncated, cut off, missing word), about 1% of rows.
 
 Amendment 2 (before any training): the quoted text in the question is the last 10 words but at most 24 tokens. Without the cap, languages without spaces quoted the whole passage and overflowed. Answers already made with an unchanged quote were kept, the rest redone.
+
+Actual sizes: 174,772 cuts, 11,179 dropped (8,715 answers over 48 tokens, 2,217 opening with a comment, 247 other) -> 163,593 rows in every o12 arm, mean 15.5 tokens. SHOTS AR 162,400 pairs, 317 steps (o10: 338); SCR ARs 974,400 pairs, 1,903 steps; reader about 254 steps (o10: 271). So o12 arms see about 6% fewer pairs than o10's.
+Start values, held-out cosine: released AR on SHOTS text .775 (o10: ASKL text .742, next words .842); from-scratch ARs .000 and .005, as they should be.
