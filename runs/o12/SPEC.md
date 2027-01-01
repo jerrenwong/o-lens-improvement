@@ -18,3 +18,8 @@ Amendment 2 (before any training): the quoted text in the question is the last 1
 
 Actual sizes: 174,772 cuts, 11,179 dropped (8,715 answers over 48 tokens, 2,217 opening with a comment, 247 other) -> 163,593 rows in every o12 arm, mean 15.5 tokens. SHOTS AR 162,400 pairs, 317 steps (o10: 338); SCR ARs 974,400 pairs, 1,903 steps; reader about 254 steps (o10: 271). So o12 arms see about 6% fewer pairs than o10's.
 Start values, held-out cosine: released AR on SHOTS text .775 (o10: ASKL text .742, next words .842); from-scratch ARs .000 and .005, as they should be.
+
+## Result 1 (1 Jan 14:20Z): readers before RL, WSB association_hard, 8 blind Sonnet judges (sonnet_judge_readers.json)
+NEXT 62 [48, 74], SHOTS 54 [40, 68], ASKL 48 [34, 62], control 4. Primary contrast SHOTS - ASKL = +6 [-6, +18]: right direction, not established. SHOTS - NEXT = -8 [-20, +4].
+Readouts: task words 44% (ASKL 71, NEXT 32), prompt content words covered 26% (15, 26), words per item 1,099 (703, 1,040).
+Judge 00 returned no quotes, which explains most of the 19 unverified quotes. o12 saw about 6% fewer pairs than o10.

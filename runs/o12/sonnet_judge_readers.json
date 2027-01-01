@@ -1,0 +1,30 @@
+{
+ "association_hard|o10_INV_NEXT": [
+  50,
+  0.62,
+  0.48,
+  0.74,
+  0.86
+ ],
+ "association_hard|o12_INV_SHOTS": [
+  50,
+  0.54,
+  0.4,
+  0.68,
+  0.82
+ ],
+ "association_hard|CTRL": [
+  50,
+  0.04,
+  0.0,
+  0.1,
+  0.1
+ ],
+ "association_hard|o10_INV_ASKL": [
+  50,
+  0.48,
+  0.34,
+  0.62,
+  0.72
+ ]
+}
