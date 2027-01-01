@@ -27,3 +27,6 @@ Stage 3 arms, fixed before scoring: l3, token, new, shots, activation only, next
 - o10's l3 text scores 84 on WSB but the reader trained on it scored 48 (next words: 64 text, 64 reader). So the loss came between text and lens, consistent with l3 answers not being tied to the token. Not proven.
 - All 19 WSB association positions follow the passage (instruction and chat template tokens). This corrects results.md of o10: naming the task there partly describes the token read.
 - Choice for a reader test: shots (post hoc judgement: only one that is both token-specific and keeps most of the hard items).
+
+## Echo check (scripts/o11/echo.py)
+Own-token test after deleting from each answer every word already in the text read so far: l3 .542 [.513, .574], token .642, new .665, shots .649 [.609, .686], activation only .645. The gain is not echoing.
