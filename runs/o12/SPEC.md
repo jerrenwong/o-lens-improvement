@@ -11,3 +11,7 @@ Primary: SHOTS minus ASKL, reader before RL, WSB association_hard (does a per-to
 Also the 327 items, poetry, and for every AR the share of held-out activations on which next words beat the asked answer.
 Counts against the idea: SHOTS reader not above ASKL's; or SHOTS not above NEXT after RL with either AR.
 Limits set in advance: one seed; Sonnet judges; a from-scratch AR here sees about 1/110 of the authors' 118M pairs, and their own short-run AR was weak, so SCR arms can only be compared with each other.
+
+Amendment 1 (before any training): prep also drops answers that start by commenting on the cut itself (incomplete, typo, unfinished, truncated, cut off, missing word), about 1% of rows.
+
+Amendment 2 (before any training): the quoted text in the question is the last 10 words but at most 24 tokens. Without the cap, languages without spaces quoted the whole passage and overflowed. Answers already made with an unchanged quote were kept, the rest redone.

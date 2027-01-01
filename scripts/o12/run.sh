@@ -1,7 +1,7 @@
 # run.sh: whole o12 chain on wong-olens10 (4 GPUs). Logs in /root/o12/logs, copied to /workspace/.fleet/jobs/wong-olens10/o12 every minute.
 cd /root/o12; L=/root/o12/logs; W=/workspace/.fleet/jobs/wong-olens10/o12; mkdir -p $L $W; V=/root/vllmenv/bin/python; P=/root/o9venv/bin/python; C=/workspace/o-lens-improvement/.hf27/o10/ckpt; F="--fams association_hard,poetry"
 export HF_HOME=/dev/shm/hf HF_HUB_CACHE=/dev/shm/hf/hub HF_HUB_OFFLINE=1 TMPDIR=/dev/shm PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-( while true; do for f in $L/*.log; do tail -c 200000 $f > $W/$(basename $f); done; sleep 60; done ) & CP=$!
+( while true; do for f in $L/*.log; do [ -f "$f" ] && tail -c 200000 "$f" > "$W/$(basename "$f")"; done; sleep 60; done ) & CP=$!
 die() { echo "FAILED $1" >> $L/run.log; sleep 70; kill $CP; exit 1; }
 if [ ! -s /dev/shm/o12/rows.pt ]; then
   ps_=(); for g in 0 1 2 3; do CUDA_VISIBLE_DEVICES=$g $V label.py $g 4 > $L/label$g.log 2>&1 & ps_+=($!); done; for p in ${ps_[@]}; do wait $p || die label; done
