@@ -1,0 +1,22 @@
+{
+ "SHOTS_kl0.1 mean": [
+  73.0,
+  62.0,
+  84.0
+ ],
+ "NEXT_kl0.1 mean": [
+  61.0,
+  48.0,
+  73.0
+ ],
+ "SHOTS_kl0.1 - NEXT_kl0.1": [
+  12.0,
+  3.0,
+  22.0
+ ],
+ "SHOTS_kl0.1 - NEXT (normal pull, other round)": [
+  -5.0,
+  -14.0,
+  4.0
+ ]
+}

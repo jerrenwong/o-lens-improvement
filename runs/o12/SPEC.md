@@ -49,3 +49,16 @@ First 10 words all / hard / one / of 16: SHOTS_kl0.1 38.6 / 17.2 / 47.3 / 80.2 a
 SHOTS - NEXT, seeds averaged: +8.1 [6.4, 9.9] / +11.2 [8.2, 14.5] / +13.8 [12.0, 15.7] / +9.8 [7.4, 12.3]. Intervals cover items only; the seeds cover RL only.
 The pull hurts next words: NEXT_kl0.1 - NEXT = -3.9 [-5.2, -2.7] / -3.3 / -12.4 / -2.4.
 Old question with the same pull (ASKL_kl0.1, o10): 41.1 / 21.1 / 45.2 / 76.4, so the new question is not better than the old one on first 10 words here.
+
+## Result 6 (2 Jan): stronger pull on both, WSB association, 15 blind Sonnet judges, all quotes verified (sonnet_judge_pull.json, wsb_pooled.json)
+SHOTS_kl0.1 76 [64, 88] and seed 1 70 [58, 82]; NEXT_kl0.1 58 [44, 72] and seed 1 64 [50, 76]; control 0.
+Seeds averaged: SHOTS 73 [62, 84], NEXT 61 [48, 73], difference +12 [3, 22] (bootstrap over questions; seeds cover RL only). Amendment 3's question: yes on both tests.
+But the stronger pull costs next words: against NEXT at its normal pull (78, judged in round o12c) SHOTS_kl0.1 is -5 [-14, +4]. Best against best, WSB is level within noise and the 327 items favour SHOTS (39.4 / 18.9 / 81.0 of 16 against 35.2 / 11.1 / 73.7).
+Words per WSB question: SHOTS_kl0.1 1,484 and 1,502; NEXT_kl0.1 1,352 and 1,366; NEXT 3,270.
+
+## Conclusion
+1. Same training, same pull: asking about the current token beats next words on both tests (two RL seeds).
+2. Each at its best pull: level on WSB, better on the 327 items, in less than half the words.
+3. The pre-set bar (above NEXT on WSB at the released pull) was not met with either AR.
+4. Old question vs new: level on first 10 words of the 327 items; the new one is ahead on WSB after RL (78 against 66, +12 [2, 24]).
+Limits: one reader and one AR per arm; 50 WSB questions; Sonnet judges; the NEXT and ASKL arms come from o10 with about 6% more pairs; the 327 items have been scored many times.
