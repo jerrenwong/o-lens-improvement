@@ -39,3 +39,7 @@ Third contrast SHOTS_SCR - NEXT_SCR after RL = +2 [-6, +12]: a tie, not above ne
 SHOTS with the released AR (KL .005), 327 items after RL: 38.4 / 12.0 / 50.9 / 75.3; minus NEXT +3.2 [1.3, 5.1] / +1.0 [-1.9, 4.5] / +4.1 [2.0, 6.4] / +1.6 [-0.8, 4.2].
 Held-out AR cosine: SHOTS_SCR .789, NEXT_SCR .812, SHOTS (released AR fine-tuned) .810.
 Verdict on the pre-set bar: SHOTS is not above NEXT on WSB after RL with either AR. The gain is on the 327 items.
+
+## Result 4 (2 Jan): what each AR rewards, 1,500 held-out activations (cross.py)
+Share where the true next words score above the per-token answer (all layers / 32-59): released 88 / 91, NEXT 92 / 93, SHOTS (released AR fine-tuned) 78 / 80, SHOTS_SCR 43 / 45, NEXT_SCR 88 / 91.
+Mean reward of next words vs answer: released .214 / .023, SHOTS .224 / .125, SHOTS_SCR .064 / .069. So fine-tuning the released AR does not remove its preference for next words; training from scratch on the answers does, at the cost of a much weaker AR.
