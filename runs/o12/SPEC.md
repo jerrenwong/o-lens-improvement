@@ -29,3 +29,13 @@ SHOTS 78 [66, 90], SHOTS_kl0.1 76 [64, 88], NEXT 78 [66, 88], ASKL 66 [52, 78], 
 Second contrast SHOTS - NEXT = 0 [-10, +10]: not above next words, so the pre-set bar is not met; a tie. SHOTS - ASKL = +12 [+2, +24] after RL. SHOTS_kl0.1 - ASKL = +10 [0, +20].
 327 items: SHOTS_kl0.1 38.6 all / 17.2 hard / 47.3 one / 80.2 of 16; minus NEXT +3.4 [1.7, 5.3] / +6.1 [3.1, 9.6] / +0.5 [-1.6, 2.7] / +6.5 [4.0, 9.2]. SHOTS (KL .005) pending.
 Words per WSB item: SHOTS 2,730, SHOTS_kl0.1 1,484, NEXT 3,270, ASKL 2,370.
+
+Amendment 3 (2 Jan, after Result 2, before these runs): next words with the stronger pull (NEXT_kl0.1, seeds 0 and 1) and a second RL seed of SHOTS_kl0.1. Question fixed in advance: is SHOTS_kl0.1 better than NEXT_kl0.1 on the 327 items (first 10 words, all and hard) and at least level on WSB association? Same readers as before, so the seeds cover RL only, not the reader or the AR.
+
+## Result 3 (2 Jan 00:18Z): reconstructor from scratch, 15 blind Sonnet judges, all quotes verified (sonnet_judge_scratch.json)
+WSB association: RL150 SHOTS_SCR 54 [40, 68], RL150 NEXT_SCR 52 [38, 66], readers INV SHOTS_SCR 46 [32, 60], INV NEXT_SCR 48 [34, 62], control 0.
+Third contrast SHOTS_SCR - NEXT_SCR after RL = +2 [-6, +12]: a tie, not above next words.
+327 items after RL: SHOTS_SCR 37.2 all / 15.6 hard / 45.0 one / 68.8 of 16; NEXT_SCR 26.2 / 5.6 / 34.2 / 68.4. Difference +11.0 [8.5, 13.5] / +10.0 [6.7, 13.5] / +10.8 [8.2, 13.5] / +0.4 [-3.1, 3.8].
+SHOTS with the released AR (KL .005), 327 items after RL: 38.4 / 12.0 / 50.9 / 75.3; minus NEXT +3.2 [1.3, 5.1] / +1.0 [-1.9, 4.5] / +4.1 [2.0, 6.4] / +1.6 [-0.8, 4.2].
+Held-out AR cosine: SHOTS_SCR .789, NEXT_SCR .812, SHOTS (released AR fine-tuned) .810.
+Verdict on the pre-set bar: SHOTS is not above NEXT on WSB after RL with either AR. The gain is on the 327 items.

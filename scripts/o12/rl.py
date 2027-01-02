@@ -8,7 +8,7 @@ from common import *  # noqa
 from transformers import AutoTokenizer
 from data import load, S
 arm = sys.argv[1]; a = sys.argv; steps = int(a[a.index("--steps") + 1]) if "--steps" in a else 150; C = f"{R}/.hf27/o10/ckpt"; A, G, MIC, MX = 8, 64, 32, 128
-KL = float(a[a.index("--kl") + 1]) if "--kl" in a else .005; out = arm + (f"_kl{KL}" if "--kl" in a else ""); rel = arm == "released"; inv = f"{SNAP}/inverter/model.safetensors" if rel else f"{C}/INV_{arm}.safetensors"; arp = f"{SNAP}/ar/model.safetensors" if rel else f"{C}/AR_{arm}.safetensors"
+KL = float(a[a.index("--kl") + 1]) if "--kl" in a else .005; out = arm + (f"_kl{KL}" if "--kl" in a else ""); SEED = int(a[a.index("--seed") + 1]) if "--seed" in a else 0; out += f"_s{SEED}" if SEED else ""; rel = arm == "released"; inv = f"{SNAP}/inverter/model.safetensors" if rel else f"{C}/INV_{arm}.safetensors"; arp = f"{SNAP}/ar/model.safetensors" if rel else f"{C}/AR_{arm}.safetensors"
 lm = olens._peft(olens._base("cuda")); tok = AutoTokenizer.from_pretrained(olens.MODEL, revision=olens.REVISION); lm.add_adapter("ref", olens._lora()); lm.add_adapter("ar", olens._lora())
 P = dict(lm.named_parameters()); si, sa = load_file(inv), load_file(arp); cnt = 0
 for n, p in P.items():
@@ -54,10 +54,10 @@ d = load("ar", "NEXT", vec=True, limit=8000); u = torch.nn.functional.normalize(
 rl, ev = load("rl", "NEXT"), load("eval", "NEXT", nlay=1); ei = torch.randperm(len(ev["layer"]), generator=torch.Generator().manual_seed(2))[:128]
 def heldout():
     L = ev["layer"][ei].tolist(); H = ev["vec"][ei]; t = [tok.decode(i, skip_special_tokens=True) for i in sample(L, H, 1)]; return float(reward(t, L, H).mean()), t[:6]
-g = torch.Generator().manual_seed(0); by = {L: [i for i in range(len(rl["layer"])) if rl["layer"][i] == L] for L in range(64)}
+g = torch.Generator().manual_seed(SEED); by = {L: [i for i in range(len(rl["layer"])) if rl["layer"][i] == L] for L in range(64)}
 sched = []
 while len(sched) < steps * A: sched += torch.randperm(64, generator=g).tolist()
-ps = [(n, p) for n, p in P.items() if ".default." in n and "lora_" in n]; opt = torch.optim.AdamW([p for _, p in ps], lr=5e-5, weight_decay=0.); torch.manual_seed(0)
+ps = [(n, p) for n, p in P.items() if ".default." in n and "lora_" in n]; opt = torch.optim.AdamW([p for _, p in ps], lr=5e-5, weight_decay=0.); torch.manual_seed(SEED)
 def save(tag): save_file({"lm." + n: p.detach().cpu().contiguous() for n, p in ps}, f"{C}/{tag}_{out}.safetensors"); json.dump(log, open(f"{C}/RL_{out}.json", "w"))
 log = dict(arm=arm, held=[[0, *heldout()]], train=[]); print("held", log["held"][-1], flush=True); t0 = time.time()
 for st in range(steps):

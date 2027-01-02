@@ -1,0 +1,37 @@
+{
+ "association_hard|o12_INV_SHOTS_SCR": [
+  50,
+  0.46,
+  0.32,
+  0.6,
+  0.78
+ ],
+ "association_hard|CTRL": [
+  50,
+  0.0,
+  0.0,
+  0.0,
+  0.04
+ ],
+ "association_hard|o12_INV_NEXT_SCR": [
+  50,
+  0.48,
+  0.34,
+  0.62,
+  0.78
+ ],
+ "association_hard|o12_RL150_NEXT_SCR": [
+  50,
+  0.52,
+  0.38,
+  0.66,
+  0.82
+ ],
+ "association_hard|o12_RL150_SHOTS_SCR": [
+  50,
+  0.54,
+  0.4,
+  0.68,
+  0.88
+ ]
+}
