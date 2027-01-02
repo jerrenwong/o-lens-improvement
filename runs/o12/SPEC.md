@@ -43,3 +43,9 @@ Verdict on the pre-set bar: SHOTS is not above NEXT on WSB after RL with either 
 ## Result 4 (2 Jan): what each AR rewards, 1,500 held-out activations (cross.py)
 Share where the true next words score above the per-token answer (all layers / 32-59): released 88 / 91, NEXT 92 / 93, SHOTS (released AR fine-tuned) 78 / 80, SHOTS_SCR 43 / 45, NEXT_SCR 88 / 91.
 Mean reward of next words vs answer: released .214 / .023, SHOTS .224 / .125, SHOTS_SCR .064 / .069. So fine-tuning the released AR does not remove its preference for next words; training from scratch on the answers does, at the cost of a much weaker AR.
+
+## Result 5 (2 Jan 03:50Z): the stronger pull on both, two RL seeds each, 327 items (WSB round o12e pending)
+First 10 words all / hard / one / of 16: SHOTS_kl0.1 38.6 / 17.2 / 47.3 / 80.2 and seed 1 40.3 / 20.6 / 49.1 / 81.9; NEXT_kl0.1 31.1 / 7.5 / 33.7 / 71.0 and seed 1 31.5 / 7.9 / 35.0 / 71.6.
+SHOTS - NEXT, seeds averaged: +8.1 [6.4, 9.9] / +11.2 [8.2, 14.5] / +13.8 [12.0, 15.7] / +9.8 [7.4, 12.3]. Intervals cover items only; the seeds cover RL only.
+The pull hurts next words: NEXT_kl0.1 - NEXT = -3.9 [-5.2, -2.7] / -3.3 / -12.4 / -2.4.
+Old question with the same pull (ASKL_kl0.1, o10): 41.1 / 21.1 / 45.2 / 76.4, so the new question is not better than the old one on first 10 words here.
